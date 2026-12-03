@@ -38,9 +38,9 @@
   <div class="card">
     <h1>🍵 丸久小山園 目標抹茶補貨監控</h1>
     <div class="btn-row">
-      <button id="notifyBtn" onclick="enableNotify()">🔔 開啟網頁桌面通知</button>
-      <button class="secondary" onclick="testNotify()">🔊 測試通知彈窗與音效</button>
-      <button class="secondary" onclick="manualCheck()">🔄 立即檢查庫存</button>
+      <button id="notifyBtn">🔔 開啟網頁桌面通知</button>
+      <button id="testBtn" class="secondary">🔊 測試通知彈窗與音效</button>
+      <button id="checkBtn" class="secondary">🔄 立即檢查庫存</button>
     </div>
     <div class="status" id="permStatus">通知狀態：尚未開啟（請點擊上方按鈕授權瀏覽器通知）</div>
     <div class="status" id="lastCheck">最後檢查時間：載入中...</div>
@@ -54,9 +54,9 @@
   <div class="card">
     <h2>🎯 選擇你要監控的目標商品（已選 <span id="selectedCount">0</span> 項）</h2>
     <div class="toolbar">
-      <input type="text" id="searchInput" placeholder="搜尋商品名稱（例如：Wako、Unkaku、Isuzu、Aoarashi...）" oninput="renderProducts()">
-      <button class="outline" onclick="selectPopular()">⭐ 一鍵勾選熱門款</button>
-      <button class="outline" onclick="clearTargets()">清空選擇</button>
+      <input type="text" id="searchInput" placeholder="搜尋商品名稱（例如：Wako、Unkaku、Isuzu、Aoarashi...）">
+      <button id="popularBtn" class="outline">⭐ 一鍵勾選熱門款</button>
+      <button id="clearBtn" class="outline">清空選擇</button>
     </div>
     <div id="productContainer" class="product-grid">正在從官網載入商品清單...</div>
   </div>
@@ -72,32 +72,6 @@
       localStorage.setItem("matcha_targets", JSON.stringify([...targetSet]));
       document.getElementById("selectedCount").textContent = targetSet.size;
       updateTargetAlert();
-    }
-
-    function toggleTarget(name) {
-      if (targetSet.has(name)) {
-        targetSet.delete(name);
-      } else {
-        targetSet.add(name);
-      }
-      saveTargets();
-      renderProducts();
-    }
-
-    function selectPopular() {
-      allProducts.forEach(p => {
-        if (POPULAR_KEYWORDS.some(k => p.name.toLowerCase().includes(k.toLowerCase()))) {
-          targetSet.add(p.name);
-        }
-      });
-      saveTargets();
-      renderProducts();
-    }
-
-    function clearTargets() {
-      targetSet.clear();
-      saveTargets();
-      renderProducts();
     }
 
     function playBeep() {
@@ -133,30 +107,10 @@
       }
     }
 
-    async function enableNotify() {
-      if ("Notification" in window) {
-        await Notification.requestPermission();
-        updatePermText();
-      }
-      playBeep();
-    }
-
-    function testNotify() {
-      playBeep();
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("🍵 目標抹茶通知測試成功", {
-          body: "當你勾選的目標抹茶補貨時，會立刻跳出此視窗！",
-        });
-      } else {
-        alert("提示音已播放！若要看桌面彈窗，請先點「開啟網頁桌面通知」。");
-      }
-    }
-
     function updateTargetAlert() {
       const box = document.getElementById("inStockAlertBox");
       const list = document.getElementById("inStockTargetList");
       const availableTargets = allProducts.filter(p => targetSet.has(p.name) && p.in_stock);
-
       if (availableTargets.length === 0) {
         box.style.display = "none";
         return;
@@ -178,40 +132,57 @@
       }
 
       const filtered = allProducts.filter(p => p.name.toLowerCase().includes(keyword));
-      container.innerHTML = filtered.map(p => {
+      container.innerHTML = "";
+
+      filtered.forEach(p => {
         const checked = targetSet.has(p.name);
-        const statusBadge = p.in_stock
-          ? '<span class="badge ok">有貨</span>'
-          : '<span class="badge out">缺貨</span>';
-        return `
-          <label class="item ${checked ? "selected" : ""}">
-            <input type="checkbox" ${checked ? "checked" : ""} data-name="${encodeURIComponent(p.name)}" onchange="toggleTarget(decodeURIComponent(this.dataset.name))">
-            <div class="item-info">
-              <span class="item-name">${p.name}</span>
-              <div class="item-meta">
-                <span>${p.price || ""}</span>
-                ${statusBadge}
-              </div>
-            </div>
-          </label>
+        const label = document.createElement("label");
+        label.className = "item" + (checked ? " selected" : "");
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = checked;
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            targetSet.add(p.name);
+          } else {
+            targetSet.delete(p.name);
+          }
+          saveTargets();
+          renderProducts();
+        });
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+        info.innerHTML = `
+          <span class="item-name">${p.name}</span>
+          <div class="item-meta">
+            <span>${p.price || ""}</span>
+            <span class="badge ${p.in_stock ? "ok" : "out"}">${p.in_stock ? "有貨" : "缺貨"}</span>
+          </div>
         `;
-      }).join("");
+
+        label.appendChild(cb);
+        label.appendChild(info);
+        container.appendChild(label);
+      });
     }
 
     async function fetchStatus() {
       try {
         const res = await fetch("/api/status");
         const data = await res.json();
-        const inStockTotal = (data.products || []).filter(p => p.in_stock).length;
+        const products = data.products || [];
+        const inStockTotal = products.filter(p => p.in_stock).length;
         document.getElementById("lastCheck").textContent =
-          `最後檢查時間：${data.last_checked || "檢查中"}（官網共 ${data.products.length} 款商品，目前 ${inStockTotal} 款有貨）`;
+          `最後檢查時間：${data.last_checked || "檢查中"}（官網共 ${products.length} 款商品，目前 ${inStockTotal} 款有貨）`;
 
         if (data.error) {
           document.getElementById("productContainer").innerHTML = `<p style="color:red;">抓取錯誤：${data.error}</p>`;
           return;
         }
 
-        allProducts = data.products || [];
+        allProducts = products;
         renderProducts();
         updateTargetAlert();
 
@@ -227,3 +198,35 @@
             const n = new Notification("🍵 目標抹茶補貨啦！", {
               body: `補貨品項：${newlyAvailable.join("、")}`,
             });
+            if (firstItem) {
+              n.onclick = () => window.open(firstItem.url, "_blank");
+            }
+          }
+        }
+
+        prevInStockTargets = currentInStockTargets;
+        firstLoad = false;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.getElementById("notifyBtn").addEventListener("click", async () => {
+      if ("Notification" in window) {
+        await Notification.requestPermission();
+        updatePermText();
+      }
+      playBeep();
+    });
+
+    document.getElementById("testBtn").addEventListener("click", () => {
+      playBeep();
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("🍵 目標抹茶通知測試成功", {
+          body: "當你勾選的目標抹茶補貨時，會立刻跳出此視窗！",
+        });
+      } else {
+        alert("提示音已播放！若要看桌面彈窗，請先點「開啟網頁桌面通知」。");
+      }
+    });
+
