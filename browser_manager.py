@@ -1,21 +1,27 @@
-"""Playwright 瀏覽器上下文管理。僅在官方允許的流程中使用。"""
+"""Short-lived Playwright browser context for one controlled check."""
 from contextlib import contextmanager
-from pathlib import Path
 from playwright.sync_api import sync_playwright
-from auth_client import has_saved_session, storage_state_path
+from config import Config
+from auth_client import login
 
 
 @contextmanager
-def authorized_browser(headless=True):
-    """以已保存的登入狀態建立瀏覽器；沒有狀態時使用未登入上下文。"""
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=headless)
-        kwargs = {}
-        if has_saved_session():
-            kwargs["storage_state"] = str(storage_state_path())
-        context = browser.new_context(**kwargs)
+def authorized_page():
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
+        context = browser.new_context(
+            locale="en-US",
+            user_agent=Config.USER_AGENT,
+            viewport={"width": 1440, "height": 1000},
+        )
+        page = context.new_page()
+        page.set_default_timeout(30000)
         try:
-            yield context
+            login(page)
+            yield page
         finally:
             context.close()
             browser.close()

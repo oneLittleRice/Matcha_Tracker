@@ -1,104 +1,59 @@
-# 抹茶殺手｜MATCHA KILLER（無資料庫版）
+# 抹茶殺手 MATCHA KILLER — Render 版（無資料庫）
 
-個人用途的 Flask 商品目錄與庫存監控儀表板。包含 3D 庫存狀態視覺化、商品搜尋、手動檢查，以及可選的定時檢查。
+Flask Dashboard + Playwright。商品狀態只保存在單一 Flask worker 的記憶體中，不使用 SQLite 或其他資料庫。Render 重啟後狀態會重置。
 
-**本版本不使用 SQLite、其他資料庫或持久化商品快取。** 商品檢查結果只保存在 Flask 程序的記憶體中；關閉或重新啟動程式後，資料會回到初始「未知」狀態。
+## Render 部署
 
-## 重要功能與限制
+1. 將此專案內容推送到 GitHub（不要提交 `.env`、密碼、Cookie 或登入狀態）。
+2. 在 Render 建立 Web Service，連接此 GitHub Repository。
+3. 設定：
+   - **Build Command**：`pip install -r requirements.txt && playwright install --with-deps chromium`
+   - **Start Command**：`gunicorn --workers 1 --threads 4 --timeout 180 main:app`
+4. 在 Render → Environment 新增：
+   - `MARUKYU_EMAIL`：丸久小山園國際網店登入 Email
+   - `MARUKYU_PASSWORD`：網店密碼
+5. 儲存並部署。部署後開啟 `/health`，確認服務回傳 `status: ok`。
+6. Dashboard 按「立即檢查」時才會啟動登入及讀取流程。預設不啟用背景排程。
 
-- 3D 商品/規格庫存狀態圖。
-- 商品名稱搜尋。
-- 手動檢查及可選的定時檢查。
-- 不建立資料庫、不保存歷史庫存紀錄。
-- 不會把官網帳號密碼寫入程式碼。
-- 可選擇使用 Playwright 的可見瀏覽器人工登入，登入狀態保存在 `secrets/auth_state.json`。該檔案含 Cookie/Token，必須視同密碼保護，不能分享或提交 Git。
-- **目前 `scraper.py` 仍是公開商品目錄解析器，不是已驗證的會員登入規格庫存擷取器。** 不能保證能讀到登入後每一個規格的即時庫存。要完成這部分，仍需依官網允許的存取方式及實際頁面結構調整解析器。
-- 使用自動化前，請先確認官網條款及官方授權；不得繞過 CAPTCHA、403、速率限制或其他存取控制。
+也可使用 `render.yaml` Blueprint。密碼欄位會要求在 Render Dashboard 手動填入。
 
-## 1. 安裝
+## 本機執行（選用）
 
-建議 Python 3.10 或更新版本。
-
-### Windows PowerShell
-
-```powershell
-cd matcha_killer_nodb
-py -m venv .venv
-.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-### macOS / Linux
+Python 3.10+：
 
 ```bash
-cd matcha_killer_nodb
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
-```
-
-若要使用 Playwright 人工登入工具，安裝 Chromium：
-
-```bash
 playwright install chromium
-```
-
-## 2. 啟動 Dashboard
-
-```bash
+cp .env.example .env
 python main.py
 ```
 
-瀏覽器開啟：
+## 監控行為與限制
 
-http://127.0.0.1:10000
+- 使用 Render Environment Variables 提供帳密，不會將密碼寫入程式碼或檔案。
+- 使用官方網站正常帳號登入表單；不會繞過 CAPTCHA、人機驗證、403、封鎖、速率限制或其他存取控制。遇到這些情況會停止並回報錯誤。
+- 每次檢查最多讀取 `MAX_PRODUCTS_PER_CHECK` 個商品頁，商品頁之間至少等待 `PRODUCT_PAGE_DELAY_SECONDS` 秒。
+- `CHECK_INTERVAL` 最低為 1800 秒（30 分鐘）；背景排程預設關閉。請先確認官網最新使用條款及自動化存取政策，若網站不允許自動化，請停用檢查並改用人工瀏覽。
+- 只會把頁面明確標示的「有貨／缺貨」判斷為狀態。無法明確辨識時顯示「未知」，不會猜測。
+- 官網若變更登入欄位、商品 DOM 或資料呈現方式，可能需要更新程式。首次部署請先用少量商品驗證。
+- 不保證每一個規格都能取得庫存狀態；商品頁只顯示規格而沒有明確庫存訊息時，規格會標示未知。
 
-## 3. （選用）人工登入並保存登入狀態
+## Render 注意事項
 
-```bash
-python tools/manual_login.py
-```
+- 使用單一 Gunicorn worker，避免記憶體狀態分散及同時啟動多個檢查器。
+- Render 免費服務可能休眠；休眠/重啟會清空記憶體狀態。
+- 不需要 `auth_state.json`、`save_session.py`、`open_chrome.bat` 或本機 Chrome。
+- 請勿在 GitHub 提交 `.env`、帳密、Cookie 或瀏覽器 session。
 
-工具會開啟可見瀏覽器，請自行登入官網；程式不會要求你把密碼輸入終端機。登入完成後回到終端機按 Enter，登入狀態會保存到：
+## API
 
-`secrets/auth_state.json`
-
-注意：目前公開目錄 scraper 尚未使用這份登入狀態抓取會員規格庫存。這個登入工具只是保存本機瀏覽器 session，並不代表會員庫存監控已完成。
-
-## 4. 定時檢查
-
-編輯 `.env`：
-
-```env
-CHECK_INTERVAL=1800
-ENABLE_SCHEDULER=true
-```
-
-`CHECK_INTERVAL` 單位為秒，最低 60 秒。預設關閉定時檢查。此排程只在目前 Flask 程序存活期間執行。
-
-## 5. GitHub 安全
-
-`.gitignore` 已排除 `.env`、`secrets/`、登入狀態檔、日誌、Python 快取及虛擬環境。請勿刪除這些規則。
-
-請確認沒有將 `.env` 或 `secrets/auth_state.json` 加入 Git。若密碼或 Cookie 曾經推送到 GitHub，應立即更換密碼/撤銷 session；只刪除檔案不會清除 Git 歷史中的秘密。
-
-## 6. API
-
-| 路徑 | 方法 | 功能 |
+| 路徑 | 方法 | 說明 |
 |---|---|---|
 | `/` | GET | Dashboard |
-| `/api/status` | GET | 目前記憶體中的儀表板資料 |
-| `/api/search?q=...` | GET | 搜尋目前商品清單 |
-| `/api/check` | POST | 手動觸發目錄檢查 |
+| `/api/status` | GET | 商品及監控狀態 |
+| `/api/search?q=...` | GET | 搜尋商品 |
+| `/api/check` | POST | 手動開始檢查 |
 | `/health` | GET | 健康檢查 |
-
-已移除 `/api/history`，因為此版本不保存歷史資料。
-
-## 7. 無資料庫模式的行為
-
-- 商品清單及最新一次檢查結果存在記憶體。
-- 重新啟動 Flask 後，商品狀態重置為「未知」。
-- 不支援跨重啟的庫存歷史、補貨趨勢或缺貨時間統計。
-- `secrets/auth_state.json` 是登入 session 檔，不是資料庫；它只保存登入狀態，並且已排除於 Git。

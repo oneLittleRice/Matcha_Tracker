@@ -5,7 +5,8 @@ from datetime import datetime
 from flask import Flask, jsonify, render_template, request
 
 from config import Config
-from scraper import scrape_catalog, DEFAULT_PRODUCTS
+from scraper import scrape_catalog
+from auth_client import credentials_configured
 from scheduler import start_scheduler
 
 logging.basicConfig(
@@ -21,21 +22,13 @@ check_lock = threading.Lock()
 state_lock = threading.Lock()
 
 # 所有商品資料只存在目前 Flask 程序的記憶體中；重啟後會回到未知狀態。
-products_state = [
-    {
-        **product,
-        "stock_status": "unknown",
-        "in_stock": None,
-        "variants": [],
-        "source": "初始清單（尚未檢查）",
-    }
-    for product in DEFAULT_PRODUCTS
-]
+products_state = []
+
 runtime = {
     "is_checking": False,
     "last_error": None,
     "last_checked": None,
-    "source": "seed_catalog",
+    "source": "not_checked",
 }
 
 def perform_check(lock_already_acquired=False):
@@ -48,6 +41,8 @@ def perform_check(lock_already_acquired=False):
     with state_lock:
         runtime["is_checking"] = True
     try:
+        if not credentials_configured():
+            raise RuntimeError("Render 尚未設定 MARUKYU_EMAIL / MARUKYU_PASSWORD。")
         result = scrape_catalog()
         fresh_products = result.get("products", [])
         if not fresh_products:
@@ -97,6 +92,7 @@ def dashboard_snapshot():
         "runtime": snapshot_runtime,
         "app_name": Config.APP_NAME,
         "storage": "memory_only",
+        "credentials_configured": credentials_configured(),
     }
 
 @app.get("/")
