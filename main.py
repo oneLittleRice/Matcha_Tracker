@@ -13,66 +13,71 @@ CHECK_INTERVAL = int(os.environ.get("CHECK_INTERVAL", "180"))
 
 state = {
     "last_checked": None,
+    "is_checking": False,
     "products": [],
     "error": None,
 }
+lock = threading.Lock()
 
 
 def check_stock():
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-        "Accept-Language": "en-US,en;q=0.9",
-    }
-    try:
-        resp = requests.get(TARGET_URL, headers=headers, timeout=25)
-        resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
+    if state["is_checking"]:
+        return
+    with lock:
+        state["is_checking"] = True
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        try:
+            resp = requests.get(TARGET_URL, headers=headers, timeout=45)
+            resp.raise_for_status()
+            soup = BeautifulSoup(resp.text, "html.parser")
 
-        parsed_products = []
-        seen = set()
+            parsed_products = []
+            seen = set()
 
-        # 丸久小山園商品名稱皆放在 h4 標籤中
-        for h4 in soup.find_all("h4"):
-            name = h4.get_text(" ", strip=True)
-            if not name or name in seen:
-                continue
+            for h4 in soup.find_all("h4"):
+                name = h4.get_text(" ", strip=True)
+                if not name or name in seen:
+                    continue
 
-            # 往上尋找所屬的商品卡片容器 (li 或 div)
-            card = h4.find_parent("li") or h4.find_parent("div")
-            if not card:
-                continue
+                card = h4.find_parent("li") or h4.find_parent("div")
+                if not card:
+                    continue
 
-            card_text = card.get_text(" ", strip=True)
-            # 確認該區塊包含日幣符號 ¥ 或貨幣標示，排除非商品的 h4
-            if "¥" not in card_text and "$" not in card_text:
-                continue
+                card_text = card.get_text(" ", strip=True)
+                if "¥" not in card_text and "$" not in card_text:
+                    continue
 
-            seen.add(name)
+                seen.add(name)
+                link_el = card.find("a", href=True)
+                link = link_el["href"] if link_el else TARGET_URL
 
-            link_el = card.find("a", href=True)
-            link = link_el["href"] if link_el else TARGET_URL
+                text_lower = card_text.lower()
+                is_sold_out = (
+                    "out of stock" in text_lower
+                    or "sold out" in text_lower
+                    or "soldout" in text_lower
+                    or "currently unavailable" in text_lower
+                )
 
-            text_lower = card_text.lower()
-            is_sold_out = (
-                "out of stock" in text_lower
-                or "sold out" in text_lower
-                or "soldout" in text_lower
-                or "currently unavailable" in text_lower
-            )
+                parsed_products.append({
+                    "name": name,
+                    "url": link,
+                    "in_stock": not is_sold_out,
+                })
 
-            parsed_products.append({
-                "name": name,
-                "url": link,
-                "in_stock": not is_sold_out,
-            })
+            state["last_checked"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            state["products"] = parsed_products
+            state["error"] = None if parsed_products else "已連線官網，但未解析到商品（可能被防火牆擋下）"
 
-        state["last_checked"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        state["products"] = parsed_products
-        state["error"] = None if parsed_products else "成功連線官網，但未解析到商品（可能官網結構變更或被擋）"
-
-    except Exception as e:
-        state["last_checked"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        state["error"] = f"{type(e).__name__}: {str(e)}"
+        except Exception as e:
+            state["last_checked"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            state["error"] = f"{type(e).__name__}: {str(e)}"
+        finally:
+            state["is_checking"] = False
 
 
 def background_loop():
@@ -93,8 +98,8 @@ def api_status():
 
 @app.route("/check")
 def trigger_check():
-    check_stock()
-    return jsonify(state)
+    threading.Thread(target=check_stock, daemon=True).start()
+    return jsonify({"status": "started"})
 
 
 threading.Thread(target=background_loop, daemon=True).start()
