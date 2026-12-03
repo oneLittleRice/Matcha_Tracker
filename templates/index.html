@@ -1,81 +1,1119 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
 <meta charset="UTF-8">
-<title>丸久小山園 抹茶監控</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>丸久小山園抹茶庫存監控</title>
+
 <style>
-body{font-family:sans-serif;max-width:820px;margin:24px auto;padding:0 16px;background:#f4f7f2}
-.card{background:#fff;border-radius:10px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-button{background:#2d5a27;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;margin-right:6px}
-button.alt{background:#5a6e57}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;max-height:480px;overflow-y:auto;margin-top:12px}
-.item{display:flex;gap:8px;padding:8px;border:1px solid #ddd;border-radius:8px;cursor:pointer;align-items:center}
-.item.sel{border-color:#2d5a27;background:#eaf5e8}
-.ok{color:#166534;font-weight:bold}.out{color:#991b1b}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    max-width: 820px;
+    margin: 24px auto;
+    padding: 0 16px;
+    background: #f4f7f2;
+    color: #263326;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+h2 {
+    margin-top: 0;
+    color: #2d5a27;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+button {
+    background: #2d5a27;
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 4px 3px 4px 0;
+    font-size: 14px;
+}
+
+button.alt {
+    background: #5a6e57;
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+input[type="text"],
+#kw {
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 300px;
+    margin: 5px 0;
+}
+
+.info {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(240px, 1fr)
+    );
+    gap: 8px;
+    max-height: 480px;
+    overflow-y: auto;
+    margin-top: 12px;
+}
+
+.item {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    align-items: center;
+    min-width: 0;
+}
+
+.item:hover {
+    background: #f5faf3;
+}
+
+.item.sel {
+    border-color: #2d5a27;
+    background: #eaf5e8;
+}
+
+.item input {
+    flex-shrink: 0;
+}
+
+.product-name {
+    overflow-wrap: anywhere;
+}
+
+.ok {
+    color: #166534;
+    font-weight: bold;
+}
+
+.out {
+    color: #991b1b;
+    font-weight: bold;
+}
+
+.unknown {
+    color: #92400e;
+    font-weight: bold;
+}
+
+#alertBox {
+    display: none;
+    background: #ecfdf5;
+    border: 1px solid #10b981;
+}
+
+#alertList li {
+    margin: 8px 0;
+}
+
+#alertList a {
+    color: #166534;
+    font-weight: bold;
+}
+
+.error {
+    display: none;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.stat {
+    background: #f5f7f4;
+    border-radius: 8px;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.stat small {
+    color: #666;
+}
+
+@media (max-width: 480px) {
+
+    body {
+        margin: 12px auto;
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        font-size: 13px;
+    }
+
+}
+
 </style>
+
 </head>
+
 <body>
+
+<!-- ================================= -->
+<!-- 1. 系統控制區 -->
+<!-- ================================= -->
+
 <div class="card">
-  <h2>🍵 丸久小山園 目標抹茶監控</h2>
-  <button id="btnNotify">🔔 開啟通知</button>
-  <button id="btnTest" class="alt">🔊 測試音效</button>
-  <button id="btnCheck" class="alt">🔄 立即檢查</button>
-  <p id="txtPerm">通知狀態：尚未開啟</p>
-  <p id="txtTime">最後檢查時間：載入中...</p>
+
+    <h2>🍵 丸久小山園 目標抹茶監控</h2>
+
+    <button id="btnNotify">
+        🔔 開啟通知
+    </button>
+
+    <button id="btnTest" class="alt">
+        🔊 測試音效
+    </button>
+
+    <button id="btnCheck" class="alt">
+        🔄 立即檢查
+    </button>
+
+    <p id="txtPerm" class="info">
+        通知狀態：尚未開啟
+    </p>
+
+    <p id="txtTime" class="info">
+        最後檢查時間：載入中...
+    </p>
+
+    <p id="txtSystem" class="info">
+        系統狀態：連線中...
+    </p>
+
+    <div id="errorBox" class="error"></div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <small>商品總數</small>
+            <strong id="totalCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>有貨</small>
+            <strong id="stockCount" class="ok">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>缺貨</small>
+            <strong id="outCount" class="out">0</strong>
+        </div>
+
+    </div>
+
 </div>
-<div id="alertBox" class="card" style="display:none;background:#ecfdf5;border:1px solid #10b981">
-  <h3>🎉 目標商品有貨！</h3><ul id="alertList"></ul>
+
+
+<!-- ================================= -->
+<!-- 2. 補貨通知區 -->
+<!-- ================================= -->
+
+<div id="alertBox" class="card">
+
+    <h3>🎉 目標商品有貨！</h3>
+
+    <p>以下商品目前被判定為有貨：</p>
+
+    <ul id="alertList"></ul>
+
 </div>
+
+
+<!-- ================================= -->
+<!-- 3. 商品選擇區 -->
+<!-- ================================= -->
+
 <div class="card">
-  <h3>🎯 目標商品（已選 <span id="cnt">0</span> 項）</h3>
-  <input id="kw" placeholder="搜尋商品..." style="padding:6px;width:220px">
-  <button id="btnPop" class="alt">⭐ 熱門款</button>
-  <button id="btnClr" class="alt">清空</button>
-  <div id="grid" class="grid">正在載入商品清單...</div>
+
+    <h3>
+        🎯 目標商品
+        （已選 <span id="cnt">0</span> 項）
+    </h3>
+
+    <input
+        id="kw"
+        type="text"
+        placeholder="搜尋商品名稱..."
+    >
+
+    <br>
+
+    <button id="btnPop" class="alt">
+        ⭐ 熱門款
+    </button>
+
+    <button id="btnClr" class="alt">
+        清空
+    </button>
+
+    <div id="grid" class="grid">
+        正在載入商品清單...
+    </div>
+
 </div>
+
+
+<!-- ================================= -->
+<!-- 4. JavaScript -->
+<!-- ================================= -->
+
 <script>
-const POP=["Unkaku","Wako","Kinrin","Yugen","Chigi no Shiro","Isuzu","Aoarashi","Wakatake","Choan","Eiju"];
-let list=[], targets=new Set(JSON.parse(localStorage.getItem("mt")||"[]")), prev=new Set(), first=true;
-function save(){localStorage.setItem("mt",JSON.stringify([...targets]));document.getElementById("cnt").textContent=targets.size;renderAlert();}
-function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();o.stop(c.currentTime+.3)}catch(e){}}
-function renderAlert(){
-  const ok=list.filter(p=>targets.has(p.name)&&p.in_stock);
-  document.getElementById("alertBox").style.display=ok.length?"block":"none";
-  document.getElementById("alertList").innerHTML=ok.map(p=>`<li><a href="${p.url}" target="_blank">${p.name}</a></li>`).join("");
+
+"use strict";
+
+
+// =====================================
+// 基本設定
+// =====================================
+
+const POP = [
+    "Unkaku",
+    "Wako",
+    "Kinrin",
+    "Yugen",
+    "Chigi no Shiro",
+    "Isuzu",
+    "Aoarashi",
+    "Wakatake",
+    "Choan",
+    "Eiju"
+];
+
+const API_STATUS = "/api/status";
+const API_CHECK = "/check";
+
+const POLL_INTERVAL = 30000;
+
+const STORAGE_KEY = "mt";
+
+const OFFICIAL_HOST = "marukyu-koyamaen.co.jp";
+
+
+// =====================================
+// 全域狀態
+// =====================================
+
+let list = [];
+
+let targets = new Set();
+
+let prev = new Set();
+
+let first = true;
+
+let loading = false;
+
+
+// =====================================
+// 載入使用者選擇紀錄
+// =====================================
+
+try {
+
+    const saved = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        targets = new Set(
+            saved.filter(x => typeof x === "string")
+        );
+    }
+
+} catch (e) {
+
+    targets = new Set();
+
 }
-function render(){
-  const q=document.getElementById("kw").value.toLowerCase(), g=document.getElementById("grid");
-  document.getElementById("cnt").textContent=targets.size;
-  if(!list.length){g.innerHTML="目前無資料，請點「立即檢查」";return;}
-  g.innerHTML="";
-  list.filter(p=>p.name.toLowerCase().includes(q)).forEach(p=>{
-    const d=document.createElement("label");
-    d.className="item"+(targets.has(p.name)?" sel":"");
-    const c=document.createElement("input");c.type="checkbox";c.checked=targets.has(p.name);
-    c.onchange=()=>{c.checked?targets.add(p.name):targets.delete(p.name);save();render();};
-    const s=document.createElement("span");
-    s.innerHTML=`${p.name} <small class="${p.in_stock?"ok":"out"}">[${p.in_stock?"有貨":"缺貨"}]</small>`;
-    d.append(c,s);g.append(d);
-  });
+
+
+// =====================================
+// DOM
+// =====================================
+
+const grid = document.getElementById("grid");
+
+const keywordInput = document.getElementById("kw");
+
+const countElement = document.getElementById("cnt");
+
+const alertBox = document.getElementById("alertBox");
+
+const alertList = document.getElementById("alertList");
+
+const errorBox = document.getElementById("errorBox");
+
+
+// =====================================
+// 庫存狀態標準化
+// =====================================
+
+function getStockStatus(product) {
+
+    if (product.stock_status) {
+
+        return product.stock_status;
+
+    }
+
+    if (product.in_stock === true) {
+
+        return "in_stock";
+
+    }
+
+    if (product.in_stock === false) {
+
+        return "out_of_stock";
+
+    }
+
+    return "unknown";
+
 }
-async function load(){
-  const r=await fetch("/api/status"), d=await r.json();
-  list=d.products||[];
-  document.getElementById("txtTime").textContent=`最後檢查：${d.last_checked||"檢查中"}（共 ${list.length} 款）`;
-  render();renderAlert();
-  const cur=new Set(list.filter(p=>targets.has(p.name)&&p.in_stock).map(p=>p.name));
-  const add=[...cur].filter(x=>!prev.has(x));
-  if(!first&&add.length){beep();if(Notification.permission==="granted")new Notification("🍵 抹茶補貨啦！",{body:add.join("、")});}
-  prev=cur;first=false;
+
+
+// =====================================
+// 儲存目標商品
+// =====================================
+
+function save() {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify([...targets])
+    );
+
+    countElement.textContent = targets.size;
+
+    render();
+
+    renderAlert();
+
 }
-document.getElementById("btnNotify").onclick=async()=>{if("Notification"in window)await Notification.requestPermission();document.getElementById("txtPerm").textContent="通知狀態："+Notification.permission;beep();};
-document.getElementById("btnTest").onclick=()=>{beep();if(Notification.permission==="granted")new Notification("🍵 測試通知",{body:"通知功能正常！"});else alert("音效正常，請先點開啟通知！");};
-document.getElementById("btnCheck").onclick=async()=>{document.getElementById("txtTime").textContent="檢查中...";await fetch("/check");await load();};
-document.getElementById("btnPop").onclick=()=>{list.forEach(p=>{if(POP.some(k=>p.name.toLowerCase().includes(k.toLowerCase())))targets.add(p.name)});save();render();};
-document.getElementById("btnClr").onclick=()=>{targets.clear();save();render();};
-document.getElementById("kw").oninput=render;
-if("Notification"in window)document.getElementById("txtPerm").textContent="通知狀態："+Notification.permission;
-load();setInterval(load,30000);
+
+
+// =====================================
+// 音效
+// =====================================
+
+function beep() {
+
+    try {
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!AudioContext) return;
+
+        const context = new AudioContext();
+
+        const oscillator = context.createOscillator();
+
+        const gain = context.createGain();
+
+        oscillator.frequency.value = 880;
+
+        oscillator.type = "sine";
+
+        gain.gain.value = 0.15;
+
+        oscillator.connect(gain);
+
+        gain.connect(context.destination);
+
+        oscillator.start();
+
+        oscillator.stop(
+            context.currentTime + 0.3
+        );
+
+        oscillator.onended = () => {
+            context.close();
+        };
+
+    } catch (e) {
+
+        console.error("音效播放失敗", e);
+
+    }
+
+}
+
+
+// =====================================
+// 瀏覽器通知
+// =====================================
+
+function sendNotification(names) {
+
+    beep();
+
+    if (
+        "Notification" in window &&
+        Notification.permission === "granted"
+    ) {
+
+        new Notification(
+            "🍵 丸久小山園補貨啦！",
+            {
+                body: names.join("、"),
+                icon: "/favicon.ico"
+            }
+        );
+
+    }
+
+}
+
+
+// =====================================
+// 安全建立商品連結
+// =====================================
+
+function createProductLink(product) {
+
+    const link = document.createElement("a");
+
+    try {
+
+        const url = new URL(
+            product.url,
+            window.location.origin
+        );
+
+        const host = url.hostname.toLowerCase();
+
+        if (
+            host !== OFFICIAL_HOST &&
+            !host.endsWith("." + OFFICIAL_HOST)
+        ) {
+
+            link.textContent = product.name;
+
+            return link;
+
+        }
+
+        link.href = url.href;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent = product.name;
+
+    } catch (e) {
+
+        link.textContent = product.name;
+
+    }
+
+    return link;
+
+}
+
+
+// =====================================
+// 補貨商品清單
+// =====================================
+
+function renderAlert() {
+
+    const available = list.filter(p => {
+
+        return (
+            targets.has(p.name) &&
+            getStockStatus(p) === "in_stock"
+        );
+
+    });
+
+    alertList.replaceChildren();
+
+    available.forEach(p => {
+
+        const li = document.createElement("li");
+
+        li.appendChild(
+            createProductLink(p)
+        );
+
+        alertList.appendChild(li);
+
+    });
+
+    alertBox.style.display =
+        available.length > 0 ? "block" : "none";
+
+}
+
+
+// =====================================
+// 商品列表
+// =====================================
+
+function render() {
+
+    const query = keywordInput.value
+        .trim()
+        .toLowerCase();
+
+    countElement.textContent = targets.size;
+
+    if (!list.length) {
+
+        grid.textContent =
+            "目前無商品資料，請確認後端是否成功取得商品。";
+
+        return;
+
+    }
+
+    grid.replaceChildren();
+
+    const filtered = list.filter(p => {
+
+        return p.name.toLowerCase().includes(query);
+
+    });
+
+    if (!filtered.length) {
+
+        grid.textContent = "找不到符合的商品。";
+
+        return;
+
+    }
+
+    filtered.forEach(p => {
+
+        const status = getStockStatus(p);
+
+        const statusText = {
+
+            in_stock: "有貨",
+
+            out_of_stock: "缺貨",
+
+            unknown: "未知"
+
+        };
+
+        const statusClass = {
+
+            in_stock: "ok",
+
+            out_of_stock: "out",
+
+            unknown: "unknown"
+
+        };
+
+        const item = document.createElement("label");
+
+        item.className = "item";
+
+        if (targets.has(p.name)) {
+
+            item.classList.add("sel");
+
+        }
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.checked = targets.has(p.name);
+
+        checkbox.onchange = () => {
+
+            if (checkbox.checked) {
+
+                targets.add(p.name);
+
+            } else {
+
+                targets.delete(p.name);
+
+            }
+
+            save();
+
+        };
+
+        const content = document.createElement("span");
+
+        content.className = "product-name";
+
+        content.appendChild(
+            document.createTextNode(p.name + " ")
+        );
+
+        const statusElement = document.createElement("small");
+
+        statusElement.className = statusClass[status];
+
+        statusElement.textContent =
+            "[" + statusText[status] + "]";
+
+        content.appendChild(statusElement);
+
+        item.appendChild(checkbox);
+
+        item.appendChild(content);
+
+        grid.appendChild(item);
+
+    });
+
+}
+
+
+// =====================================
+// 更新補貨偵測
+// =====================================
+
+function detectRestock() {
+
+    const current = new Set(
+
+        list
+            .filter(p => {
+
+                return (
+                    targets.has(p.name) &&
+                    getStockStatus(p) === "in_stock"
+                );
+
+            })
+            .map(p => p.name)
+
+    );
+
+    // 第一次取得資料時不發送通知
+    if (first) {
+
+        prev = current;
+
+        first = false;
+
+        return;
+
+    }
+
+    // 找出本次新補貨的商品
+    const added = [...current].filter(name => {
+
+        return !prev.has(name);
+
+    });
+
+    if (added.length > 0) {
+
+        sendNotification(added);
+
+    }
+
+    prev = current;
+
+}
+
+
+// =====================================
+// 更新統計
+// =====================================
+
+function updateStats(data) {
+
+    document.getElementById("totalCount").textContent =
+        data.total_products ?? list.length;
+
+    document.getElementById("stockCount").textContent =
+        data.in_stock ??
+        list.filter(p => getStockStatus(p) === "in_stock").length;
+
+    document.getElementById("outCount").textContent =
+        data.out_of_stock ??
+        list.filter(p => getStockStatus(p) === "out_of_stock").length;
+
+}
+
+
+// =====================================
+// 載入後端資料
+// =====================================
+
+async function load() {
+
+    if (loading) return;
+
+    loading = true;
+
+    try {
+
+        const response = await fetch(
+            API_STATUS,
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "API 回應錯誤：" + response.status
+            );
+
+        }
+
+        const data = await response.json();
+
+        list = Array.isArray(data.products)
+            ? data.products
+            : [];
+
+        document.getElementById("txtTime").textContent =
+            "最後檢查時間：" +
+            (data.last_checked || "尚未檢查") +
+            "（共 " + list.length + " 款）";
+
+        document.getElementById("txtSystem").textContent =
+            data.is_checking
+                ? "系統狀態：正在檢查商品..."
+                : "系統狀態：待命";
+
+        updateStats(data);
+
+        render();
+
+        renderAlert();
+
+        detectRestock();
+
+        if (data.error) {
+
+            errorBox.textContent = data.error;
+
+            errorBox.style.display = "block";
+
+        } else {
+
+            errorBox.style.display = "none";
+
+        }
+
+    } catch (e) {
+
+        console.error(e);
+
+        document.getElementById("txtSystem").textContent =
+            "系統狀態：連線失敗";
+
+        errorBox.textContent =
+            "無法取得監控資料：" + e.message;
+
+        errorBox.style.display = "block";
+
+    } finally {
+
+        loading = false;
+
+    }
+
+}
+
+
+// =====================================
+// 手動檢查
+// =====================================
+
+async function triggerCheck() {
+
+    const button = document.getElementById("btnCheck");
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+
+    button.textContent = "檢查中...";
+
+    document.getElementById("txtSystem").textContent =
+        "系統狀態：正在執行檢查...";
+
+    try {
+
+        const response = await fetch(
+            API_CHECK,
+            { method: "POST" }
+        );
+
+        if (response.status === 409) {
+
+            alert("目前已有檢查程序執行中，請稍候。");
+
+        } else if (!response.ok) {
+
+            throw new Error(
+                "無法啟動檢查：" + response.status
+            );
+
+        }
+
+        // 等待後端完成檢查
+        for (let i = 0; i < 30; i++) {
+
+            await new Promise(resolve => {
+                setTimeout(resolve, 2000);
+            });
+
+            const statusResponse = await fetch(
+                API_STATUS,
+                { cache: "no-store" }
+            );
+
+            const data = await statusResponse.json();
+
+            if (!data.is_checking) {
+
+                await load();
+
+                return;
+
+            }
+
+        }
+
+        alert("檢查仍在執行，請稍後重新整理。");
+
+    } catch (e) {
+
+        alert("檢查失敗：" + e.message);
+
+        console.error(e);
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "🔄 立即檢查";
+
+    }
+
+}
+
+
+// =====================================
+// 開啟通知
+// =====================================
+
+document.getElementById("btnNotify").onclick =
+async () => {
+
+    if (!("Notification" in window)) {
+
+        alert("目前瀏覽器不支援通知功能。");
+
+        return;
+
+    }
+
+    if (!window.isSecureContext) {
+
+        alert("通知功能需要 HTTPS 網站或 localhost。");
+
+        return;
+
+    }
+
+    const permission =
+        await Notification.requestPermission();
+
+    document.getElementById("txtPerm").textContent =
+        "通知狀態：" + permission;
+
+    if (permission === "granted") {
+
+        beep();
+
+        new Notification(
+            "🍵 丸久小山園監控",
+            {
+                body: "通知功能已成功開啟！"
+            }
+        );
+
+    }
+
+};
+
+
+// =====================================
+// 測試音效
+// =====================================
+
+document.getElementById("btnTest").onclick = () => {
+
+    beep();
+
+    if (
+        "Notification" in window &&
+        Notification.permission === "granted"
+    ) {
+
+        new Notification(
+            "🍵 測試通知",
+            {
+                body: "通知功能正常！"
+            }
+        );
+
+    } else {
+
+        alert("音效已測試，請先開啟瀏覽器通知。");
+
+    }
+
+};
+
+
+// =====================================
+// 立即檢查
+// =====================================
+
+document.getElementById("btnCheck").onclick =
+triggerCheck;
+
+
+// =====================================
+// 熱門商品
+// =====================================
+
+document.getElementById("btnPop").onclick = () => {
+
+    list.forEach(p => {
+
+        if (
+            POP.some(k =>
+                p.name.toLowerCase().includes(
+                    k.toLowerCase()
+                )
+            )
+        ) {
+
+            targets.add(p.name);
+
+        }
+
+    });
+
+    save();
+
+};
+
+
+// =====================================
+// 清空目標
+// =====================================
+
+document.getElementById("btnClr").onclick = () => {
+
+    if (!confirm("確定清空所有目標商品？")) {
+
+        return;
+
+    }
+
+    targets.clear();
+
+    save();
+
+};
+
+
+// =====================================
+// 搜尋商品
+// =====================================
+
+keywordInput.oninput = render;
+
+
+// =====================================
+// 初始化
+// =====================================
+
+if ("Notification" in window) {
+
+    document.getElementById("txtPerm").textContent =
+        "通知狀態：" + Notification.permission;
+
+}
+
+load();
+
+setInterval(load, POLL_INTERVAL);
+
 </script>
+
 </body>
+
 </html>
