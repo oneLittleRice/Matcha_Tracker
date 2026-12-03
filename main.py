@@ -133,13 +133,21 @@ def health():
         snapshot = dict(runtime)
     return jsonify({"status": "ok", "app": Config.APP_NAME, **snapshot})
 
+
 def create_app():
     if Config.ENABLE_SCHEDULER:
         start_scheduler(perform_check, Config.CHECK_INTERVAL)
+        logger.info("自動庫存檢查已啟用，間隔 %s 秒", Config.CHECK_INTERVAL)
+    else:
+        logger.info("自動庫存檢查未啟用")
     return app
 
+
+# Gunicorn 使用 main:app 載入時，也會執行這裡。
+create_app()
+
+
 if __name__ == "__main__":
-    create_app()
     app.run(
         host=Config.HOST,
         port=Config.PORT,
@@ -147,3 +155,4 @@ if __name__ == "__main__":
         threaded=True,
         use_reloader=False,
     )
+
