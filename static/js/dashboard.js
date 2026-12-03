@@ -1,0 +1,87 @@
+const $ = (id) => document.getElementById(id);
+const labels = {in_stock:"有貨", out_of_stock:"缺貨", unknown:"未知"};
+const stateZ = {out_of_stock:0, unknown:1, in_stock:2};
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showToast(message) {
+  const el = $("toast"); el.textContent = message; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2800);
+}
+function statusPill(status) {
+  const s = labels[status] ? status : "unknown";
+  return `<span class="status ${s}">${labels[s]}</span>`;
+}
+function renderProducts(products) {
+  const host = $("productRows");
+  if (!products.length) { host.innerHTML = '<div class="empty-state">沒有符合的商品</div>'; return; }
+  host.innerHTML = products.map(p => `
+    <div class="product-row">
+      <div><div class="product-name">${escapeHtml(p.name)}</div><a class="product-url" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.url)}</a></div>
+      <span>${escapeHtml(p.price || "—")}</span>
+      <span>${(p.variants || []).length || "待解析"}</span>
+      <span>${statusPill(p.stock_status)}</span>
+      <span class="muted">${escapeHtml(p.source || "目錄資料")}</span>
+    </div>`).join("");
+}
+function render3D(products) {
+  const xs=[], ys=[], zs=[], colors=[], texts=[];
+  products.forEach((p, i) => {
+    const variants = p.variants && p.variants.length ? p.variants : [{name:"商品層級",stock_status:p.stock_status}];
+    variants.forEach((v, j) => {
+      xs.push(i + 1); ys.push(j + 1); zs.push(stateZ[v.stock_status] ?? 1);
+      colors.push(v.stock_status === "in_stock" ? "#a8ef79" : v.stock_status === "out_of_stock" ? "#ff7777" : "#87968c");
+      texts.push(`${p.name}<br>${v.name || "未標示規格"}<br>狀態：${labels[v.stock_status] || "未知"}`);
+    });
+  });
+  const trace = {type:"scatter3d",mode:"markers",x:xs,y:ys,z:zs,text:texts,hoverinfo:"text",
+    marker:{size:6,color:colors,opacity:.92,line:{color:"#dff6d2",width:.4}}};
+  const layout = {
+    paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",
+    margin:{l:0,r:0,t:8,b:0},
+    font:{family:"DM Mono, monospace",color:"#8fa99a",size:10},
+    scene:{
+      bgcolor:"rgba(0,0,0,0)",
+      xaxis:{title:"商品序列",color:"#718b79",gridcolor:"#274334",zerolinecolor:"#274334",backgroundcolor:"rgba(0,0,0,0)"},
+      yaxis:{title:"規格序列",color:"#718b79",gridcolor:"#274334",zerolinecolor:"#274334",backgroundcolor:"rgba(0,0,0,0)"},
+      zaxis:{title:"狀態編碼",tickvals:[0,1,2],ticktext:["缺貨","未知","有貨"],range:[-.4,2.4],color:"#718b79",gridcolor:"#274334",zerolinecolor:"#274334",backgroundcolor:"rgba(0,0,0,0)"},
+      camera:{eye:{x:1.55,y:1.65,z:1.15}}
+    },
+    showlegend:false
+  };
+  Plotly.react("stock3d",[trace],layout,{responsive:true,displayModeBar:false});
+}
+async function loadDashboard() {
+  try {
+    const statusRes = await fetch("/api/status");
+    if (!statusRes.ok) throw new Error("API 回應異常");
+    const data = await statusRes.json();
+    $("totalProducts").textContent = data.total_products ?? 0;
+    $("inStock").textContent = data.in_stock ?? 0;
+    $("outStock").textContent = data.out_of_stock ?? 0;
+    $("unknown").textContent = data.unknown ?? 0;
+    $("lastChecked").textContent = data.last_checked ? `LAST CHECK ${data.last_checked}` : "尚未完成有效檢查";
+    renderProducts(data.products || []); render3D(data.products || []);
+    if (data.runtime?.last_error) $("lastChecked").textContent = "最近檢查失敗";
+  } catch (err) { showToast("無法載入儀表板：" + err.message); }
+}
+$("checkBtn").addEventListener("click", async () => {
+  const btn = $("checkBtn"); btn.disabled = true; btn.innerHTML = "<span>↻</span> 檢查中…";
+  try {
+    const res = await fetch("/api/check",{method:"POST"});
+    const data = await res.json();
+    showToast(data.message || "已送出檢查");
+    if (res.status === 202) setTimeout(loadDashboard, 1800);
+  } catch (e) { showToast("無法啟動檢查：" + e.message); }
+  finally { setTimeout(() => {btn.disabled=false;btn.innerHTML="<span>↻</span> 立即檢查";}, 1300); }
+});
+$("searchInput").addEventListener("input", async (e) => {
+  const q = e.target.value.trim();
+  try {
+    const res = await fetch("/api/search?q="+encodeURIComponent(q));
+    renderProducts(await res.json());
+  } catch (_) { showToast("搜尋失敗"); }
+});
+loadDashboard();
+setInterval(loadDashboard, 60000);
