@@ -66,7 +66,8 @@ async function loadDashboard() {
     const rt = data.runtime || {};
     const banner = $("errorBanner");
     if (rt.is_checking) {
-      $("lastChecked").textContent = "檢查中…（約需 1–2 分鐘）";
+      const pg = rt.progress || {};
+      $("lastChecked").textContent = `檢查中：${pg.step || "…"}（${pg.seconds_in_step ?? 0}s）`;
       banner.hidden = true;
       scheduleFastPoll();
     } else if (rt.last_error) {

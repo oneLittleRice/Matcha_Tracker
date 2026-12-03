@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 
 from browser_manager import authorized_page
 from config import Config
+from progress import set_step
 
 logger = logging.getLogger(__name__)
 
@@ -95,7 +96,7 @@ def parse_products(html, base_url):
 
 
 def _read_product_page(page, product):
-    response = page.goto(product["url"], wait_until="domcontentloaded", timeout=60000)
+    response = page.goto(product["url"], wait_until="domcontentloaded", timeout=30000)
     if response and response.status >= 400:
         raise RuntimeError(f"商品頁回應 HTTP {response.status}：{product['url']}")
     page.wait_for_timeout(700)
@@ -124,7 +125,8 @@ def scrape_catalog():
     other anti-bot controls. Checks are serialized and should be infrequent.
     """
     with authorized_page() as page:
-        response = page.goto(Config.CATALOG_URL, wait_until="domcontentloaded", timeout=60000)
+        set_step("讀取商品目錄")
+        response = page.goto(Config.CATALOG_URL, wait_until="domcontentloaded", timeout=30000)
         if response and response.status >= 400:
             raise RuntimeError(f"商品目錄回應 HTTP {response.status}。")
         page.wait_for_timeout(1000)
@@ -136,9 +138,14 @@ def scrape_catalog():
             raise RuntimeError("沒有解析到商品；可能是目錄結構變更或官網暫時無法存取。")
 
         enriched = []
+        started = time.time()
         for index, product in enumerate(products):
             if index:
                 time.sleep(Config.PRODUCT_PAGE_DELAY_SECONDS)
+            if enriched and time.time() - started > 150:
+                logger.warning("已超過 150 秒，只回傳已讀取的 %s 個商品", len(enriched))
+                break
+            set_step(f"讀取商品頁 {index + 1}/{len(products)}：{product['name'][:30]}")
             enriched.append(_read_product_page(page, product))
         return {
             "products": enriched,

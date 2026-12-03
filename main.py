@@ -8,6 +8,7 @@ from config import Config
 from scraper import scrape_catalog
 from auth_client import credentials_configured
 from scheduler import start_scheduler
+from progress import get_step, set_step
 
 logging.basicConfig(
     level=getattr(logging, Config.LOG_LEVEL.upper(), logging.INFO),
@@ -40,6 +41,7 @@ def perform_check(lock_already_acquired=False):
 
     with state_lock:
         runtime["is_checking"] = True
+    set_step("啟動瀏覽器")
     try:
         if not credentials_configured():
             raise RuntimeError("Render 尚未設定 MARUKYU_EMAIL / MARUKYU_PASSWORD。")
@@ -66,6 +68,7 @@ def perform_check(lock_already_acquired=False):
             runtime["last_error"] = f"{type(exc).__name__}: {exc}"
         return False, str(exc)
     finally:
+        set_step("idle")
         with state_lock:
             runtime["is_checking"] = False
         if lock_already_acquired or acquired_here:
@@ -78,6 +81,7 @@ def dashboard_snapshot():
     with state_lock:
         products = [dict(p, variants=[dict(v) for v in p.get("variants", [])]) for p in products_state]
         snapshot_runtime = dict(runtime)
+    snapshot_runtime["progress"] = get_step()
 
     in_stock = sum(1 for p in products if p.get("stock_status") == "in_stock")
     out_of_stock = sum(1 for p in products if p.get("stock_status") == "out_of_stock")
@@ -131,6 +135,7 @@ def api_check():
 def health():
     with state_lock:
         snapshot = dict(runtime)
+    snapshot["progress"] = get_step()
     return jsonify({"status": "ok", "app": Config.APP_NAME, **snapshot})
 
 def create_app():

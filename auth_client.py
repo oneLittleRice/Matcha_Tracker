@@ -8,6 +8,7 @@ import os
 from urllib.parse import urlparse
 
 from config import Config
+from progress import set_step
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +24,8 @@ def login(page) -> None:
             "缺少 MARUKYU_EMAIL 或 MARUKYU_PASSWORD；請在 Render Environment 設定兩個變數。"
         )
 
-    response = page.goto(Config.ACCOUNT_URL, wait_until="domcontentloaded", timeout=60000)
+    set_step("開啟登入頁")
+    response = page.goto(Config.ACCOUNT_URL, wait_until="domcontentloaded", timeout=30000)
     if response and response.status >= 400:
         raise RuntimeError(f"官網登入頁回應 HTTP {response.status}。")
     page.locator("input[type='password']").first.wait_for(state="visible", timeout=30000)
@@ -58,8 +60,9 @@ def login(page) -> None:
     if submit is None:
         raise RuntimeError("找不到官網登入按鈕；網站登入頁可能已變更。")
 
+    set_step("送出登入表單")
     submit.click()
-    page.wait_for_load_state("domcontentloaded", timeout=45000)
+    page.wait_for_load_state("domcontentloaded", timeout=30000)
     page.wait_for_timeout(1200)
 
     body = page.locator("body").inner_text(timeout=15000).casefold()
