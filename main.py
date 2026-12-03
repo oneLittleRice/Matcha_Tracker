@@ -8,9 +8,8 @@ from bs4 import BeautifulSoup
 
 app = Flask(__name__)
 
-TARGET_URL = "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha?viewall=1"
+TARGET_URL = "https://marukyu-koyamaen.co.jp"
 CHECK_INTERVAL = int(os.environ.get("CHECK_INTERVAL", "180"))
-WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "").strip()
 
 state = {
     "last_checked": None,
@@ -21,67 +20,59 @@ state = {
 
 def check_stock():
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
     }
     try:
-        resp = requests.get(TARGET_URL, headers=headers, timeout=20)
+        resp = requests.get(TARGET_URL, headers=headers, timeout=25)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
 
         parsed_products = []
-        seen_names = set()
+        seen = set()
 
-        for item in soup.select("ul.products li.product, .product-item, li.type-product"):
-            title_el = item.select_one("h2, h3, h4, .woocommerce-loop-product__title")
-            if not title_el:
+        # 丸久小山園商品名稱皆放在 h4 標籤中
+        for h4 in soup.find_all("h4"):
+            name = h4.get_text(" ", strip=True)
+            if not name or name in seen:
                 continue
-            name = title_el.get_text(strip=True)
-            if not name or name in seen_names:
-                continue
-            seen_names.add(name)
 
-            link_el = item.select_one("a[href]")
+            # 往上尋找所屬的商品卡片容器 (li 或 div)
+            card = h4.find_parent("li") or h4.find_parent("div")
+            if not card:
+                continue
+
+            card_text = card.get_text(" ", strip=True)
+            # 確認該區塊包含日幣符號 ¥ 或貨幣標示，排除非商品的 h4
+            if "¥" not in card_text and "$" not in card_text:
+                continue
+
+            seen.add(name)
+
+            link_el = card.find("a", href=True)
             link = link_el["href"] if link_el else TARGET_URL
 
-            price_el = item.select_one(".price")
-            price = price_el.get_text(" ", strip=True) if price_el else ""
-
-            text_lower = item.get_text(" ", strip=True).lower()
+            text_lower = card_text.lower()
             is_sold_out = (
                 "out of stock" in text_lower
                 or "sold out" in text_lower
-                or item.select_one(".outofstock, .sold-out") is not None
+                or "soldout" in text_lower
+                or "currently unavailable" in text_lower
             )
 
             parsed_products.append({
                 "name": name,
                 "url": link,
-                "price": price,
                 "in_stock": not is_sold_out,
             })
 
-        prev_in_stock = {p["name"] for p in state["products"] if p["in_stock"]}
-        newly_restocked = [
-            p for p in parsed_products
-            if p["in_stock"] and p["name"] not in prev_in_stock
-        ]
-
         state["last_checked"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         state["products"] = parsed_products
-        state["error"] = None
-
-        if newly_restocked and WEBHOOK_URL:
-            msg = "🍵 丸久小山園補貨通知：\n" + "\n".join(
-                f"- {p['name']}: {p['url']}" for p in newly_restocked
-            )
-            try:
-                requests.post(WEBHOOK_URL, data=msg.encode("utf-8"), timeout=10)
-            except Exception:
-                pass
+        state["error"] = None if parsed_products else "成功連線官網，但未解析到商品（可能官網結構變更或被擋）"
 
     except Exception as e:
         state["last_checked"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        state["error"] = str(e)
+        state["error"] = f"{type(e).__name__}: {str(e)}"
 
 
 def background_loop():
