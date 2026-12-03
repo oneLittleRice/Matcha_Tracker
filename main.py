@@ -133,21 +133,17 @@ def health():
         snapshot = dict(runtime)
     return jsonify({"status": "ok", "app": Config.APP_NAME, **snapshot})
 
-
 def create_app():
-    if Config.ENABLE_SCHEDULER:
-        start_scheduler(perform_check, Config.CHECK_INTERVAL)
-        logger.info("自動庫存檢查已啟用，間隔 %s 秒", Config.CHECK_INTERVAL)
-    else:
-        logger.info("自動庫存檢查未啟用")
     return app
 
 
-# Gunicorn 使用 main:app 載入時，也會執行這裡。
-create_app()
-
+# gunicorn 以 `main:app` 匯入時不會執行 __main__，所以排程要在模組載入時啟動。
+# 排程第一輪會立刻檢查一次，部署完成後不用手動按按鈕就會有資料。
+if Config.ENABLE_SCHEDULER:
+    start_scheduler(perform_check, Config.CHECK_INTERVAL)
 
 if __name__ == "__main__":
+    create_app()
     app.run(
         host=Config.HOST,
         port=Config.PORT,
@@ -155,4 +151,3 @@ if __name__ == "__main__":
         threaded=True,
         use_reloader=False,
     )
-

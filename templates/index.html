@@ -24,7 +24,7 @@
       <a class="nav-item" href="#visual"><span>⌘</span> 3D 庫存地形</a>
       <a class="nav-item" href="#products"><span>▦</span> 商品清單</a>
       <div class="sidebar-bottom">
-        <div class="system-pill"><i></i><span>LOCAL SYSTEM</span></div>
+        <div class="system-pill"><i></i><span>RENDER SYSTEM</span></div>
         <div class="side-note">資料僅供個人監控<br>請遵守官網使用條款</div>
       </div>
     </aside>
@@ -37,6 +37,8 @@
           <button class="refresh-btn" id="checkBtn"><span>↻</span> 立即檢查</button>
         </div>
       </header>
+
+      <div id="errorBanner" hidden style="margin:0 0 16px;padding:12px 16px;border:1px solid #ff7777;border-radius:10px;color:#ffb3b3;background:rgba(255,119,119,.08);font:12px/1.6 'DM Mono',monospace;word-break:break-all"></div>
 
       <section class="hero" id="overview">
         <div class="hero-copy">
@@ -76,7 +78,8 @@
         </div>
       </section>
 
-      <div class="chart-caption memory-note">無資料庫模式：重新啟動程式後，檢查結果會重置；登入狀態檔仍保存在本機 secrets 資料夾。</div>\n      <footer><span>抹茶殺手 MATCHA KILLER</span><span>BUILT FOR PERSONAL INVENTORY INTELLIGENCE</span></footer>
+      <div class="chart-caption memory-note">無資料庫模式：重新啟動程式後，檢查結果會重置；帳密只從 Render 環境變數讀取。</div>
+      <footer><span>抹茶殺手 MATCHA KILLER</span><span>BUILT FOR PERSONAL INVENTORY INTELLIGENCE</span></footer>
     </main>
   </div>
   <div class="toast" id="toast"></div>

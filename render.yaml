@@ -1,19 +1,18 @@
 services:
   - type: web
     name: matcha-killer
-    runtime: python
-    buildCommand: pip install -r requirements.txt && playwright install --with-deps chromium
-    startCommand: gunicorn --workers 1 --threads 4 --timeout 180 main:app
+    runtime: docker
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
       - key: ENABLE_SCHEDULER
-        value: "false"
+        value: "true"
       - key: ENABLE_MANUAL_CHECK
         value: "true"
       - key: CHECK_INTERVAL
         value: "3600"
+      - key: MAX_PRODUCTS_PER_CHECK
+        value: "8"
       - key: MARUKYU_EMAIL
         sync: false
       - key: MARUKYU_PASSWORD

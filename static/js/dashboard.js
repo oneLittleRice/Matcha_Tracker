@@ -63,8 +63,25 @@ async function loadDashboard() {
     $("unknown").textContent = data.unknown ?? 0;
     $("lastChecked").textContent = data.last_checked ? `LAST CHECK ${data.last_checked}` : "尚未完成有效檢查";
     renderProducts(data.products || []); render3D(data.products || []);
-    if (data.runtime?.last_error) $("lastChecked").textContent = "最近檢查失敗";
+    const rt = data.runtime || {};
+    const banner = $("errorBanner");
+    if (rt.is_checking) {
+      $("lastChecked").textContent = "檢查中…（約需 1–2 分鐘）";
+      banner.hidden = true;
+      scheduleFastPoll();
+    } else if (rt.last_error) {
+      $("lastChecked").textContent = "最近檢查失敗";
+      banner.textContent = rt.last_error;
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
   } catch (err) { showToast("無法載入儀表板：" + err.message); }
+}
+let fastPoll = null;
+function scheduleFastPoll() {
+  if (fastPoll) return;
+  fastPoll = setTimeout(() => { fastPoll = null; loadDashboard(); }, 4000);
 }
 $("checkBtn").addEventListener("click", async () => {
   const btn = $("checkBtn"); btn.disabled = true; btn.innerHTML = "<span>↻</span> 檢查中…";
@@ -72,7 +89,7 @@ $("checkBtn").addEventListener("click", async () => {
     const res = await fetch("/api/check",{method:"POST"});
     const data = await res.json();
     showToast(data.message || "已送出檢查");
-    if (res.status === 202) setTimeout(loadDashboard, 1800);
+    if (res.status === 202 || res.status === 409) setTimeout(loadDashboard, 1500);
   } catch (e) { showToast("無法啟動檢查：" + e.message); }
   finally { setTimeout(() => {btn.disabled=false;btn.innerHTML="<span>↻</span> 立即檢查";}, 1300); }
 });
