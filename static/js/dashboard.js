@@ -13,16 +13,23 @@ function statusPill(status) {
   const s = labels[status] ? status : "unknown";
   return `<span class="status ${s}">${labels[s]}</span>`;
 }
+const sourceLabels = {catalog:"目錄資料", product_page:"商品頁", live:"商品頁", snapshot:"上次快照"};
+function variantLine(p) {
+  const vs = p.variants || [];
+  if (!vs.length) return "";
+  const chips = vs.map(v => `${escapeHtml(v.name)}：${labels[v.stock_status] || "未知"}`).join("　·　");
+  return `<div class="muted" style="font-size:11px;margin-top:4px;line-height:1.6">${chips}</div>`;
+}
 function renderProducts(products) {
   const host = $("productRows");
   if (!products.length) { host.innerHTML = '<div class="empty-state">沒有符合的商品</div>'; return; }
   host.innerHTML = products.map(p => `
     <div class="product-row">
-      <div><div class="product-name">${escapeHtml(p.name)}</div><a class="product-url" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.url)}</a></div>
+      <div><div class="product-name">${escapeHtml(p.name)}</div><a class="product-url" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.url)}</a>${variantLine(p)}</div>
       <span>${escapeHtml(p.price || "—")}</span>
       <span>${(p.variants || []).length || "待解析"}</span>
       <span>${statusPill(p.stock_status)}</span>
-      <span class="muted">${escapeHtml(p.source || "目錄資料")}</span>
+      <span class="muted">${escapeHtml(sourceLabels[p.source] || p.source || "目錄資料")}</span>
     </div>`).join("");
 }
 function render3D(products) {
@@ -72,7 +79,8 @@ async function loadDashboard() {
       scheduleFastPoll();
     } else if (rt.last_error) {
       $("lastChecked").textContent = "最近檢查失敗";
-      banner.textContent = rt.last_error;
+      const lines = (rt.diagnostics || []).map(escapeHtml).join("<br>");
+      banner.innerHTML = `<b>${escapeHtml(rt.last_error)}</b>` + (lines ? `<br><br>診斷：<br>${lines}` : "");
       banner.hidden = false;
     } else {
       banner.hidden = true;

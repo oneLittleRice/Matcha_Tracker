@@ -1,59 +1,67 @@
-# 抹茶殺手 MATCHA KILLER — Render 版（無資料庫）
+# 抹茶殺手 MATCHA KILLER — Render 版
 
-Flask Dashboard + Playwright。商品狀態只保存在單一 Flask worker 的記憶體中，不使用 SQLite 或其他資料庫。Render 重啟後狀態會重置。
+Flask 儀表板 + 輕量爬蟲。**不開瀏覽器**：用一般 HTTP 登入官方帳號，讀取商品目錄與商品頁，
+解析價格、規格與庫存。免費方案即可執行，手機瀏覽器直接開網址就能看。
 
-## Render 部署
+## 運作方式
 
-1. 將此專案內容推送到 GitHub（不要提交 `.env`、密碼、Cookie 或登入狀態）。
-2. 在 Render 建立 Web Service，連接此 GitHub Repository。
-3. 設定：
-   - **Build Command**：`pip install -r requirements.txt && playwright install --with-deps chromium`
-   - **Start Command**：`gunicorn --workers 1 --threads 4 --timeout 180 main:app`
-4. 在 Render → Environment 新增：
-   - `MARUKYU_EMAIL`：丸久小山園國際網店登入 Email
-   - `MARUKYU_PASSWORD`：網店密碼
-5. 儲存並部署。部署後開啟 `/health`，確認服務回傳 `status: ok`。
-6. Dashboard 按「立即檢查」時才會啟動登入及讀取流程。預設不啟用背景排程。
+1. 服務啟動後**自動檢查一次**，之後每 `CHECK_INTERVAL` 秒（預設 30 分鐘，最低 10 分鐘）檢查一次。
+2. 目錄解析完成後（約數秒）就先顯示商品名稱與價格，接著逐頁補上規格與庫存。
+3. 最近一次成功的結果會存成快照（`data/snapshot.json`），重啟後馬上有資料可看。
+4. 失敗時頁面上方會顯示紅色橫幅：完整錯誤原因 + 每一步的 HTTP 狀態診斷。
 
-也可使用 `render.yaml` Blueprint。密碼欄位會要求在 Render Dashboard 手動填入。
+庫存只有在頁面**明確標示**時才判為「有貨 / 缺貨」，否則顯示「未知」，不猜測。
+規格庫存優先讀 WooCommerce 的 `data-product_variations`，其次 CSS class，最後才是頁面文字。
 
-## 本機執行（選用）
+## 部署到 Render
 
-Python 3.10+：
+1. 把整個資料夾推到 GitHub（`.env` 已在 `.gitignore`，不要提交帳密）。
+2. Render → New → **Blueprint**，選這個 repo（會讀 `render.yaml`）；或 New → Web Service，手動設定：
+   - Runtime：**Python 3**（不需要 Docker）
+   - Build Command：`pip install -r requirements.txt`
+   - Start Command：`gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT main:app`
+3. Environment 新增：`MARUKYU_EMAIL`、`MARUKYU_PASSWORD`
+4. 部署完成後開 `https://你的網址/health`，約 10～60 秒內 `products` 會大於 0。
+
+> 若之前建立的是 Docker 版服務，請刪除重建，或把 Runtime 改回 Python。
+
+## 環境變數（皆有預設值）
+
+| 變數 | 預設 | 說明 |
+|---|---|---|
+| `MARUKYU_EMAIL` / `MARUKYU_PASSWORD` | — | 官網帳密（必填） |
+| `ENABLE_SCHEDULER` | `true` | 啟動時與定時自動檢查 |
+| `CHECK_INTERVAL` | `1800` | 自動檢查間隔秒數（最低 600） |
+| `MAX_PRODUCTS_PER_CHECK` | `40` | 每次最多讀幾個商品頁（上限 80） |
+| `PRODUCT_PAGE_DELAY_SECONDS` | `0.8` | 商品頁之間的等待（最低 0.5） |
+| `MANUAL_CHECK_COOLDOWN` | `60` | 手動檢查最短間隔，避免手機連按 |
+| `MAX_CHECK_SECONDS` | `150` | 單次檢查時間上限 |
+
+## 本機執行與測試
 
 ```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-playwright install chromium
-cp .env.example .env
-python main.py
+cp .env.example .env   # 填入帳密
+python main.py         # http://localhost:10000
+pip install pytest && pytest -q tests
 ```
 
-## 監控行為與限制
+測試使用本機模擬的 WooCommerce 風格官網，涵蓋登入、規格解析、錯誤帳密、CAPTCHA、403。
 
-- 使用 Render Environment Variables 提供帳密，不會將密碼寫入程式碼或檔案。
-- 使用官方網站正常帳號登入表單；不會繞過 CAPTCHA、人機驗證、403、封鎖、速率限制或其他存取控制。遇到這些情況會停止並回報錯誤。
-- 每次檢查最多讀取 `MAX_PRODUCTS_PER_CHECK` 個商品頁，商品頁之間至少等待 `PRODUCT_PAGE_DELAY_SECONDS` 秒。
-- `CHECK_INTERVAL` 最低為 1800 秒（30 分鐘）；背景排程預設關閉。請先確認官網最新使用條款及自動化存取政策，若網站不允許自動化，請停用檢查並改用人工瀏覽。
-- 只會把頁面明確標示的「有貨／缺貨」判斷為狀態。無法明確辨識時顯示「未知」，不會猜測。
-- 官網若變更登入欄位、商品 DOM 或資料呈現方式，可能需要更新程式。首次部署請先用少量商品驗證。
-- 不保證每一個規格都能取得庫存狀態；商品頁只顯示規格而沒有明確庫存訊息時，規格會標示未知。
+## 限制與提醒
 
-## Render 注意事項
-
-- 使用單一 Gunicorn worker，避免記憶體狀態分散及同時啟動多個檢查器。
-- Render 免費服務可能休眠；休眠/重啟會清空記憶體狀態。
-- 不需要 `auth_state.json`、`save_session.py`、`open_chrome.bat` 或本機 Chrome。
-- 請勿在 GitHub 提交 `.env`、帳密、Cookie 或瀏覽器 session。
+- 程式**不會**繞過 CAPTCHA、403/429、人機驗證或任何存取控制，遇到就停止並顯示原因。
+- 若官網封鎖資料中心 IP（Render 屬於此類），橫幅會顯示 HTTP 403；此時只能改在自己的電腦執行。
+- 若官網的登入表單或商品列表需要 JavaScript 才會出現，輕量爬蟲讀不到，橫幅會明確說明。
+- Render 免費方案閒置 15 分鐘會休眠，喚醒後會讀取快照並重新檢查；重新部署會清空快照。
+- 請確認官網使用條款允許個人自動化存取，並維持低頻率。
 
 ## API
 
 | 路徑 | 方法 | 說明 |
 |---|---|---|
-| `/` | GET | Dashboard |
-| `/api/status` | GET | 商品及監控狀態 |
-| `/api/search?q=...` | GET | 搜尋商品 |
-| `/api/check` | POST | 手動開始檢查 |
-| `/health` | GET | 健康檢查 |
+| `/` | GET | 儀表板（支援手機版面） |
+| `/api/status` | GET | 商品、統計、執行狀態與診斷 |
+| `/api/search?q=` | GET | 搜尋商品／規格 |
+| `/api/check` | POST | 手動檢查（有冷卻時間） |
+| `/health` | GET | 健康檢查，含目前進度與錯誤 |
