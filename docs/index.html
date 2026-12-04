@@ -4,39 +4,255 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f4ed">
-  <title>抹茶殺手｜庫存監控</title>
+  <title>抹茶殺手｜庫存監控與追蹤</title>
   <style>
     :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#24352b;background:#f6f4ed}
     *{box-sizing:border-box}body{margin:0}.wrap{max-width:1000px;margin:auto;padding:28px 18px 60px}
     header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
     h1{margin:0;font-size:28px}.muted{color:#68766d;font-size:13px}
     .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}
-    .stat,.panel,.product{background:white;border:1px solid #e5e8df;border-radius:14px;padding:16px}
-    .stat strong{display:block;font-size:26px;margin-top:4px}.toolbar{display:flex;gap:10px;margin:16px 0}
-    input{width:100%;padding:12px;border:1px solid #ccd5ca;border-radius:10px;font-size:16px}
-    .list{display:grid;gap:10px}.product{display:flex;justify-content:space-between;gap:14px;align-items:center}
+    .stat,.panel,.category-section{background:white;border:1px solid #e5e8df;border-radius:14px;padding:16px;margin-bottom:16px}
+    .stat strong{display:block;font-size:26px;margin-top:4px}
+    .toolbar{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+    input, select{flex:1;min-width:200px;padding:12px;border:1px solid #ccd5ca;border-radius:10px;font-size:16px;background:white}
+    .category-title{font-size:18px;font-weight:700;margin:0 0 12px 0;padding-bottom:8px;border-bottom:2px solid #f0eee5;display:flex;justify-content:space-between;align-items:center}
+    .list{display:grid;gap:10px}
+    .product{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:10px 12px;border-radius:10px;background:#faf9f5;border:1px solid #eee}
+    .product:hover{background:#f3f1e9}
+    .product-left{display:flex;align-items:center;gap:10px;flex:1}
+    .star-btn{background:none;border:none;cursor:pointer;font-size:18px;padding:0;color:#ccc;transition:transform 0.1s}
+    .star-btn.active{color:#d97706}
+    .star-btn:hover{transform:scale(1.2)}
     .product a{color:#245b3d;text-decoration:none;font-weight:650}.product a:hover{text-decoration:underline}
     .pill{white-space:nowrap;border-radius:99px;padding:5px 10px;font-size:12px;background:#edf0eb}
     .in_stock{background:#e1f3e6;color:#176331}.out_of_stock{background:#f9e5e2;color:#9b3027}.unknown{background:#f0eee5;color:#75652e}
     .warning{margin:16px 0;padding:12px;border-radius:10px;background:#fff3df;color:#79531b;display:none}
+    .notify-banner{background:#e1f3e6;color:#176331;padding:10px 14px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
     @media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.product{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body><main class="wrap">
-  <header><div><h1>🍵 抹茶殺手</h1><div class="muted">Marukyu Koyamaen 商品目錄監控</div></div><div class="muted" id="updated">尚未更新</div></header>
+  <header>
+    <div><h1>🍵 抹茶殺手</h1><div class="muted">Marukyu Koyamaen 商品目錄與目標追蹤監控</div></div>
+    <div class="muted" id="updated">尚未更新</div>
+  </header>
+
+  <div id="notify-banner" class="notify-banner" style="display:none;">
+    <span>🔔 已啟用有貨通知！當你關注的商品補貨時將會第一時間通知你。</span>
+    <button onclick="requestNotifyPermission()" style="background:#176331;color:white;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px">開啟桌面通知</button>
+  </div>
+
   <section class="stats">
     <div class="stat"><span class="muted">商品總數</span><strong id="total">—</strong></div>
     <div class="stat"><span class="muted">有庫存</span><strong id="in">—</strong></div>
     <div class="stat"><span class="muted">已售罄</span><strong id="out">—</strong></div>
     <div class="stat"><span class="muted">無法確認</span><strong id="unknown">—</strong></div>
   </section>
+
   <div id="warning" class="warning"></div>
-  <section class="panel"><div class="toolbar"><input id="search" type="search" placeholder="搜尋商品名稱…" aria-label="搜尋商品名稱"></div><div id="products" class="list">正在讀取資料…</div></section>
-  <p class="muted">資料由 GitHub Actions 定時更新。庫存顯示「無法確認」代表頁面沒有明確庫存文字，不會推測為有貨或售罄。</p>
+
+  <section class="panel">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="搜尋商品名稱…" aria-label="搜尋商品名稱">
+      <select id="filter-mode" onchange="render()">
+        <option value="all">所有商品</option>
+        <option value="watchlist">⭐ 僅看我的關注清單 (<span id="watchlist-count">0</span>)</option>
+        <option value="in_stock">🟢 僅看有庫存的商品</option>
+      </select>
+    </div>
+    <div id="categories-container">正在讀取資料…</div>
+  </section>
+  <p class="muted">資料由 GitHub Actions 定時更新。點擊商品左側的 ⭐ 可以將其加入追蹤清單，當有貨時會自動透過瀏覽器通知你。</p>
 </main>
 <script>
-const labels={in_stock:'有庫存',out_of_stock:'已售罄',unknown:'無法確認'};let all=[];
-function render(){const q=document.querySelector('#search').value.trim().toLowerCase();const rows=all.filter(p=>(p.name||'').toLowerCase().includes(q));const root=document.querySelector('#products');root.innerHTML='';if(!rows.length){root.textContent='沒有符合的商品';return;}for(const p of rows){const el=document.createElement('div');el.className='product';const a=document.createElement('a');a.href=p.url||'#';a.target='_blank';a.rel='noopener noreferrer';a.textContent=p.name||'未命名商品';const right=document.createElement('div');right.style.display='flex';right.style.gap='10px';right.style.alignItems='center';const price=document.createElement('span');price.className='muted';price.textContent=p.price||'';const badge=document.createElement('span');badge.className='pill '+(p.stock_status||'unknown');badge.textContent=labels[p.stock_status]||labels.unknown;right.append(price,badge);el.append(a,right);root.append(el);}}
-async function load(){try{const r=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();all=d.products||[];document.querySelector('#total').textContent=d.total_products??all.length;document.querySelector('#in').textContent=d.in_stock??0;document.querySelector('#out').textContent=d.out_of_stock??0;document.querySelector('#unknown').textContent=d.unknown??all.length;document.querySelector('#updated').textContent=d.last_checked?'最後成功檢查：'+new Date(d.last_checked).toLocaleString('zh-TW'):'尚未成功檢查';if(d.status==='error'){const w=document.querySelector('#warning');w.style.display='block';w.textContent='最近一次更新失敗，畫面保留上一份成功資料。錯誤：'+(d.error||'未知錯誤');}render();}catch(e){document.querySelector('#products').textContent='讀取資料失敗：'+e.message;}}
-document.querySelector('#search').addEventListener('input',render);load();
+const labels={in_stock:'有庫存',out_of_stock:'已售罄',unknown:'無法確認'};
+let allProducts=[];
+let watchlist = JSON.parse(localStorage.getItem('matcha_watchlist') || '[]');
+
+// 依名稱自動分類
+fnCategorize=(name)=>{
+  if(/Principal/i.test(name)) return 'Principal Matcha (高級抹茶)';
+  if(/Cooking|Wakatake|Midori|Aoarashi/i.test(name)) return 'Matcha for Cooking (烘焙/料理用)';
+  if(/Urasenke|School|Favored|Shoun/i.test(name)) return 'Matcha Favored by Tea Schools (茶道流派專用)';
+  if(/Limited|Edition|Christmas/i.test(name)) return 'Limited Edition Teas (季節限定)';
+  if(/Sweetened/i.test(name)) return 'Sweetened Matcha (含糖抹茶)';
+  return 'Other Products (其他商品)';
+};
+
+function toggleWatch(sku, name) {
+  const idx = watchlist.indexOf(sku);
+  if (idx > -1) {
+    watchlist.splice(idx, 1);
+  } else {
+    watchlist.push(sku);
+  }
+  localStorage.setItem('matcha_watchlist', JSON.stringify(watchlist));
+  updateWatchlistCount();
+  render();
+}
+
+function updateWatchlistCount() {
+  document.getElementById('watchlist-count').textContent = watchlist.length;
+}
+
+function requestNotifyPermission() {
+  if ('Notification' in window) {
+    Notification.requestPermission().then(permission => {
+      if (permission === 'granted') {
+        document.getElementById('notify-banner').style.display = 'none';
+        new Notification('🍵 抹茶殺手', { body: '已成功啟用庫存到貨通知！' });
+      }
+    });
+  }
+}
+
+function checkStockAlerts(products) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  
+  let newlyAvailable = [];
+  products.forEach(p => {
+    // 假設 SKU 或 Name 作為識別
+    const id = p.sku || p.name;
+    if (watchlist.includes(id) && p.stock_status === 'in_stock') {
+      // 檢查是否剛好從無貨變有貨（可存在 localStorage 紀錄上次狀態）
+      const lastStateKey = 'state_' + id;
+      const lastState = localStorage.getItem(lastStateKey);
+      if (lastState !== 'in_stock') {
+        newlyAvailable.push(p.name);
+        localStorage.setItem(lastStateKey, 'in_stock');
+      }
+    } else if (p.stock_status === 'out_of_stock') {
+      localStorage.setItem('state_' + (p.sku || p.name), 'out_of_stock');
+    }
+  });
+
+  if (newlyAvailable.length > 0) {
+    new Notification('🎉 抹茶補貨通知！', {
+      body: `你關注的以下商品有貨啦：\n${newlyAvailable.join(', ')}`
+    });
+  }
+}
+
+function render() {
+  const q = document.querySelector('#search').value.trim().toLowerCase();
+  const filterMode = document.querySelector('#filter-mode').value;
+  
+  const rows = allProducts.filter(p => {
+    const matchName = (p.name || '').toLowerCase().includes(q);
+    const id = p.sku || p.name;
+    if (!matchName) return false;
+    if (filterMode === 'watchlist') return watchlist.includes(id);
+    if (filterMode === 'in_stock') return p.stock_status === 'in_stock';
+    return true;
+  });
+
+  const root = document.querySelector('#categories-container');
+  root.innerHTML = '';
+  
+  if (!rows.length) {
+    root.innerHTML = '<div style="text-align:center;padding:20px;color:#68766d">沒有符合條件的商品</div>';
+    return;
+  }
+
+  // 依照類別分組
+  const groups = {};
+  rows.forEach(p => {
+    const cat = fnCategorize(p.name);
+    if (!groups[cat]) groups[cat] = [];
+    groups[cat].push(p);
+  });
+
+  for (const [catName, items] of Object.entries(groups)) {
+    const section = document.createElement('div');
+    section.className = 'category-section';
+
+    const title = document.createElement('div');
+    title.className = 'category-title';
+    title.innerHTML = `<span>${catName}</span> <span class="muted" style="font-size:13px">${items.length} 項</span>`;
+    section.appendChild(title);
+
+    const listDiv = document.createElement('div');
+    listDiv.className = 'list';
+
+    for (const p of items) {
+      const id = p.sku || p.name;
+      const isWatched = watchlist.includes(id);
+
+      const el = document.createElement('div');
+      el.className = 'product';
+
+      const left = document.createElement('div');
+      left.className = 'product-left';
+
+      const star = document.createElement('button');
+      star.className = `star-btn ${isWatched ? 'active' : ''}`;
+      star.innerHTML = isWatched ? '★' : '☆';
+      star.title = isWatched ? '取消關注' : '設為目標追蹤';
+      star.onclick = () => toggleWatch(id, p.name);
+
+      const a = document.createElement('a');
+      a.href = p.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = p.name || '未命名商品';
+
+      left.append(star, a);
+
+      const right = document.createElement('div');
+      right.style.display = 'flex';
+      right.style.gap = '10px';
+      right.style.alignItems = 'center';
+
+      const price = document.createElement('span');
+      price.className = 'muted';
+      price.textContent = p.price || '';
+
+      const badge = document.createElement('span');
+      badge.className = 'pill ' + (p.stock_status || 'unknown');
+      badge.textContent = labels[p.stock_status] || labels.unknown;
+
+      right.append(price, badge);
+      el.append(left, right);
+      listDiv.append(el);
+    }
+
+    section.append(listDiv);
+    root.append(section);
+  }
+}
+
+async function load() {
+  try {
+    const r = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    allProducts = d.products || [];
+    
+    document.querySelector('#total').textContent = d.total_products ?? allProducts.length;
+    document.querySelector('#in').textContent = d.in_stock ?? 0;
+    document.querySelector('#out').textContent = d.out_of_stock ?? 0;
+    document.querySelector('#unknown').textContent = d.unknown ?? allProducts.length;
+    document.querySelector('#updated').textContent = d.last_checked ? '最後成功檢查：' + new Date(d.last_checked).toLocaleString('zh-TW') : '尚未成功檢查';
+    
+    if (d.status === 'error') {
+      const w = document.querySelector('#warning');
+      w.style.display = 'block';
+      w.textContent = '最近一次更新失敗，畫面保留上一份成功資料。錯誤：' + (d.error || '未知錯誤');
+    }
+
+    updateWatchlistCount();
+    checkStockAlerts(allProducts);
+    render();
+  } catch (e) {
+    document.querySelector('#categories-container').textContent = '讀取資料失敗：'+e.message;
+  }
+}
+
+// 檢查是否需要顯示通知授權提示
+if ('Notification' in window && Notification.permission === 'default') {
+  document.getElementById('notify-banner').style.display = 'flex';
+}
+
+document.querySelector('#search').addEventListener('input', render);
+load();
 </script></body></html>
