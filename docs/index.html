@@ -8,10 +8,10 @@
     :root {
       --bg-page: #f0f4ef;
       --bg-surface: #ffffff;
-      --uji-dark: #143022;      /* 深宇治抹茶綠 */
-      --matcha-main: #2d6a4f;   /* 核心抹茶綠 */
-      --matcha-light: #52b788;  /* 嫩葉綠 */
-      --matcha-tint: #e8f3ec;   /* 淡茶湯色 */
+      --uji-dark: #143022;      
+      --matcha-main: #2d6a4f;   
+      --matcha-light: #52b788;  
+      --matcha-tint: #e8f3ec;   
       --text-main: #1b2a22;
       --text-muted: #5c7065;
       --border-color: #d5e0d8;
@@ -24,323 +24,97 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
     }
 
-    /* 頂部深抹茶戰情橫幅 */
     .hero-header {
       background: linear-gradient(135deg, var(--uji-dark) 0%, var(--matcha-main) 100%);
       color: #ffffff;
       padding: 28px 20px;
       border-bottom: 4px solid var(--matcha-light);
-      box-shadow: 0 4px 12px rgba(20, 48, 34, 0.15);
     }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-title h1 {
-      margin: 0;
-      font-size: 28px;
-      letter-spacing: 1px;
-      font-weight: 800;
-    }
-    .brand-badge {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 3px 10px;
-      border-radius: 99px;
-      font-size: 12px;
-      letter-spacing: 0.5px;
-    }
-    .sync-status {
-      font-size: 13px;
-      color: #cce3d6;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 6px 14px;
-      border-radius: 8px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .brand-title { display: flex; align-items: center; gap: 12px; }
+    .brand-title h1 { margin: 0; font-size: 28px; font-weight: 800; }
+    .brand-badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 3px 10px; border-radius: 99px; font-size: 12px; }
+    .sync-status { font-size: 13px; color: #cce3d6; background: rgba(0,0,0,0.25); padding: 6px 14px; border-radius: 8px; }
 
-    /* 數據概覽與可視化比例條 */
     .dashboard-metrics {
-      margin-top: 24px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 16px 20px;
-      backdrop-filter: blur(6px);
+      margin-top: 24px; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 16px 20px;
     }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-    .metric-box {
-      border-left: 3px solid var(--matcha-light);
-      padding-left: 12px;
-    }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 14px; }
+    .metric-box { border-left: 3px solid var(--matcha-light); padding-left: 12px; }
     .metric-box.sold { border-left-color: #f87171; }
     .metric-box.unknown { border-left-color: #9ca3af; }
     .metric-label { font-size: 12px; color: #d8ebe0; text-transform: uppercase; }
-    .metric-val { font-size: 28px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
+    .metric-val { font-size: 28px; font-weight: 800; margin-top: 2px; }
 
-    /* 視覺化比例條 */
-    .progress-bar-wrap {
-      height: 10px;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 99px;
-      overflow: hidden;
-      display: flex;
-    }
-    .bar-in { background: #4ade80; transition: width 0.5s ease; }
-    .bar-out { background: #f87171; transition: width 0.5s ease; }
-    .bar-unk { background: #9ca3af; transition: width 0.5s ease; }
+    .progress-bar-wrap { height: 10px; background: rgba(0,0,0,0.3); border-radius: 99px; overflow: hidden; display: flex; }
+    .bar-in { background: #4ade80; }
+    .bar-out { background: #f87171; }
+    .bar-unk { background: #9ca3af; }
 
-    /* 主內容區 */
-    .main-content {
-      padding: 24px 20px 60px;
-    }
+    .main-content { padding: 24px 20px 60px; }
 
-    /* 通知授權條 */
+    /* 測試按鈕專用橫幅 */
     .notify-bar {
       background: var(--matcha-tint);
       border: 1px solid var(--matcha-light);
       color: var(--uji-dark);
-      padding: 12px 16px;
-      border-radius: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
       margin-bottom: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .btn-primary {
-      background: var(--matcha-main);
-      color: white;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--uji-dark); }
-
-    /* 控制列：類別頁籤 + 狀態過濾 + 搜尋 */
-    .controls-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .category-tabs {
-      display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: var(--bg-page);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn:hover { border-color: var(--matcha-main); color: var(--matcha-main); }
-    .tab-btn.active {
-      background: var(--matcha-main);
-      color: white;
-      border-color: var(--matcha-main);
-    }
-
-    .filter-row {
-      display: flex;
       gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      padding: 9px 14px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
       font-size: 14px;
     }
-    .search-box:focus { outline: none; border-color: var(--matcha-main); }
-    .status-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .status-filter-btn {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: white;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .status-filter-btn.active {
-      background: var(--uji-dark);
-      color: white;
-      border-color: var(--uji-dark);
-    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn-primary { background: var(--matcha-main); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: var(--uji-dark); }
+    .btn-secondary { background: white; color: var(--matcha-main); border: 1px solid var(--matcha-main); padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 
-    /* 數據表格樣式（非字卡模式） */
-    .table-wrapper {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow-x: auto;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 14px;
-    }
-    thead {
-      background: var(--uji-dark);
-      color: #ffffff;
-    }
-    th {
-      padding: 12px 16px;
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-    td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-color);
-      vertical-align: middle;
-    }
-    tbody tr:hover {
-      background-color: var(--matcha-tint);
-    }
-    tbody tr.row-soldout {
-      background-color: #fffafa;
-    }
-    tbody tr.row-soldout:hover {
-      background-color: #fef2f2;
-    }
+    .controls-panel { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+    .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px; }
+    .tab-btn { background: var(--bg-page); border: 1px solid var(--border-color); color: var(--text-muted); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--matcha-main); color: white; border-color: var(--matcha-main); }
 
-    .star-toggle {
-      background: none;
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-      color: #cbd5e1;
-      padding: 0;
-      line-height: 1;
-    }
+    .filter-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .search-box { flex: 1; min-width: 240px; padding: 9px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; }
+    .status-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .status-filter-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: white; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .status-filter-btn.active { background: var(--uji-dark); color: white; border-color: var(--uji-dark); }
+
+    .table-wrapper { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    thead { background: var(--uji-dark); color: #ffffff; }
+    th { padding: 12px 16px; font-weight: 600; font-size: 13px; }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+    tbody tr:hover { background-color: var(--matcha-tint); }
+    tbody tr.row-soldout { background-color: #fffafa; }
+
+    .star-toggle { background: none; border: none; font-size: 20px; cursor: pointer; color: #cbd5e1; }
     .star-toggle.watched { color: #eab308; }
+    .cat-tag { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--bg-page); color: var(--matcha-main); font-weight: 600; }
+    .product-link { color: var(--uji-dark); font-weight: 700; text-decoration: none; }
+    .product-link:hover { text-decoration: underline; }
+    .sku-sub { display: block; font-size: 11px; color: var(--text-muted); font-family: monospace; margin-top: 2px; }
 
-    .cat-tag {
-      display: inline-block;
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg-page);
-      color: var(--matcha-main);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .product-link {
-      color: var(--uji-dark);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .product-link:hover {
-      color: var(--matcha-main);
-      text-decoration: underline;
-    }
-    .sku-sub {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-family: monospace;
-      margin-top: 2px;
-    }
-
-    /* 庫存狀態徽章 */
-    .badge-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .badge-in {
-      background: var(--in-stock-bg);
-      color: var(--in-stock-text);
-      border: 1px solid #86efac;
-    }
-    .badge-out {
-      background: var(--sold-out-bg);
-      color: var(--sold-out-text);
-      border: 1px solid #fca5a5;
-    }
-    .badge-unk {
-      background: #f3f4f6;
-      color: #4b5563;
-      border: 1px solid #d1d5db;
-    }
-
-    .action-link {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--matcha-tint);
-      color: var(--matcha-main);
-      border: 1px solid var(--matcha-light);
-      white-space: nowrap;
-    }
-    .action-link:hover {
-      background: var(--matcha-main);
-      color: white;
-    }
-
-    @media (max-width: 768px) {
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    .badge-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .badge-in { background: var(--in-stock-bg); color: var(--in-stock-text); border: 1px solid #86efac; }
+    .badge-out { background: var(--sold-out-bg); color: var(--sold-out-text); border: 1px solid #fca5a5; }
+    .badge-unk { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
+    .action-link { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; background: var(--matcha-tint); color: var(--matcha-main); border: 1px solid var(--matcha-light); }
   </style>
 </head>
 <body>
 
-  <!-- 頂部深抹茶戰情室橫幅 -->
   <header class="hero-header">
     <div class="container">
       <div class="header-top">
@@ -358,7 +132,7 @@
             <div class="metric-val" id="total">—</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">🟢 目前有貨 (In Stock)</div>
+            <div class="metric-label">🟢 目前有貨</div>
             <div class="metric-val" id="in" style="color:#4ade80">—</div>
           </div>
           <div class="metric-box sold">
@@ -366,12 +140,11 @@
             <div class="metric-val" id="out" style="color:#f87171">—</div>
           </div>
           <div class="metric-box unknown">
-            <div class="metric-label">⚪ 無法確認 / 待檢</div>
+            <div class="metric-label">⚪ 無法確認</div>
             <div class="metric-val" id="unknown" style="color:#d1d5db">—</div>
           </div>
         </div>
-        <!-- 視覺化庫存佔比進度條 -->
-        <div class="progress-bar-wrap" title="綠色：有貨 / 紅色：已售罄 / 灰色：無法確認">
+        <div class="progress-bar-wrap">
           <div id="bar-in" class="bar-in" style="width: 0%"></div>
           <div id="bar-out" class="bar-out" style="width: 0%"></div>
           <div id="bar-unk" class="bar-unk" style="width: 0%"></div>
@@ -381,17 +154,19 @@
   </header>
 
   <main class="container main-content">
-    <!-- 通知提醒條 -->
-    <div id="notify-banner" class="notify-bar" style="display:none;">
-      <span>🔔 <strong>開啟即時補貨通知：</strong>當你標記星號（★）的目標抹茶補貨時，系統將第一時間彈出視窗通知你！</span>
-      <button class="btn-primary" onclick="requestNotifyPermission()">立即啟用通知</button>
+    <!-- 永遠顯示的通知控制與測試橫幅 -->
+    <div class="notify-bar">
+      <span>🔔 <strong>通知測試中心：</strong>點擊右側按鈕可授權並立刻發送測試推播，確認你的 Windows 或 iOS 裝置是否能收到通知。</span>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="requestNotifyPermission()">1. 啟用授權</button>
+        <button class="btn-primary" onclick="sendTestNotification()">2. 測試發送通知</button>
+      </div>
     </div>
 
-    <!-- 分類頁籤與篩選控制列 -->
     <section class="controls-panel">
       <div class="category-tabs" id="category-tabs">
         <button class="tab-btn active" data-cat="ALL" onclick="setCategory('ALL')">全部系列</button>
-        <button class="tab-btn" data-cat="Principal Matcha" onclick="setCategory('Principal Matcha')">高級抹茶 (Principal)</button>
+        <button class="tab-btn" data-cat="Principal Matcha" onclick="setCategory('Principal Matcha')">高級抹茶</button>
         <button class="tab-btn" data-cat="Tea Schools" onclick="setCategory('Tea Schools')">茶道流派專用</button>
         <button class="tab-btn" data-cat="Cooking Matcha" onclick="setCategory('Cooking Matcha')">烘焙/料理用</button>
         <button class="tab-btn" data-cat="Limited Edition" onclick="setCategory('Limited Edition')">季節限定</button>
@@ -409,7 +184,6 @@
       </div>
     </section>
 
-    <!-- 高密度數據表格（非字卡模式） -->
     <div class="table-wrapper">
       <table>
         <thead>
@@ -435,7 +209,6 @@
     let currentStatus = 'ALL';
     let watchlist = JSON.parse(localStorage.getItem('matcha_slayer_watchlist') || '[]');
 
-    // 自動判定商品分類
     function getCategory(name) {
       if (/Principal/i.test(name)) return 'Principal Matcha';
       if (/Urasenke|Omotesenke|Mushanokoji|School|Favored|Shoun/i.test(name)) return 'Tea Schools';
@@ -449,7 +222,7 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === cat);
       });
-      renderTable();
+        renderTable();
     }
 
     function setStatus(st) {
@@ -469,35 +242,35 @@
       renderTable();
     }
 
+    // 1. 請求通知授權
     function requestNotifyPermission() {
-      if ('Notification' in window) {
-        Notification.requestPermission().then(perm => {
-          if (perm === 'granted') {
-            document.getElementById('notify-banner').style.display = 'none';
-            new Notification('🍵 抹茶殺手通知已啟用', { body: '鎖定目標補貨時將立即提醒您！' });
-          }
-        });
+      if (!('Notification' in window)) {
+        alert('此瀏覽器不支援桌面通知功能。');
+        return;
       }
-    }
-
-    function checkRestockAlerts(products) {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      let restocked = [];
-      products.forEach(p => {
-        const id = p.sku || p.name;
-        const prevKey = 'ms_prev_' + id;
-        const prev = localStorage.getItem(prevKey);
-        if (watchlist.includes(id) && p.stock_status === 'in_stock' && prev === 'out_of_stock') {
-          restocked.push(p.name);
-        }
-        if (p.stock_status === 'in_stock' || p.stock_status === 'out_of_stock') {
-          localStorage.setItem(prevKey, p.stock_status);
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          alert('✅ 成功：通知權限已獲得授權！');
+        } else {
+          alert('❌ 失敗：通知權限被拒絕，請至瀏覽器設定中開啟。');
         }
       });
-      if (restocked.length > 0) {
-        new Notification('🔥 抹茶殺手｜目標商品補貨啦！', {
-          body: restocked.join('\n')
+    }
+
+    // 2. 觸發測試通知
+    function sendTestNotification() {
+      if (!('Notification' in window)) {
+        alert('此裝置不支援 Notification API。');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        new Notification('🍵 抹茶殺手測試通知', {
+          body: '太棒了！這是一則來自 Windows / iOS 的測試推播，代表系統運作正常！',
+          icon: 'https://images.emojiterra.com/google/android-11/512px/1f375.png'
         });
+      } else {
+        alert('請先點擊左側的「1. 啟用授權」按鈕並允許權限，才能發送測試通知！');
+        Notification.requestPermission();
       }
     }
 
@@ -538,7 +311,6 @@
           rowClass = 'row-soldout';
         }
 
-        // 清理名稱中可能夾帶的冗長價格字串
         const cleanName = (p.name || '未命名商品').split('¥')[0].trim();
 
         return `
@@ -591,15 +363,10 @@
           ? '最後成功同步：' + new Date(d.last_checked).toLocaleString('zh-TW')
           : '尚未成功同步';
 
-        checkRestockAlerts(allProducts);
         renderTable();
       } catch (e) {
         document.getElementById('table-body').innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#b91c1c;">讀取 data.json 失敗：${e.message}</td></tr>`;
       }
-    }
-
-    if ('Notification' in window && Notification.permission === 'default') {
-      document.getElementById('notify-banner').style.display = 'flex';
     }
 
     load();
