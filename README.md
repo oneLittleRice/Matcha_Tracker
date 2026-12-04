@@ -1,67 +1,75 @@
-# 抹茶殺手 MATCHA KILLER — Render 版
+# 抹茶殺手 MATCHA KILLER
 
-Flask 儀表板 + 輕量爬蟲。**不開瀏覽器**：用一般 HTTP 登入官方帳號，讀取商品目錄與商品頁，
-解析價格、規格與庫存。免費方案即可執行，手機瀏覽器直接開網址就能看。
+Flask 手機版商品監控儀表板。登入方式已統一為 **Render Environment 帳密 + Playwright Chromium**；登入、商品目錄與商品頁共用同一個 Browser Context，不再使用 requests 登入、手動 Cookie 匯出或 `auth_state.json`。
 
-## 運作方式
+## 登入與資料流程
 
-1. 服務啟動後**自動檢查一次**，之後每 `CHECK_INTERVAL` 秒（預設 30 分鐘，最低 10 分鐘）檢查一次。
-2. 目錄解析完成後（約數秒）就先顯示商品名稱與價格，接著逐頁補上規格與庫存。
-3. 最近一次成功的結果會存成快照（`data/snapshot.json`），重啟後馬上有資料可看。
-4. 失敗時頁面上方會顯示紅色橫幅：完整錯誤原因 + 每一步的 HTTP 狀態診斷。
+1. Render 啟動服務，從 Environment 讀取 `MARUKYU_EMAIL` 與 `MARUKYU_PASSWORD`。
+2. Playwright 啟動 Chromium，開啟官網帳戶頁並透過正常登入表單送出帳密。
+3. 保留同一個 Browser Context 的 Cookie、nonce 與登入狀態。
+4. 使用同一個 Page 讀取商品目錄及各商品頁。
+5. BeautifulSoup 解析商品名稱、價格、規格與庫存；不明確的庫存狀態顯示 `unknown`。
 
-庫存只有在頁面**明確標示**時才判為「有貨 / 缺貨」，否則顯示「未知」，不猜測。
-規格庫存優先讀 WooCommerce 的 `data-product_variations`，其次 CSS class，最後才是頁面文字。
+密碼不會寫入檔案、快照或診斷訊息。程式不會繞過 CAPTCHA、人機驗證、403/429、IP 封鎖或其他存取控制。
 
 ## 部署到 Render
 
-1. 把整個資料夾推到 GitHub（`.env` 已在 `.gitignore`，不要提交帳密）。
-2. Render → New → **Blueprint**，選這個 repo（會讀 `render.yaml`）；或 New → Web Service，手動設定：
-   - Runtime：**Python 3**（不需要 Docker）
-   - Build Command：`pip install -r requirements.txt`
-   - Start Command：`gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT main:app`
-3. Environment 新增：`MARUKYU_EMAIL`、`MARUKYU_PASSWORD`
-4. 部署完成後開 `https://你的網址/health`，約 10～60 秒內 `products` 會大於 0。
+1. 將整個專案資料夾推送到 GitHub。不要提交 `.env` 或任何帳密。
+2. Render 選 **New → Blueprint**，連接 GitHub repository，讓 Render 讀取 `render.yaml`；或建立 Web Service 並選 Docker。
+3. 等待 Docker build 完成。映像檔會安裝 Playwright 與 Chromium 執行環境。
+4. 到服務的 **Environment** 設定：
+   - `MARUKYU_EMAIL`：官網會員 Email
+   - `MARUKYU_PASSWORD`：官網會員密碼
+5. 儲存後重新部署。打開 `https://你的服務網址/health` 確認服務狀態，再開首頁查看檢查進度。
 
-> 若之前建立的是 Docker 版服務，請刪除重建，或把 Runtime 改回 Python。
+若已經建立舊的 Python Runtime 服務，請依 Blueprint 的 Docker 設定建立/更新服務；舊 Python Start Command 不適用於此版。
 
-## 環境變數（皆有預設值）
-
-| 變數 | 預設 | 說明 |
-|---|---|---|
-| `MARUKYU_EMAIL` / `MARUKYU_PASSWORD` | — | 官網帳密（必填） |
-| `ENABLE_SCHEDULER` | `true` | 啟動時與定時自動檢查 |
-| `CHECK_INTERVAL` | `1800` | 自動檢查間隔秒數（最低 600） |
-| `MAX_PRODUCTS_PER_CHECK` | `40` | 每次最多讀幾個商品頁（上限 80） |
-| `PRODUCT_PAGE_DELAY_SECONDS` | `0.8` | 商品頁之間的等待（最低 0.5） |
-| `MANUAL_CHECK_COOLDOWN` | `60` | 手動檢查最短間隔，避免手機連按 |
-| `MAX_CHECK_SECONDS` | `150` | 單次檢查時間上限 |
-
-## 本機執行與測試
+## 本機執行
 
 ```bash
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env   # 填入帳密
-python main.py         # http://localhost:10000
-pip install pytest && pytest -q tests
+playwright install chromium
+copy .env.example .env
+# 編輯 .env，填入 MARUKYU_EMAIL / MARUKYU_PASSWORD
+python main.py
 ```
 
-測試使用本機模擬的 WooCommerce 風格官網，涵蓋登入、規格解析、錯誤帳密、CAPTCHA、403。
+瀏覽 `http://localhost:10000`。
 
-## 限制與提醒
+## 重要環境變數
 
-- 程式**不會**繞過 CAPTCHA、403/429、人機驗證或任何存取控制，遇到就停止並顯示原因。
-- 若官網封鎖資料中心 IP（Render 屬於此類），橫幅會顯示 HTTP 403；此時只能改在自己的電腦執行。
-- 若官網的登入表單或商品列表需要 JavaScript 才會出現，輕量爬蟲讀不到，橫幅會明確說明。
-- Render 免費方案閒置 15 分鐘會休眠，喚醒後會讀取快照並重新檢查；重新部署會清空快照。
-- 請確認官網使用條款允許個人自動化存取，並維持低頻率。
+| 變數 | 預設 | 說明 |
+|---|---:|---|
+| `MARUKYU_EMAIL` | 空 | 官網登入 Email，必填 |
+| `MARUKYU_PASSWORD` | 空 | 官網密碼，必填 |
+| `ACCOUNT_URL` | 官網帳戶頁 | 登入頁網址 |
+| `CATALOG_URL` | Matcha 目錄 | 商品目錄網址 |
+| `ENABLE_SCHEDULER` | `true`（Render） | 啟用自動檢查 |
+| `CHECK_INTERVAL` | `1800` | 自動檢查間隔秒數，最低 600 |
+| `MAX_PRODUCTS_PER_CHECK` | `40` | 每輪最多檢查商品數 |
+| `PRODUCT_PAGE_DELAY_SECONDS` | `1.5` | 商品頁間隔，最低 0.5 秒 |
+| `MAX_CHECK_SECONDS` | `150` | 單輪檢查時間上限 |
+| `MANUAL_CHECK_COOLDOWN` | `60` | 手動檢查冷卻秒數 |
 
-## API
+## 功能/API
 
-| 路徑 | 方法 | 說明 |
-|---|---|---|
-| `/` | GET | 儀表板（支援手機版面） |
-| `/api/status` | GET | 商品、統計、執行狀態與診斷 |
-| `/api/search?q=` | GET | 搜尋商品／規格 |
-| `/api/check` | POST | 手動檢查（有冷卻時間） |
-| `/health` | GET | 健康檢查，含目前進度與錯誤 |
+- `/`：手機版 Dashboard
+- `/api/status`：商品、庫存統計、執行狀態
+- `/api/search?q=`：搜尋商品與規格
+- `/api/check`：手動啟動檢查（有冷卻時間）
+- `/health`：健康檢查
+
+## 故障判讀
+
+- `缺少 MARUKYU_EMAIL...`：Render Environment 未設定或變數名稱錯誤。
+- `登入失敗`：官網表單回報登入錯誤，請確認帳密。
+- `找不到帳號欄位/密碼欄位`：官網登入頁 DOM 可能已變更。
+- `CAPTCHA／人機驗證`：官網要求額外驗證；程式會停止，不會繞過。
+- `HTTP 403`：伺服器拒絕存取，不等同於密碼錯誤；可能與 Render 出口 IP 或官網政策有關。
+- `HTTP 429`：請求頻率受限。請降低檢查頻率，不要連續手動觸發。
+- 登入成功但目錄為 0 筆：檢查商品目錄 DOM、會員權限或商品是否由額外請求載入。
+
+Render 免費方案可能休眠，且本機檔案系統不應視為永久儲存。若需跨部署保存快照，應另接持久化資料庫或磁碟。
