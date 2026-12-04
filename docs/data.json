@@ -1,429 +1,433 @@
 {
-  "last_checked": "2026-12-04T15:21:49.322Z",
+  "last_checked": "2026-12-04T15:25:50.203Z",
+  "total_products": 53,
+  "in_stock": 5,
+  "out_of_stock": 48,
+  "unknown": 0,
   "products": [
     {
-      "name": "Principal matcha\nKiwami Choan\n¥12,600〜",
+      "name": "Principal matcha Kiwami Choan ¥12,600〜",
       "sku": "1g36020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.170Z"
     },
     {
-      "name": "Principal matcha\nTenju\n¥20,100〜",
+      "name": "Principal matcha Tenju ¥20,100〜",
       "sku": "1111020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.171Z"
     },
     {
-      "name": "Principal matcha\nChoan\n¥7,150〜",
+      "name": "Principal matcha Choan ¥7,150〜",
       "sku": "1121020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.171Z"
     },
     {
-      "name": "Principal matcha\nUnkaku\n¥3,700〜",
+      "name": "Principal matcha Unkaku ¥3,700〜",
       "sku": "1141020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.172Z"
     },
     {
-      "name": "Principal matcha\nWako\n¥2,400〜",
+      "name": "Principal matcha Wako ¥2,400〜",
       "sku": "1161020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.172Z"
     },
     {
-      "name": "Principal matcha\nEiju\n¥4,700〜",
+      "name": "Principal matcha Eiju ¥4,700〜",
       "sku": "1131020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.173Z"
     },
     {
-      "name": "Principal matcha\nKinrin\n¥3,000〜",
+      "name": "Principal matcha Kinrin ¥3,000〜",
       "sku": "1151020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.173Z"
     },
     {
-      "name": "Principal matcha\nYugen\n¥2,000〜",
+      "name": "Principal matcha Yugen ¥2,000〜",
       "sku": "1171020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.174Z"
     },
     {
-      "name": "Principal matcha\nChigi no Shiro\n¥2,920〜",
+      "name": "Principal matcha Chigi no Shiro ¥2,920〜",
       "sku": "1181040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.174Z"
     },
     {
-      "name": "Principal matcha\nIsuzu\n¥2,520〜",
+      "name": "Principal matcha Isuzu ¥2,520〜",
       "sku": "1191040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.175Z"
     },
     {
-      "name": "Principal matcha\nAoarashi\n¥2,120〜",
+      "name": "Principal matcha Aoarashi ¥2,120〜",
       "sku": "11a1040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥12,600",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.175Z"
     },
     {
-      "name": "Urasenke Konnichian HOUNSAI Sosho\nUrasenke School Favored Matcha Shoun no Mukashi\n¥4,200〜",
+      "name": "Urasenke Konnichian HOUNSAI Sosho Urasenke School Favored Matcha Shoun no Mukashi ¥4,200〜",
       "sku": "1152020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1152020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.176Z"
     },
     {
-      "name": "Yabunouchi Ennan INYUSAI Iemoto\nYabunouchi School Iemoto Favored Matcha Yoyo no Shiro\n¥2,400〜",
+      "name": "Yabunouchi Ennan INYUSAI Iemoto Yabunouchi School Iemoto Favored Matcha Yoyo no Shiro ¥2,400〜",
       "sku": "1f62020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f62020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.177Z"
     },
     {
-      "name": "Yabunouchi Ennan INYUSAI Iemoto\nYabunouchi School Iemoto Favored Matcha Hekiun no Mukashi\n¥3,700〜",
+      "name": "Yabunouchi Ennan INYUSAI Iemoto Yabunouchi School Iemoto Favored Matcha Hekiun no Mukashi ¥3,700〜",
       "sku": "1f52020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f52020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.178Z"
     },
     {
-      "name": "Urasenke Konnichian ZABOSAI Iemoto\nUrasenke School Favored Matcha Shoka no Mukashi\n¥4,200〜",
+      "name": "Urasenke Konnichian ZABOSAI Iemoto Urasenke School Favored Matcha Shoka no Mukashi ¥4,200〜",
       "sku": "1172020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1172020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.179Z"
     },
     {
-      "name": "Urasenke Konnichian ZABOSAI Iemoto\nUrasenke School Favored Matcha Seijo no Shiro\n¥2,400〜",
+      "name": "Urasenke Konnichian ZABOSAI Iemoto Urasenke School Favored Matcha Seijo no Shiro ¥2,400〜",
       "sku": "1182020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1182020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.180Z"
     },
     {
-      "name": "Urasenke Konnichian HOUNSAI Sosho\nUrasenke School Favored Matcha Keichi no Mukashi\n¥4,700〜",
+      "name": "Urasenke Konnichian HOUNSAI Sosho Urasenke School Favored Matcha Keichi no Mukashi ¥4,700〜",
       "sku": "1112020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1112020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.181Z"
     },
     {
-      "name": "Urasenke Konnichian HOUNSAI Sosho\nUrasenke School Favored Matcha Tama no Shiro\n¥2,400〜",
+      "name": "Urasenke Konnichian HOUNSAI Sosho Urasenke School Favored Matcha Tama no Shiro ¥2,400〜",
       "sku": "1132020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1132020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.182Z"
     },
     {
-      "name": "Urasenke Konnichian HOUNSAI Sosho\nUrasenke School Favored Matcha Kiun\n¥3,700〜",
+      "name": "Urasenke Konnichian HOUNSAI Sosho Urasenke School Favored Matcha Kiun ¥3,700〜",
       "sku": "1122020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1122020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.184Z"
     },
     {
-      "name": "Urasenke Konnichian HOUNSAI Sosho\nUrasenke School Favored Matcha Shohaku\n¥2,000〜",
+      "name": "Urasenke Konnichian HOUNSAI Sosho Urasenke School Favored Matcha Shohaku ¥2,000〜",
       "sku": "1142020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1142020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.321Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.185Z"
     },
     {
-      "name": "Omotesenke Fushin'an JIMYOSAI Sosho\nOmotesenke School Favored Matcha Myofu no Mukashi\n¥4,700〜",
+      "name": "Omotesenke Fushin'an JIMYOSAI Sosho Omotesenke School Favored Matcha Myofu no Mukashi ¥4,700〜",
       "sku": "1192020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1192020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.186Z"
     },
     {
-      "name": "Omotesenke Fushin'an JIMYOSAI Sosho\nOmotesenke School Favored Matcha Saiun\n¥3,700〜",
+      "name": "Omotesenke Fushin'an JIMYOSAI Sosho Omotesenke School Favored Matcha Saiun ¥3,700〜",
       "sku": "11a2020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a2020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.187Z"
     },
     {
-      "name": "Omotesenke Fushin'an JIMYOSAI Sosho\nOmotesenke School Favored Matcha Sanyu no Shiro\n¥4,520",
+      "name": "Omotesenke Fushin'an JIMYOSAI Sosho Omotesenke School Favored Matcha Sanyu no Shiro ¥4,520",
       "sku": "11b2040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b2040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.188Z"
     },
     {
-      "name": "Omotesenke Fushin'an JIMYOSAI Sosho\nOmotesenke School Favored Matcha Kissho\n¥2,000〜",
+      "name": "Omotesenke Fushin'an JIMYOSAI Sosho Omotesenke School Favored Matcha Kissho ¥2,000〜",
       "sku": "11c2020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11c2020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.189Z"
     },
     {
-      "name": "Omotesenke Fushin'an YUYUSAI Iemoto\nOmotesenke School Yuyusai Iemoto Favored Matcha Saiho no Mukashi\n¥4,200〜",
+      "name": "Omotesenke Fushin'an YUYUSAI Iemoto Omotesenke School Yuyusai Iemoto Favored Matcha Saiho no Mukashi ¥4,200〜",
       "sku": "1f68020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f68020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.190Z"
     },
     {
-      "name": "Omotesenke Fushin'an YUYUSAI Iemoto\nOmotesenke School Yuyusai Iemoto Favored Matcha Yukyu no Shiro\n¥2,400〜",
+      "name": "Omotesenke Fushin'an YUYUSAI Iemoto Omotesenke School Yuyusai Iemoto Favored Matcha Yukyu no Shiro ¥2,400〜",
       "sku": "1f78020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f78020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.191Z"
     },
     {
-      "name": "Mushakoji Senke Kankyuan FUTETSUSAI Iemoto\nMushakojisenke School Favored Matcha Suisho no Mukashi\n¥3,700〜",
+      "name": "Mushakoji Senke Kankyuan FUTETSUSAI Iemoto Mushakojisenke School Favored Matcha Suisho no Mukashi ¥3,700〜",
       "sku": "1114020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1114020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.192Z"
     },
     {
-      "name": "Mushakoji Senke Kankyuan FUTETSUSAI Iemoto\nMushakojisenke School Favored Matcha Shofu\n¥2,400〜",
+      "name": "Mushakoji Senke Kankyuan FUTETSUSAI Iemoto Mushakojisenke School Favored Matcha Shofu ¥2,400〜",
       "sku": "1124020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1124020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.192Z"
     },
     {
-      "name": "Yabunouchi Ennan SEISEISAI Iemoto\nYabunouchi School Favored Matcha Seiwa no Shiro\n¥3,700〜",
+      "name": "Yabunouchi Ennan SEISEISAI Iemoto Yabunouchi School Favored Matcha Seiwa no Shiro ¥3,700〜",
       "sku": "1144020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1144020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.193Z"
     },
     {
-      "name": "Yabunouchi Ennan SEISEISAI Iemoto\nYabunouchi School Favored Matcha Ao no Mori\n¥2,400〜",
+      "name": "Yabunouchi Ennan SEISEISAI Iemoto Yabunouchi School Favored Matcha Ao no Mori ¥2,400〜",
       "sku": "1154020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1154020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.194Z"
     },
     {
-      "name": "Enshuryu Fudenan KOBORISOJITSU Iemoto\nEnshuryu School Favored Matcha Ichigen no Shiro\n¥3,700〜",
+      "name": "Enshuryu Fudenan KOBORISOJITSU Iemoto Enshuryu School Favored Matcha Ichigen no Shiro ¥3,700〜",
       "sku": "1143020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1143020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.195Z"
     },
     {
-      "name": "Enshuryu Fudenan KOBORISOJITSU Iemoto\nEnshuryu School Favored Matcha Hatsu no Mori\n¥2,400〜",
+      "name": "Enshuryu Fudenan KOBORISOJITSU Iemoto Enshuryu School Favored Matcha Hatsu no Mori ¥2,400〜",
       "sku": "1153020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1153020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.196Z"
     },
     {
-      "name": "Sohenryu Fushinan YUYUSAI Iemoto\nSohenryu School Favored Matcha Kokonoe no Mukashi\n¥7,120〜",
+      "name": "Sohenryu Fushinan YUYUSAI Iemoto Sohenryu School Favored Matcha Kokonoe no Mukashi ¥7,120〜",
       "sku": "1183040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1183040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.197Z"
     },
     {
-      "name": "Sohenryu Fushinan YUYUSAI Iemoto\nSohenryu School Favored Matcha Miya no Shiro\n¥3,000〜",
+      "name": "Sohenryu Fushinan YUYUSAI Iemoto Sohenryu School Favored Matcha Miya no Shiro ¥3,000〜",
       "sku": "11c3020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11c3020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.198Z"
     },
     {
-      "name": "Sohenryu Fushinan YUYUSAI Iemoto\nSohenryu School Favored Matcha Tomo no Shiro\n¥3,720〜",
+      "name": "Sohenryu Fushinan YUYUSAI Iemoto Sohenryu School Favored Matcha Tomo no Shiro ¥3,720〜",
       "sku": "1d23040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d23040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥4,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.199Z"
     },
     {
-      "name": "Daitokuji Temple Favored\nDaitokuji Temple Favored Matcha Itteikisui (GOLD)\n¥8,120",
+      "name": "Daitokuji Temple Favored Daitokuji Temple Favored Matcha Itteikisui (GOLD) ¥8,120",
       "sku": "1134040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1134040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥8,120",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.199Z"
     },
     {
-      "name": "Daitokuji Temple Favored\nDaitokuji Temple Favored Matcha Itteikisui\n¥5,720",
+      "name": "Daitokuji Temple Favored Daitokuji Temple Favored Matcha Itteikisui ¥5,720",
       "sku": "11a4040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a4040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥8,120",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.199Z"
     },
     {
-      "name": "Shokokuji Temple Favored\nShokokuji Temple Favored Matcha Mannen no Midori\n¥7,120",
+      "name": "Shokokuji Temple Favored Shokokuji Temple Favored Matcha Mannen no Midori ¥7,120",
       "sku": "1174040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1174040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥8,120",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.199Z"
     },
     {
-      "name": "Shokokuji Temple Favored\nShokokuji Temple Favored Matcha Joko\n¥4,520",
+      "name": "Shokokuji Temple Favored Shokokuji Temple Favored Matcha Joko ¥4,520",
       "sku": "1184040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1184040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥8,120",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.199Z"
     },
     {
-      "name": "Limited Edition Teas\nLow Caffeine Matcha\n¥2,200〜",
+      "name": "Limited Edition Teas Low Caffeine Matcha ¥2,200〜",
       "sku": "1f94020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥2,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.200Z"
     },
     {
-      "name": "Limited Edition Teas\nChristmas Limited Edition Matcha Seiya no Shiro\n¥2,400〜",
+      "name": "Limited Edition Teas Christmas Limited Edition Matcha Seiya no Shiro ¥2,400〜",
       "sku": "1d48020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥2,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.200Z"
     },
     {
-      "name": "Limited Edition Teas\nMatcha Obukucha\n¥3,000〜",
+      "name": "Limited Edition Teas Matcha Obukucha ¥3,000〜",
       "sku": "1155020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥2,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.200Z"
     },
     {
-      "name": "Limited Edition Teas\nMatcha Obukucha (GOLD)\n¥4,600〜",
+      "name": "Limited Edition Teas Matcha Obukucha (GOLD) ¥4,600〜",
       "sku": "1145020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥2,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.200Z"
     },
     {
-      "name": "Limited Edition Teas\nMatcha for cold water Suzukumo\n¥2,900〜",
+      "name": "Limited Edition Teas Matcha for cold water Suzukumo ¥2,900〜",
       "sku": "1dbd020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1dbd020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥2,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.201Z"
     },
     {
-      "name": "Limited Edition Teas\nGabaron Matcha\n¥3,920",
+      "name": "Limited Edition Teas Gabaron Matcha ¥3,920",
       "sku": "11b5040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b5040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥2,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.201Z"
     },
     {
-      "name": "Limited Edition Teas\nMatcha for cold water Awaraku\n¥2,100〜",
+      "name": "Limited Edition Teas Matcha for cold water Awaraku ¥2,100〜",
       "sku": "1dcd020c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1dcd020c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥2,200",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.201Z"
     },
     {
-      "name": "Matcha for Cooking\nWakatake\n¥3,340〜",
+      "name": "Matcha for Cooking Wakatake ¥3,340〜",
       "sku": "11b1100c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥3,340",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.201Z"
     },
     {
-      "name": "Matcha for Cooking\nCooking Matcha (in a sifter can) – Excellent\n¥1,720",
+      "name": "Matcha for Cooking Cooking Matcha (in a sifter can) – Excellent ¥1,720",
       "sku": "1262040c1",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1262040c1",
-      "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "price": "¥3,340",
+      "stock_status": "out_of_stock",
+      "last_checked": "2026-12-04T15:25:50.201Z"
     },
     {
-      "name": "Sweetened Matcha\nSweetened Matcha – Excellent\n¥1,200〜",
+      "name": "Sweetened Matcha Sweetened Matcha – Excellent ¥1,200〜",
       "sku": "1186000cc",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1186000cc",
+      "price": "¥1,200",
       "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "last_checked": "2026-12-04T15:25:50.201Z"
     },
     {
-      "name": "Sweetened Matcha\nSweetened Matcha – Designed For Milk\n¥1,200〜",
+      "name": "Sweetened Matcha Sweetened Matcha – Designed For Milk ¥1,200〜",
       "sku": "1c55000cc",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1c55000cc",
+      "price": "¥1,200",
       "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "last_checked": "2026-12-04T15:25:50.202Z"
     },
     {
-      "name": "Sweetened Matcha\nHojicha Mix\n¥800",
+      "name": "Sweetened Matcha Hojicha Mix ¥800",
       "sku": "1g28200c6",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g28200c6",
+      "price": "¥1,200",
       "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "last_checked": "2026-12-04T15:25:50.202Z"
     },
     {
-      "name": "Sweetened Matcha\nMatcha Mix\n¥1,300〜",
+      "name": "Sweetened Matcha Matcha Mix ¥1,300〜",
       "sku": "1g9d000cc",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g9d000cc",
+      "price": "¥1,200",
       "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "last_checked": "2026-12-04T15:25:50.202Z"
     },
     {
-      "name": "Sweetened Matcha\nMatcha Soda\n¥1,250〜",
+      "name": "Sweetened Matcha Matcha Soda ¥1,250〜",
       "sku": "1d9d000cc",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d9d000cc",
+      "price": "¥1,200",
       "stock_status": "in_stock",
-      "purchasable": true,
-      "last_checked": "2026-12-04T15:21:49.322Z"
+      "last_checked": "2026-12-04T15:25:50.202Z"
     }
   ]
 }
