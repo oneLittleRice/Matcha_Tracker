@@ -1,30 +1,10 @@
-# 敏感環境變數與憑證 (絕對不上傳 GitHub)
 .env
 .env.*
 !.env.example
-secrets/
-*.pem
-*.key
-
-# 瀏覽器階段資料與快取
-browser_data/
-playwright/.auth/
-data/*.json
-!data/.gitkeep
-
-# 資料庫與日誌
-*.db
-*.sqlite
-*.sqlite3
-*.log
-logs/
-
-# Python 快取與虛擬環境
 __pycache__/
 *.py[cod]
-*$py.class
 .venv/
 venv/
-env/
-.pytest_cache/
-.DS_Store
+secrets/
+auth_state.json
+playwright/.cache/

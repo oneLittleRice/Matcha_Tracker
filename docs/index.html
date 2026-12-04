@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <title>抹茶殺手｜庫存監控</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#24352b;background:#f6f4ed}
+    *{box-sizing:border-box}body{margin:0}.wrap{max-width:1000px;margin:auto;padding:28px 18px 60px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    h1{margin:0;font-size:28px}.muted{color:#68766d;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}
+    .stat,.panel,.product{background:white;border:1px solid #e5e8df;border-radius:14px;padding:16px}
+    .stat strong{display:block;font-size:26px;margin-top:4px}.toolbar{display:flex;gap:10px;margin:16px 0}
+    input{width:100%;padding:12px;border:1px solid #ccd5ca;border-radius:10px;font-size:16px}
+    .list{display:grid;gap:10px}.product{display:flex;justify-content:space-between;gap:14px;align-items:center}
+    .product a{color:#245b3d;text-decoration:none;font-weight:650}.product a:hover{text-decoration:underline}
+    .pill{white-space:nowrap;border-radius:99px;padding:5px 10px;font-size:12px;background:#edf0eb}
+    .in_stock{background:#e1f3e6;color:#176331}.out_of_stock{background:#f9e5e2;color:#9b3027}.unknown{background:#f0eee5;color:#75652e}
+    .warning{margin:16px 0;padding:12px;border-radius:10px;background:#fff3df;color:#79531b;display:none}
+    @media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.product{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body><main class="wrap">
+  <header><div><h1>🍵 抹茶殺手</h1><div class="muted">Marukyu Koyamaen 商品目錄監控</div></div><div class="muted" id="updated">尚未更新</div></header>
+  <section class="stats">
+    <div class="stat"><span class="muted">商品總數</span><strong id="total">—</strong></div>
+    <div class="stat"><span class="muted">有庫存</span><strong id="in">—</strong></div>
+    <div class="stat"><span class="muted">已售罄</span><strong id="out">—</strong></div>
+    <div class="stat"><span class="muted">無法確認</span><strong id="unknown">—</strong></div>
+  </section>
+  <div id="warning" class="warning"></div>
+  <section class="panel"><div class="toolbar"><input id="search" type="search" placeholder="搜尋商品名稱…" aria-label="搜尋商品名稱"></div><div id="products" class="list">正在讀取資料…</div></section>
+  <p class="muted">資料由 GitHub Actions 定時更新。庫存顯示「無法確認」代表頁面沒有明確庫存文字，不會推測為有貨或售罄。</p>
+</main>
+<script>
+const labels={in_stock:'有庫存',out_of_stock:'已售罄',unknown:'無法確認'};let all=[];
+function render(){const q=document.querySelector('#search').value.trim().toLowerCase();const rows=all.filter(p=>(p.name||'').toLowerCase().includes(q));const root=document.querySelector('#products');root.innerHTML='';if(!rows.length){root.textContent='沒有符合的商品';return;}for(const p of rows){const el=document.createElement('div');el.className='product';const a=document.createElement('a');a.href=p.url||'#';a.target='_blank';a.rel='noopener noreferrer';a.textContent=p.name||'未命名商品';const right=document.createElement('div');right.style.display='flex';right.style.gap='10px';right.style.alignItems='center';const price=document.createElement('span');price.className='muted';price.textContent=p.price||'';const badge=document.createElement('span');badge.className='pill '+(p.stock_status||'unknown');badge.textContent=labels[p.stock_status]||labels.unknown;right.append(price,badge);el.append(a,right);root.append(el);}}
+async function load(){try{const r=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();all=d.products||[];document.querySelector('#total').textContent=d.total_products??all.length;document.querySelector('#in').textContent=d.in_stock??0;document.querySelector('#out').textContent=d.out_of_stock??0;document.querySelector('#unknown').textContent=d.unknown??all.length;document.querySelector('#updated').textContent=d.last_checked?'最後成功檢查：'+new Date(d.last_checked).toLocaleString('zh-TW'):'尚未成功檢查';if(d.status==='error'){const w=document.querySelector('#warning');w.style.display='block';w.textContent='最近一次更新失敗，畫面保留上一份成功資料。錯誤：'+(d.error||'未知錯誤');}render();}catch(e){document.querySelector('#products').textContent='讀取資料失敗：'+e.message;}}
+document.querySelector('#search').addEventListener('input',render);load();
+</script></body></html>
