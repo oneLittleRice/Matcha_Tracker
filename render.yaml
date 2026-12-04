@@ -1,20 +1,7 @@
 services:
   - type: web
     name: marukyu-matcha-monitor
-    runtime: python
-    plan: free
+    env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
-    envVars:
-      - key: APP_NAME
-        value: 抹茶殺手
-      - key: LOG_LEVEL
-        value: INFO
-      - key: ENABLE_SCHEDULER
-        value: "false"
-      - key: ENABLE_MANUAL_CHECK
-        value: "true"
-      - key: DASHBOARD_PASSCODE
-        sync: false
-      - key: INGEST_SECRET_TOKEN
-        sync: false
+    startCommand: gunicorn app:app
+    plan: free

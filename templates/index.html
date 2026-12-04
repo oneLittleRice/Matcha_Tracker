@@ -1,408 +1,47 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ app_name }} - 庫存監控與診斷儀表板</title>
-  <style>
-    :root {
-      --bg: #f4f7f2;
-      --card: #ffffff;
-      --primary: #2f5d3a;
-      --primary-hover: #24482d;
-      --accent: #5c8d65;
-      --danger: #b91c1c;
-      --warn: #b45309;
-      --ok: #15803d;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #dce5d8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    header h1 { margin: 0; font-size: 1.3rem; }
-    .badge {
-      background: rgba(255,255,255,0.18);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-    }
-    .container {
-      max-width: 1120px;
-      margin: 20px auto;
-      padding: 0 16px;
-      display: grid;
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .card h2 {
-      margin: 0 0 12px 0;
-      font-size: 1.05rem;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    .form-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    input[type="text"], input[type="email"], input[type="password"] {
-      flex: 1;
-      min-width: 180px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-    button:hover { background: var(--primary-hover); }
-    button.secondary { background: #4b5563; }
-    button.danger { background: var(--danger); }
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .status-bar span strong { color: var(--text); }
-    .alert-box {
-      padding: 12px 14px;
-      border-radius: 8px;
-      margin-top: 10px;
-      font-size: 0.9rem;
-      display: none;
-    }
-    .alert-box.error {
-      display: block;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: var(--danger);
-    }
-    .alert-box.info {
-      display: block;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: var(--ok);
-    }
-    .log-box {
-      background: #111827;
-      color: #e5e7eb;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      padding: 12px;
-      border-radius: 8px;
-      max-height: 260px;
-      overflow-y: auto;
-    }
-    .log-line { margin-bottom: 4px; border-bottom: 1px solid #1f2937; padding-bottom: 3px; }
-    .log-ok { color: #4ade80; }
-    .log-fail { color: #f87171; font-weight: bold; }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .product-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #fafcf9;
-    }
-    .stock-pill {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-    .in_stock { background: #dcfce7; color: #166534; }
-    .out_of_stock { background: #fee2e2; color: #991b1b; }
-    .unknown { background: #fef3c7; color: #92400e; }
-    code {
-      background: #eef2ec;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.86rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶紀錄 Tea Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <header>
-    <h1>🍵 {{ app_name }}</h1>
-    <div>
-      <span class="badge" id="sourceBadge">資料來源：載入中...</span>
-      <span class="badge" id="viewerIpBadge">您的 IP：偵測中...</span>
-    </div>
-  </header>
-
-  <div class="container">
-    {% if passcode_required %}
-    <div class="card">
-      <h2>🔒 儀表板存取驗證</h2>
-      <div class="form-row">
-        <input type="password" id="passcodeInput" placeholder="請輸入管理存取密碼 (DASHBOARD_PASSCODE)" />
-        <button onclick="savePasscode()">解鎖並載入資料</button>
-      </div>
-    </div>
-    {% endif %}
-
-    <div class="grid-2">
-      <!-- 模式 A：透過自己網路 IP 登入並推播至 Render (推薦，100% 避開雲端 IP 封鎖) -->
-      <div class="card">
-        <h2>🏠 模式 A：使用自己網路 IP 登入並同步至 Render（推薦）</h2>
-        <p style="font-size: 0.9rem; color: var(--muted); margin-top: 0;">
-          若 Render 雲端機房 IP 遭丸久小山園防火牆或驗證碼攔截，請在自己電腦執行本機代理腳本，使用<strong>您家裡/手機的真實網路 IP</strong> 直接登入官網，再將結果安全推播至此畫面渲染（帳密完全不經過 Render）：
-        </p>
-        <div style="background:#f8faf7; border:1px solid var(--border); padding:10px; border-radius:8px; font-size:0.86rem;">
-          1. 在本機專案目錄執行：<code>python local_agent.py</code><br/>
-          2. 輸入此 Render 網址與 <code>INGEST_SECRET_TOKEN</code><br/>
-          3. 輸入官網帳密（僅留存在本機記憶體），完成後本頁將自動渲染最新庫存！
-        </div>
-      </div>
-
-      <!-- 模式 B：直接透過伺服器端登入 -->
-      <div class="card">
-        <h2>☁️ 模式 B：雲端直接登入與連線探測</h2>
-        <div class="form-row">
-          <input type="email" id="emailInput" placeholder="丸久小山園帳號 (Email)" autocomplete="off" />
-          <input type="password" id="passwordInput" placeholder="官網密碼 (僅存於記憶體)" autocomplete="new-password" />
-        </div>
-        <div class="form-row">
-          <button onclick="doLogin()">登入並檢查庫存</button>
-          <button class="secondary" onclick="doManualCheck()">立即重試檢查</button>
-          <button class="secondary" onclick="doProbe()">探測官網連線</button>
-          <button class="danger" onclick="doLogout()">清除記憶體帳密</button>
-        </div>
-        <div id="actionMsg" class="alert-box"></div>
-      </div>
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-4xl mx-auto p-6">
+        <header class="flex justify-between items-center mb-6 bg-white p-4 rounded-xl shadow-sm">
+            <h1 class="text-xl font-bold flex items-center gap-2">🍵 茶紀錄 Tea Tracker</h1>
+            <button onclick="syncData()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-emerald-700 transition">同步資料</button>
+        </header>
+        
+        <main class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-gray-500 text-sm font-medium">服役中茶罐</h3>
+                <p class="text-3xl font-bold mt-2">5 <span class="text-sm font-normal text-gray-400">罐開罐中</span></p>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-gray-500 text-sm font-medium">30天快到期</h3>
+                <p class="text-3xl font-bold mt-2 text-amber-600">2 <span class="text-sm font-normal text-gray-400">罐需優先喝</span></p>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-gray-500 text-sm font-medium">本月沖泡</h3>
+                <p class="text-3xl font-bold mt-2">5 <span class="text-sm font-normal text-gray-400">杯 (21g)</span></p>
+            </div>
+        </main>
     </div>
 
-    <!-- 執行狀態與步驟化診斷 Log -->
-    <div class="card">
-      <h2>
-        <span>🩺 步驟化診斷 Log（精準定位卡在哪一步驟）</span>
-        <button class="secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="refreshStatus()">手動重新整理</button>
-      </h2>
-      <div class="status-bar" style="margin-bottom: 10px;">
-        <span>目前進度：<strong id="progressText">-</strong></span>
-        <span>使用帳號：<strong id="accountText">-</strong></span>
-        <span>最後更新：<strong id="lastCheckedText">-</strong></span>
-        <span>商品統計：<strong id="statsText">-</strong></span>
-      </div>
-      <div id="errorBanner" class="alert-box error"></div>
-      <div class="log-box" id="diagLogBox">
-        <div class="log-line">等待載入診斷紀錄...</div>
-      </div>
-    </div>
-
-    <!-- 商品庫存渲染區 -->
-    <div class="card">
-      <h2>
-        <span>📦 商品庫存即時渲染</span>
-        <input type="text" id="searchInput" placeholder="搜尋抹茶名稱..." style="max-width: 240px;" oninput="renderProducts()" />
-      </h2>
-      <div class="products-grid" id="productsGrid">
-        <div style="color: var(--muted);">尚無商品資料，請先透過模式 A 或模式 B 同步庫存。</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let cachedProducts = [];
-
-    function getHeaders() {
-      const headers = { "Content-Type": "application/json" };
-      const code = sessionStorage.getItem("dashboard_passcode");
-      if (code) headers["X-Dashboard-Passcode"] = code;
-      return headers;
-    }
-
-    function savePasscode() {
-      const val = document.getElementById("passcodeInput").value.trim();
-      sessionStorage.setItem("dashboard_passcode", val);
-      refreshStatus();
-    }
-
-    function showActionMsg(text, isError = false) {
-      const box = document.getElementById("actionMsg");
-      box.textContent = text;
-      box.className = "alert-box " + (isError ? "error" : "info");
-    }
-
-    async function doLogin() {
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      if (!email || !password) {
-        showActionMsg("防呆提示：請先輸入完整的官網帳號與密碼！", true);
-        return;
-      }
-      showActionMsg("正在傳送至後端執行步驟化登入，請觀察下方診斷 Log...");
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: getHeaders(),
-        body: JSON.stringify({ email, password })
-      });
-      const data = await res.json();
-      document.getElementById("passwordInput").value = "";
-      showActionMsg(data.message || "已觸發登入", !res.ok);
-      setTimeout(refreshStatus, 1200);
-    }
-
-    async function doManualCheck() {
-      const res = await fetch("/api/check", { method: "POST", headers: getHeaders() });
-      const data = await res.json();
-      showActionMsg(data.message || "已觸發檢查", !res.ok);
-      setTimeout(refreshStatus, 1000);
-    }
-
-    async function doLogout() {
-      const res = await fetch("/api/logout", { method: "POST", headers: getHeaders() });
-      const data = await res.json();
-      showActionMsg(data.message || "已清除");
-      refreshStatus();
-    }
-
-    async function doProbe() {
-      showActionMsg("正在探測丸久小山園登入頁面與防火牆狀態...");
-      const res = await fetch("/api/probe", { headers: getHeaders() });
-      const data = await res.json();
-      if (data.ok) {
-        showActionMsg(
-          `探測完成：HTTP ${data.status_code} | Cloudflare=${data.via_cloudflare} | 驗證碼=${data.has_captcha_marker} | 密碼表單=${data.has_password_form}`,
-          data.has_captcha_marker || !data.has_password_form
-        );
-      } else {
-        showActionMsg(`探測失敗：${data.error || "無法連線"}`, true);
-      }
-      if (data.diagnostics) renderLogs(data.diagnostics);
-    }
-
-    function renderLogs(logs) {
-      const box = document.getElementById("diagLogBox");
-      if (!logs || logs.length === 0) {
-        box.innerHTML = '<div class="log-line">目前尚無步驟紀錄。</div>';
-        return;
-      }
-      box.innerHTML = logs.map(item => {
-        const cls = item.ok ? "log-ok" : "log-fail";
-        const tag = item.ok ? "[成功]" : "[失敗]";
-        return `<div class="log-line"><span class="${cls}">${item.time || ""} ${tag} [${item.step}]</span> ${escapeHtml(item.detail || "")}</div>`;
-      }).join("");
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function renderProducts() {
-      const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const grid = document.getElementById("productsGrid");
-      const filtered = cachedProducts.filter(p => !kw || (p.name || "").toLowerCase().includes(kw));
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div style="color: var(--muted);">目前沒有符合條件的商品資料。</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(p => `
-        <div class="product-card">
-          <div>
-            <div style="font-weight: 700; font-size: 0.96rem;">${escapeHtml(p.name)}</div>
-            <div style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;">${escapeHtml(p.price || "價格請見官網")}</div>
-          </div>
-          <div>
-            <span class="stock-pill ${escapeHtml(p.stock_status || "unknown")}">${escapeHtml(p.stock_label || "未知")}</span>
-            ${p.url ? `<div style="margin-top:8px;"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:var(--primary);">前往官網頁面 ↗</a></div>` : ""}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    async function refreshStatus() {
-      try {
-        const res = await fetch("/api/status", { headers: getHeaders() });
-        if (res.status === 401) {
-          showActionMsg("請先輸入管理存取密碼 (DASHBOARD_PASSCODE) 解鎖！", true);
-          return;
+    <script>
+        function syncData() {
+            fetch('/api/data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ timestamp: new Date().toISOString() })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('同步成功！');
+            })
+            .catch(err => console.error('同步失敗', err));
         }
-        const data = await res.json();
-        const rt = data.runtime || {};
-
-        document.getElementById("sourceBadge").textContent =
-          `來源：${rt.source || "未知"} ${rt.client_ip_hint ? "(" + rt.client_ip_hint + ")" : ""}`;
-        document.getElementById("viewerIpBadge").textContent = `您的 IP：${data.viewer_ip || "-"}`;
-        document.getElementById("progressText").textContent = rt.progress || "idle";
-        document.getElementById("accountText").textContent = rt.active_account || "-";
-        document.getElementById("lastCheckedText").textContent = data.last_checked || "尚未檢查";
-        document.getElementById("statsText").textContent =
-          `共 ${data.total_products} 項（有貨 ${data.in_stock} / 缺貨 ${data.out_of_stock}）`;
-
-        const errBanner = document.getElementById("errorBanner");
-        if (rt.last_error) {
-          errBanner.style.display = "block";
-          errBanner.textContent = `❌ 卡在步驟 [${rt.last_error_step || "未知"}]：${rt.last_error}`;
-        } else {
-          errBanner.style.display = "none";
-        }
-
-        renderLogs(rt.diagnostics || []);
-        cachedProducts = data.products || [];
-        renderProducts();
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    refreshStatus();
-    setInterval(refreshStatus, 5000);
-  </script>
+    </script>
 </body>
 </html>
