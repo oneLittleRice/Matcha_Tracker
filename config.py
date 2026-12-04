@@ -52,9 +52,9 @@ def sanitize_log_text(text: str, extra_secrets: list[str] | None = None) -> str:
         if sec and len(sec) >= 3:
             cleaned = cleaned.replace(sec, "***REDACTED***")
 
-    # 遮罩常見表單或 Header 中的敏感欄位
+    # 修正後的寫法
     cleaned = re.sub(
-        r'(password|passwd|token|secret|cookie|authorization)["'\s:=]+([^&"'\s,;]+)',
+        r'(password|passwd|token|secret|cookie|authorization)[\s:=]+([^\s&;]+)',
         r'\1=***REDACTED***',
         cleaned,
         flags=re.IGNORECASE,
