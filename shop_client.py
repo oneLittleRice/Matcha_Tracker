@@ -172,6 +172,9 @@ class ShopClient:
 
         payload[email_field_name] = email
         payload[pass_field_name] = password
+        # 補上 LiveCommerce 圖片登入按鈕的點擊座標，模擬真人點擊
+        payload["x"] = "42"
+        payload["y"] = "16"
 
         hidden_keys = [k for k in payload.keys() if k not in (email_field_name, pass_field_name)]
         self.record_step(
