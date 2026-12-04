@@ -54,6 +54,28 @@
       </section>
 
       <section class="stats-grid">
+<form id="web-login-form">
+  <input type="text" name="username" placeholder="官網帳號 / Email" required />
+  <input type="password" name="password" placeholder="官網密碼" required />
+  <button type="submit">送出並登入官網抓取</button>
+</form>
+
+<script>
+document.getElementById("web-login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const res = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: form.username.value,
+      password: form.password.value,
+    }),
+  });
+  const data = await res.json();
+  alert(data.message || "已送出");
+});
+</script>
         <article class="stat-card stat-total"><div class="stat-top"><span>追蹤商品</span><span class="stat-icon">◈</span></div><div class="stat-value" id="totalProducts">—</div><div class="stat-foot">PRODUCTS IN CATALOG</div></article>
         <article class="stat-card stat-stock"><div class="stat-top"><span>確認有貨</span><span class="stat-icon">↗</span></div><div class="stat-value" id="inStock">—</div><div class="stat-foot">CONFIRMED IN STOCK</div></article>
         <article class="stat-card stat-out"><div class="stat-top"><span>確認缺貨</span><span class="stat-icon">⌁</span></div><div class="stat-value" id="outStock">—</div><div class="stat-foot">CONFIRMED SOLD OUT</div></article>

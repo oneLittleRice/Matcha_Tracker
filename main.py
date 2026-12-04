@@ -11,7 +11,6 @@ from scheduler import start_scheduler
 from scraper import scrape_catalog
 from shop_client import ShopClient, ShopError, credentials_configured, _snippet
 from storage import load_snapshot, save_snapshot
-from config import Config, log_config_summary
 
 logging.basicConfig(
     level=getattr(logging, Config.LOG_LEVEL.upper(), logging.INFO),
@@ -19,16 +18,22 @@ logging.basicConfig(
 )
 logger = logging.getLogger("matcha_killer")
 
-APP_VERSION = "2026-12-04-hard-timeout-probe"  # 在 /health 顯示，方便確認 Render 跑的是哪一版
+APP_VERSION = "2026-12-04-web-login-relay"
 
 app = Flask(__name__)
 app.config["JSON_AS_ASCII"] = False
-app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400  # 靜態檔快取一天，手機第二次開啟更快
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400
 
 check_lock = threading.Lock()
 state_lock = threading.Lock()
 
 products_state = []
+# 僅存放在記憶體中的使用者輸入帳密（不會寫入磁碟或回傳給前端）
+session_creds = {
+    "email": "",
+    "password": "",
+}
+
 runtime = {
     "is_checking": False,
     "last_error": None,
@@ -38,12 +43,23 @@ runtime = {
     "last_started": 0.0,
 }
 
-# 啟動時先載入上次的快照，打開頁面就有資料可看
 _snap = load_snapshot()
 if _snap:
     products_state[:] = _snap["products"]
     runtime["last_checked"] = _snap.get("last_checked")
     runtime["source"] = "snapshot"
+
+
+def _get_active_credentials():
+    with state_lock:
+        email = session_creds["email"].strip() or Config.MARUKYU_EMAIL
+        password = session_creds["password"] or Config.MARUKYU_PASSWORD
+    return email, password
+
+
+def _has_any_credentials():
+    email, password = _get_active_credentials()
+    return bool(email and password)
 
 
 def _publish_partial(products, note):
@@ -63,27 +79,46 @@ def perform_check(lock_already_acquired=False):
     with state_lock:
         runtime["is_checking"] = True
         runtime["last_started"] = time.time()
-        runtime["diagnostics"] = live_diag   # 檢查進行中也能即時看到每一步
+        runtime["diagnostics"] = live_diag
     set_step("準備中")
+
+    email, password = _get_active_credentials()
+    orig_email, orig_password = Config.MARUKYU_EMAIL, Config.MARUKYU_PASSWORD
+
     try:
-        if not credentials_configured():
-            raise ShopError("Render 尚未設定 MARUKYU_EMAIL / MARUKYU_PASSWORD。")
-        result, diag = scrape_catalog(on_progress=_publish_partial, diag=live_diag)
+        if not (email and password):
+            raise ShopError("尚未提供官網帳號或密碼（請在網頁登入或設定環境變數）。")
+
+        # 暫時將本次要使用的帳密套用到 Config，讓現有 ShopClient / scrape_catalog 直接讀取
+        Config.MARUKYU_EMAIL = email
+        Config.MARUKYU_PASSWORD = password
+
+        result, diag = scrape_catalog(on_progress=_publish_partial)
         fresh = result["products"]
         now = datetime.now().astimezone().isoformat(timespec="seconds")
         with state_lock:
             products_state[:] = fresh
-            runtime.update(last_checked=now, last_error=None, source="live", diagnostics=list(diag[-15:]))
+            runtime.update(
+                last_checked=now,
+                last_error=None,
+                source="live",
+                diagnostics=list(diag)[-15:],
+            )
         save_snapshot(fresh, now, "live")
         logger.info("檢查完成：%s 個商品", len(fresh))
         return True, "庫存資料已更新"
     except Exception as exc:
         logger.exception("庫存檢查失敗")
+        exc_diag = getattr(exc, "diag", None)
+        merged = list(exc_diag) if exc_diag else list(live_diag)
         with state_lock:
             runtime["last_error"] = f"{type(exc).__name__}: {exc}"
-            runtime["diagnostics"] = list(live_diag)[-15:]
+            runtime["diagnostics"] = merged[-15:]
         return False, str(exc)
     finally:
+        # 還原原始環境變數組態，避免殘留
+        Config.MARUKYU_EMAIL = orig_email
+        Config.MARUKYU_PASSWORD = orig_password
         set_step("idle")
         with state_lock:
             runtime["is_checking"] = False
@@ -97,7 +132,10 @@ def check_worker():
 
 def dashboard_snapshot():
     with state_lock:
-        products = [dict(p, variants=[dict(v) for v in p.get("variants", [])]) for p in products_state]
+        products = [
+            dict(p, variants=[dict(v) for v in p.get("variants", [])])
+            for p in products_state
+        ]
         snap = dict(runtime)
         snap["diagnostics"] = list(runtime["diagnostics"])[-15:]
     snap["progress"] = get_step()
@@ -113,13 +151,33 @@ def dashboard_snapshot():
         "last_checked": snap.get("last_checked"),
         "runtime": snap,
         "app_name": Config.APP_NAME,
-        "credentials_configured": credentials_configured(),
+        "credentials_configured": _has_any_credentials() or credentials_configured(),
     }
 
 
 @app.get("/")
 def index():
     return render_template("index.html", app_name=Config.APP_NAME)
+
+
+@app.post("/api/login")
+def api_login():
+    """接收前端表單送來的官網帳密並立即觸發一次登入與庫存檢查。"""
+    payload = request.get_json(silent=True) or request.form or {}
+    email = str(payload.get("username") or payload.get("email") or "").strip()
+    password = str(payload.get("password") or "")
+    if not email or not password:
+        return jsonify({"status": "error", "message": "請輸入帳號與密碼"}), 400
+
+    with state_lock:
+        session_creds["email"] = email
+        session_creds["password"] = password
+
+    if not check_lock.acquire(blocking=False):
+        return jsonify({"status": "already_running", "message": "已更新帳密，目前有檢查程序執行中"}), 202
+
+    threading.Thread(target=check_worker, daemon=True, name="web-login-check").start()
+    return jsonify({"status": "started", "message": "已接收帳密，正在前往官網登入並抓取商品"}), 202
 
 
 @app.get("/api/status")
@@ -133,7 +191,8 @@ def api_search():
     products = dashboard_snapshot()["products"]
     if keyword:
         products = [
-            p for p in products
+            p
+            for p in products
             if keyword in p.get("name", "").casefold()
             or any(keyword in str(v.get("name", "")).casefold() for v in p.get("variants", []))
         ]
@@ -156,12 +215,15 @@ def api_check():
 
 @app.get("/api/probe")
 def api_probe():
-    """不登入，只用 Render 的連線打一次官網登入頁，回報官網怎麼回應（排查用）。"""
     started = time.time()
     client = ShopClient()
     try:
-        resp = client._request("GET", Config.ACCOUNT_URL, "探測登入頁")
+        if hasattr(client, "_request"):
+            resp = client._request("GET", Config.ACCOUNT_URL, "探測登入頁")
+        else:
+            resp = client.get(Config.ACCOUNT_URL, "探測登入頁")
         text = resp.text
+        lower = text.lower().replace("'", '"')
         info = {
             "ok": resp.status_code < 400,
             "status_code": resp.status_code,
@@ -170,12 +232,17 @@ def api_probe():
             "server": resp.headers.get("Server"),
             "via_cloudflare": "cf-ray" in {k.lower() for k in resp.headers},
             "content_length": len(text),
-            "has_password_form": 'type="password"' in text.lower().replace("'", '"'),
-            "has_captcha_marker": any(m in text for m in ("g-recaptcha", "h-captcha", "cf-turnstile")),
+            "has_username_input": 'name="username"' in lower,
+            "has_password_form": 'type="password"' in lower,
+            "has_captcha_marker": any(m in lower for m in ("g-recaptcha", "h-captcha", "cf-turnstile")),
             "page_text": _snippet(text, 300),
         }
     except ShopError as exc:
-        info = {"ok": False, "elapsed_seconds": round(time.time() - started, 1), "error": str(exc)}
+        info = {
+            "ok": False,
+            "elapsed_seconds": round(time.time() - started, 1),
+            "error": str(exc),
+        }
     return jsonify(info)
 
 
@@ -185,16 +252,21 @@ def health():
         snap = dict(runtime)
     snap["progress"] = get_step()
     snap.pop("last_started", None)
-    return jsonify({"status": "ok", "version": APP_VERSION, "app": Config.APP_NAME, "products": len(products_state), **snap})
+    return jsonify(
+        {
+            "status": "ok",
+            "version": APP_VERSION,
+            "app": Config.APP_NAME,
+            "products": len(products_state),
+            **snap,
+        }
+    )
 
 
 def create_app():
     return app
 
-log_config_summary(logger)
 
-# gunicorn 以 `main:app` 匯入時不會執行 __main__，排程要在模組載入時啟動。
-# 排程第一輪立即檢查，部署完成後不用按按鈕就會開始抓資料。
 if Config.ENABLE_SCHEDULER:
     start_scheduler(perform_check, Config.CHECK_INTERVAL)
 
