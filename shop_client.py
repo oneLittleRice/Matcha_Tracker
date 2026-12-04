@@ -198,7 +198,8 @@ class ShopClient:
 
         after = BeautifulSoup(post.text, "html.parser")
         if self._is_logged_in(after):
-            self._note("登入成功")
+            self._note(f"✅ 官網登入成功（最終網址：{post.url}）")
+            logger.info("官網登入成功：account=%s final_url=%s", _mask_email(Config.MARUKYU_EMAIL), post.url)
             return
         err = after.select_one(".woocommerce-error, .login-error, .notice-error, [role=alert]")
         if err:

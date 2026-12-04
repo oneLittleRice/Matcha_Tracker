@@ -11,6 +11,7 @@ from scheduler import start_scheduler
 from scraper import scrape_catalog
 from shop_client import ShopClient, ShopError, credentials_configured, _snippet
 from storage import load_snapshot, save_snapshot
+from config import Config, log_config_summary
 
 logging.basicConfig(
     level=getattr(logging, Config.LOG_LEVEL.upper(), logging.INFO),
@@ -190,6 +191,7 @@ def health():
 def create_app():
     return app
 
+log_config_summary(logger)
 
 # gunicorn 以 `main:app` 匯入時不會執行 __main__，排程要在模組載入時啟動。
 # 排程第一輪立即檢查，部署完成後不用按按鈕就會開始抓資料。

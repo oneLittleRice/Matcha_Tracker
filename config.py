@@ -67,3 +67,23 @@ class Config:
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     )
+
+def _mask_email(email: str) -> str:
+    if not email or "@" not in email:
+        return "(未設定)" if not email else "(格式異常)"
+    name, domain = email.split("@", 1)
+    prefix = name[:2] + "***" if len(name) > 2 else name[:1] + "***"
+    return f"{prefix}@{domain}"
+
+
+def log_config_summary(logger):
+    """在服務啟動時印出組態與帳密設定狀態（不輸出明文密碼）。"""
+    logger.info(
+        "[Config] APP=%s | ACCOUNT_URL=%s | CATALOG_URL=%s | EMAIL=%s | PW_LEN=%d | PW_HAS_SPACE=%s",
+        Config.APP_NAME,
+        Config.ACCOUNT_URL,
+        Config.CATALOG_URL,
+        _mask_email(Config.MARUKYU_EMAIL),
+        len(Config.MARUKYU_PASSWORD),
+        Config.MARUKYU_PASSWORD != Config.MARUKYU_PASSWORD.strip(),
+    )
