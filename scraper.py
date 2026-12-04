@@ -16,8 +16,7 @@ from bs4 import BeautifulSoup
 
 from config import Config
 from progress import set_step
-from browser_manager import authorized_page
-from shop_client import ShopError
+from shop_client import ShopClient, ShopError
 
 logger = logging.getLogger(__name__)
 
@@ -208,76 +207,50 @@ def parse_product_page(html, product):
 
 # ---------------- 主流程 ----------------
 
-def scrape_catalog(on_progress=None):
-    """單一 Playwright Browser Context：登入 → 目錄 → 商品頁。"""
-    diagnostics = []
+def scrape_catalog(on_progress=None, diag=None):
+    """登入 → 讀取目錄 → 逐一讀取商品頁。回傳 (result, diagnostics)。
+
+    on_progress(products, note) 會在目錄解析完成後、以及每讀完一頁後呼叫，
+    讓儀表板在幾秒內就能看到資料，而不是等整輪結束。
+    """
+    client = ShopClient(diag)
     try:
         set_step("登入官網")
-        with authorized_page() as page:
-            diagnostics.append("官網登入流程完成；後續頁面沿用同一個 Browser Context")
+        client.login()
 
-            def open_page(url, label):
-                try:
-                    response = page.goto(
-                        url, wait_until="domcontentloaded",
-                        timeout=Config.REQUEST_TIMEOUT * 1000,
-                    )
-                    page.wait_for_timeout(500)
-                except Exception as exc:
-                    raise ShopError(f"{label}載入失敗：{type(exc).__name__}: {exc}") from exc
-                status = response.status if response else None
-                diagnostics.append(f"GET {label} → HTTP {status if status is not None else 'unknown'}，{page.url}")
-                if status in (401, 403, 429, 503):
-                    raise ShopError(
-                        f"{label}回應 HTTP {status}：官網拒絕或限制這次存取；程式不會嘗試繞過。"
-                    )
-                if status and status >= 400:
-                    raise ShopError(f"{label}回應 HTTP {status}。")
-                body = " ".join(page.locator("body").inner_text(timeout=10000).split())
-                lowered = body.casefold()
-                if any(term in lowered for term in (
-                    "verify you are human", "access denied", "temporarily blocked",
-                    "attention required", "unusual traffic", "just a moment",
-                )):
-                    raise ShopError(f"{label}觸發官網存取驗證或封鎖；程式已停止。")
-                return page.content()
+        set_step("讀取商品目錄")
+        resp = client.get(Config.CATALOG_URL, "商品目錄")
+        products = parse_products(resp.text, resp.url)
+        client._note(f"目錄解析出 {len(products)} 個商品")
+        if not products:
+            raise ShopError(
+                "沒有解析到商品；目錄結構可能已變更，或商品清單需要 JavaScript 才會載入。"
+                f" 頁面內容：{' '.join(BeautifulSoup(resp.text, 'html.parser').get_text(' ', strip=True).split())[:200]!r}"
+            )
+        if on_progress:
+            on_progress(products, "catalog")
 
-            set_step("讀取商品目錄")
-            catalog_html = open_page(Config.CATALOG_URL, "商品目錄")
-            products = parse_products(catalog_html, page.url)
-            diagnostics.append(f"目錄解析出 {len(products)} 個商品")
-            if not products:
-                excerpt = " ".join(BeautifulSoup(catalog_html, "html.parser").get_text(" ", strip=True).split())[:240]
-                raise ShopError(
-                    "沒有解析到商品；可能是目錄 DOM 已變更、商品需要額外載入，或登入權限不足。"
-                    f" 頁面摘要：{excerpt!r}"
-                )
+        started = time.time()
+        errors = 0
+        for index, product in enumerate(products):
+            if index:
+                time.sleep(Config.PRODUCT_PAGE_DELAY_SECONDS)
+            if time.time() - started > Config.MAX_CHECK_SECONDS:
+                client._note(f"超過 {Config.MAX_CHECK_SECONDS} 秒，已停止；其餘商品保留目錄資料")
+                break
+            set_step(f"讀取商品頁 {index + 1}/{len(products)}：{product['name'][:30]}")
+            try:
+                page = client.get(product["url"], f"商品頁 {index + 1}")
+                parse_product_page(page.text, product)
+            except ShopError as exc:
+                # 被擋或未登入：整輪停止；單頁錯誤：記錄後繼續
+                if "拒絕" in str(exc) or "尚未登入" in str(exc) or "驗證" in str(exc):
+                    raise
+                errors += 1
+                client._note(f"商品頁 {index + 1} 失敗：{exc}")
             if on_progress:
-                on_progress(products, "catalog")
-
-            started = time.time()
-            errors = 0
-            for index, product in enumerate(products):
-                if index:
-                    time.sleep(Config.PRODUCT_PAGE_DELAY_SECONDS)
-                if time.time() - started > Config.MAX_CHECK_SECONDS:
-                    diagnostics.append(
-                        f"超過 {Config.MAX_CHECK_SECONDS} 秒，已停止；其餘商品保留目錄資料"
-                    )
-                    break
-                set_step(f"讀取商品頁 {index + 1}/{len(products)}：{product['name'][:30]}")
-                try:
-                    product_html = open_page(product["url"], f"商品頁 {index + 1}")
-                    parse_product_page(product_html, product)
-                except ShopError as exc:
-                    message = str(exc)
-                    if any(term in message for term in ("HTTP 401", "HTTP 403", "HTTP 429", "HTTP 503", "存取驗證", "尚未登入")):
-                        raise
-                    errors += 1
-                    diagnostics.append(f"商品頁 {index + 1} 失敗：{message[:250]}")
-                if on_progress:
-                    on_progress(products, "product_page")
-            return {"products": products, "errors": errors}, diagnostics
+                on_progress(products, "product_page")
+        return {"products": products, "errors": errors}, client.diag
     except ShopError as exc:
-        exc.diag = diagnostics[-12:]
+        exc.diag = client.diag
         raise

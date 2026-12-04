@@ -9,7 +9,7 @@ from config import Config
 from progress import get_step, set_step
 from scheduler import start_scheduler
 from scraper import scrape_catalog
-from shop_client import ShopError, credentials_configured
+from shop_client import ShopClient, ShopError, credentials_configured, _snippet
 from storage import load_snapshot, save_snapshot
 
 logging.basicConfig(
@@ -18,8 +18,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger("matcha_killer")
 
+APP_VERSION = "2026-12-04-hard-timeout-probe"  # 在 /health 顯示，方便確認 Render 跑的是哪一版
+
 app = Flask(__name__)
 app.config["JSON_AS_ASCII"] = False
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400  # 靜態檔快取一天，手機第二次開啟更快
 
 check_lock = threading.Lock()
 state_lock = threading.Lock()
@@ -55,19 +58,21 @@ def perform_check(lock_already_acquired=False):
         if not acquired_here:
             return False, "已有檢查程序執行中"
 
+    live_diag = []
     with state_lock:
         runtime["is_checking"] = True
         runtime["last_started"] = time.time()
+        runtime["diagnostics"] = live_diag   # 檢查進行中也能即時看到每一步
     set_step("準備中")
     try:
         if not credentials_configured():
             raise ShopError("Render 尚未設定 MARUKYU_EMAIL / MARUKYU_PASSWORD。")
-        result, diag = scrape_catalog(on_progress=_publish_partial)
+        result, diag = scrape_catalog(on_progress=_publish_partial, diag=live_diag)
         fresh = result["products"]
         now = datetime.now().astimezone().isoformat(timespec="seconds")
         with state_lock:
             products_state[:] = fresh
-            runtime.update(last_checked=now, last_error=None, source="live", diagnostics=diag[-12:])
+            runtime.update(last_checked=now, last_error=None, source="live", diagnostics=list(diag[-15:]))
         save_snapshot(fresh, now, "live")
         logger.info("檢查完成：%s 個商品", len(fresh))
         return True, "庫存資料已更新"
@@ -75,7 +80,7 @@ def perform_check(lock_already_acquired=False):
         logger.exception("庫存檢查失敗")
         with state_lock:
             runtime["last_error"] = f"{type(exc).__name__}: {exc}"
-            runtime["diagnostics"] = list(getattr(exc, "diag", []))[-12:]
+            runtime["diagnostics"] = list(live_diag)[-15:]
         return False, str(exc)
     finally:
         set_step("idle")
@@ -93,6 +98,7 @@ def dashboard_snapshot():
     with state_lock:
         products = [dict(p, variants=[dict(v) for v in p.get("variants", [])]) for p in products_state]
         snap = dict(runtime)
+        snap["diagnostics"] = list(runtime["diagnostics"])[-15:]
     snap["progress"] = get_step()
     snap.pop("last_started", None)
     in_stock = sum(1 for p in products if p.get("stock_status") == "in_stock")
@@ -147,13 +153,38 @@ def api_check():
     return jsonify({"status": "started", "message": "已開始檢查"}), 202
 
 
+@app.get("/api/probe")
+def api_probe():
+    """不登入，只用 Render 的連線打一次官網登入頁，回報官網怎麼回應（排查用）。"""
+    started = time.time()
+    client = ShopClient()
+    try:
+        resp = client._request("GET", Config.ACCOUNT_URL, "探測登入頁")
+        text = resp.text
+        info = {
+            "ok": resp.status_code < 400,
+            "status_code": resp.status_code,
+            "elapsed_seconds": round(time.time() - started, 1),
+            "final_url": resp.url,
+            "server": resp.headers.get("Server"),
+            "via_cloudflare": "cf-ray" in {k.lower() for k in resp.headers},
+            "content_length": len(text),
+            "has_password_form": 'type="password"' in text.lower().replace("'", '"'),
+            "has_captcha_marker": any(m in text for m in ("g-recaptcha", "h-captcha", "cf-turnstile")),
+            "page_text": _snippet(text, 300),
+        }
+    except ShopError as exc:
+        info = {"ok": False, "elapsed_seconds": round(time.time() - started, 1), "error": str(exc)}
+    return jsonify(info)
+
+
 @app.get("/health")
 def health():
     with state_lock:
         snap = dict(runtime)
     snap["progress"] = get_step()
     snap.pop("last_started", None)
-    return jsonify({"status": "ok", "app": Config.APP_NAME, "products": len(products_state), **snap})
+    return jsonify({"status": "ok", "version": APP_VERSION, "app": Config.APP_NAME, "products": len(products_state), **snap})
 
 
 def create_app():

@@ -54,8 +54,10 @@ class Config:
     )
 
     MAX_PRODUCTS_PER_CHECK = _int("MAX_PRODUCTS_PER_CHECK", 40, lo=1, hi=80)
-    PRODUCT_PAGE_DELAY_SECONDS = _float("PRODUCT_PAGE_DELAY_SECONDS", 1.5, lo=0.5)
-    REQUEST_TIMEOUT = _int("REQUEST_TIMEOUT", 30, lo=5, hi=60)
+    PRODUCT_PAGE_DELAY_SECONDS = _float("PRODUCT_PAGE_DELAY_SECONDS", 0.8, lo=0.5)
+    REQUEST_TIMEOUT = _int("REQUEST_TIMEOUT", 25, lo=5, hi=60)
+    # 單一請求的「硬性」總時間上限（含 DNS、連線、下載），超過就放棄並回報
+    HARD_REQUEST_TIMEOUT = _int("HARD_REQUEST_TIMEOUT", 30, lo=5, hi=120)
     # 一次檢查的總時間上限（秒），超過就保留已讀到的資料
     MAX_CHECK_SECONDS = _int("MAX_CHECK_SECONDS", 150, lo=30, hi=600)
 

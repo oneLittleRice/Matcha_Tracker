@@ -32,7 +32,30 @@ function renderProducts(products) {
       <span class="muted">${escapeHtml(sourceLabels[p.source] || p.source || "目錄資料")}</span>
     </div>`).join("");
 }
+let plotlyPromise = null, latestProducts = [];
+function ensurePlotly() {
+  if (window.Plotly) return Promise.resolve();
+  if (!plotlyPromise) {
+    plotlyPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = () => { plotlyPromise = null; reject(new Error("Plotly 載入失敗")); };
+      document.head.appendChild(s);
+    });
+  }
+  return plotlyPromise;
+}
 function render3D(products) {
+  latestProducts = products;
+  if (!products.length) return;
+  ensurePlotly().then(() => drawChart(latestProducts)).catch(() => {
+    const ph = $("chartPlaceholder"); if (ph) ph.textContent = "3D 圖表無法載入（不影響商品清單）";
+  });
+}
+function drawChart(products) {
+  const ph = $("chartPlaceholder"); if (ph) ph.remove();
   const xs=[], ys=[], zs=[], colors=[], texts=[];
   products.forEach((p, i) => {
     const variants = p.variants && p.variants.length ? p.variants : [{name:"商品層級",stock_status:p.stock_status}];

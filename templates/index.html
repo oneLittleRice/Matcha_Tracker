@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -65,7 +64,7 @@
         <div class="section-heading"><div><div class="eyebrow">SPATIAL STOCK ANALYTICS</div><h3>3D 庫存地形</h3></div><div class="section-tag">LIVE DATA MODEL <b>●</b></div></div>
         <div class="chart-panel">
           <div class="chart-legend"><span><i class="dot green"></i> 有貨</span><span><i class="dot red"></i> 缺貨</span><span><i class="dot gray"></i> 未知</span><span class="legend-note">X 商品序列 / Y 規格序列 / Z 庫存狀態</span></div>
-          <div id="stock3d" role="img" aria-label="3D 商品庫存狀態圖"></div>
+          <div id="stock3d" role="img" aria-label="3D 商品庫存狀態圖"><div class="empty-state" id="chartPlaceholder">3D 圖表載入中…</div></div>
           <div class="chart-caption">3D 點位為商品與規格的資料座標；Z 軸以狀態編碼呈現，不代表實際庫存數量。</div>
         </div>
       </section>
@@ -83,6 +82,6 @@
     </main>
   </div>
   <div class="toast" id="toast"></div>
-  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
 </body>
 </html>
