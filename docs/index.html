@@ -8,10 +8,10 @@
     :root {
       --bg-page: #f0f4ef;
       --bg-surface: #ffffff;
-      --uji-dark: #143022;      
-      --matcha-main: #2d6a4f;   
-      --matcha-light: #52b788;  
-      --matcha-tint: #e8f3ec;   
+      --uji-dark: #143022;
+      --matcha-main: #2d6a4f;
+      --matcha-light: #52b788;
+      --matcha-tint: #e8f3ec;
       --text-main: #1b2a22;
       --text-muted: #5c7065;
       --border-color: #d5e0d8;
@@ -110,7 +110,7 @@
     .star-toggle { background: none; border: none; font-size: 20px; cursor: pointer; color: #cbd5e1; }
     .star-toggle.watched { color: #eab308; }
     .cat-tag { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--bg-page); color: var(--matcha-main); font-weight: 600; white-space: nowrap; }
-    
+
     .product-zh { display: block; color: var(--uji-dark); font-size: 15px; font-weight: 800; text-decoration: none; }
     .product-zh:hover { text-decoration: underline; color: var(--matcha-main); }
     .product-en { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
@@ -120,7 +120,7 @@
     .badge-in { background: var(--in-stock-bg); color: var(--in-stock-text); border: 1px solid #86efac; }
     .badge-out { background: var(--sold-out-bg); color: var(--sold-out-text); border: 1px solid #fca5a5; }
     .badge-unk { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
-    
+
     .badge-tw-ok { background: var(--tw-ok-bg); color: var(--tw-ok-text); border: 1px solid #bae6fd; }
     .badge-tw-no { background: var(--tw-no-bg); color: var(--tw-no-text); border: 1px solid #fde68a; }
 
@@ -233,6 +233,150 @@
     let currentStatus = 'ALL';
     let currentTwFilter = 'ALL';
     let watchlist = JSON.parse(localStorage.getItem('matcha_slayer_watchlist') || '[]');
+
+    // 補貨通知狀態記錄
+    const LAST_STATE_KEY = 'matcha_slayer_last_stock_state';
+
+    function getProductId(p) {
+      return String(p.sku || p.name || '').trim();
+    }
+
+    function getStockStatus(p) {
+      return p.stock_status || p.status || 'unknown';
+    }
+
+    function readLastStockState() {
+      try {
+        return JSON.parse(localStorage.getItem(LAST_STATE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    // 頁面內補貨提示
+    function showRestockToast(products) {
+      const oldToast = document.getElementById('restock-toast');
+      if (oldToast) oldToast.remove();
+
+      const toast = document.createElement('div');
+      toast.id = 'restock-toast';
+
+      toast.style.cssText = `
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 99999;
+        max-width: 380px;
+        width: calc(100% - 40px);
+        background: #143022;
+        color: white;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        font-size: 14px;
+        line-height: 1.6;
+      `;
+
+      const title = document.createElement('div');
+      title.textContent = '🍵 目標商品補貨了！';
+      title.style.cssText = 'font-size:17px;font-weight:800;margin-bottom:8px;';
+
+      const list = document.createElement('div');
+
+      products.forEach(p => {
+        const item = document.createElement('div');
+        item.style.cssText = 'padding:4px 0;border-top:1px solid rgba(255,255,255,0.2);';
+
+        const name = document.createElement('strong');
+        name.textContent = translateName((p.name || '未命名商品').split('¥')[0].replace(/\n/g, ' ').trim());
+
+        const link = document.createElement('a');
+        link.href = p.url || '#';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = ' 前往官網 ↗';
+        link.style.cssText = 'color:#86efac;margin-left:6px;';
+
+        item.appendChild(name);
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+
+      const close = document.createElement('button');
+      close.textContent = '關閉';
+      close.style.cssText = 'margin-top:10px;padding:5px 12px;border:0;border-radius:6px;cursor:pointer;';
+      close.onclick = () => toast.remove();
+
+      toast.appendChild(title);
+      toast.appendChild(list);
+      toast.appendChild(close);
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 15000);
+    }
+
+    // 桌面通知 + 頁面內提示
+    function triggerRestockAlert(products) {
+      if (!products.length) return;
+
+      showRestockToast(products);
+
+      if (!('Notification' in window)) return;
+      if (Notification.permission !== 'granted') return;
+
+      const names = products.map(p =>
+        translateName((p.name || '未命名商品').split('¥')[0].replace(/\n/g, ' ').trim())
+      );
+
+      const notification = new Notification('🍵 抹茶殺手：目標商品補貨！', {
+        body: names.join('、') + ' 已經有庫存，可以前往官網查看！',
+        icon: 'https://images.emojiterra.com/google/android-11/512px/1f375.png',
+        tag: 'matcha-restock-' + Date.now()
+      });
+
+      notification.onclick = () => {
+        window.focus();
+        if (products[0].url) {
+          window.open(products[0].url, '_blank', 'noopener');
+        }
+        notification.close();
+      };
+    }
+
+    // 僅偵測：已追蹤商品 out_of_stock -> in_stock
+    function checkRestockAndNotify(products) {
+      const previousState = readLastStockState();
+      const currentState = {};
+      const restockedProducts = [];
+
+      products.forEach(p => {
+        const id = getProductId(p);
+        if (!id) return;
+
+        const newStatus = getStockStatus(p);
+        const oldStatus = previousState[id];
+
+        // 只有使用者加星號的商品才會進入補貨通知判斷
+        if (
+          watchlist.includes(id) &&
+          oldStatus === 'out_of_stock' &&
+          newStatus === 'in_stock'
+        ) {
+          restockedProducts.push(p);
+        }
+
+        currentState[id] = newStatus;
+      });
+
+      // 更新狀態快照，避免同一次補貨重複通知
+      localStorage.setItem(LAST_STATE_KEY, JSON.stringify(currentState));
+
+      if (restockedProducts.length > 0) {
+        triggerRestockAlert(restockedProducts);
+      }
+    }
 
     // 丸久小山園中英對照字典
     const ZH_DICT = [
@@ -392,12 +536,12 @@
         const cat = getCategory(p.name || '');
         const zhName = translateName(p.name || '');
         const matchCat = currentCategory === 'ALL' || cat === currentCategory;
-        
-        const matchQuery = 
-          (p.name || '').toLowerCase().includes(q) || 
+
+        const matchQuery =
+          (p.name || '').toLowerCase().includes(q) ||
           zhName.toLowerCase().includes(q) ||
           (p.sku || '').toLowerCase().includes(q);
-        
+
         let matchStatus = true;
         if (currentStatus === 'WATCHLIST') matchStatus = watchlist.includes(id);
         else if (currentStatus !== 'ALL') matchStatus = (p.stock_status || 'unknown') === currentStatus;
@@ -471,12 +615,18 @@
       try {
         const r = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
+
         const d = await r.json();
-        allProducts = d.products || [];
+        const newProducts = d.products || [];
+
+        // 先檢查新舊庫存狀態，再更新畫面
+        checkRestockAndNotify(newProducts);
+
+        allProducts = newProducts;
 
         const total = allProducts.length;
-        const inCount = allProducts.filter(p => p.stock_status === 'in_stock').length;
-        const outCount = allProducts.filter(p => p.stock_status === 'out_of_stock').length;
+        const inCount = allProducts.filter(p => getStockStatus(p) === 'in_stock').length;
+        const outCount = allProducts.filter(p => getStockStatus(p) === 'out_of_stock').length;
         const unkCount = total - inCount - outCount;
         const twCount = allProducts.filter(p => p.ship_to_taiwan === true).length;
 
@@ -490,6 +640,10 @@
           document.getElementById('bar-in').style.width = ((inCount / total) * 100) + '%';
           document.getElementById('bar-out').style.width = ((outCount / total) * 100) + '%';
           document.getElementById('bar-unk').style.width = ((unkCount / total) * 100) + '%';
+        } else {
+          document.getElementById('bar-in').style.width = '0%';
+          document.getElementById('bar-out').style.width = '0%';
+          document.getElementById('bar-unk').style.width = '0%';
         }
 
         document.getElementById('updated').textContent = d.last_checked
@@ -502,7 +656,23 @@
       }
     }
 
-    load();
+    // 防止上一次檢查尚未完成時重複啟動
+    let isLoading = false;
+
+    async function scheduledLoad() {
+      if (isLoading) return;
+
+      isLoading = true;
+      try {
+        await load();
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    // 網頁開啟後立即檢查，之後每 2 分鐘檢查一次
+    scheduledLoad();
+    setInterval(scheduledLoad, 2 * 60 * 1000);
   </script>
 </body>
 </html>
