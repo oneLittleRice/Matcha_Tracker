@@ -1,67 +1,72 @@
-# 抹茶殺手 MATCHA KILLER — Render 版
+# 抹茶殺手 (Marukyu Matcha Monitor - 安全混合架構版)
 
-Flask 儀表板 + 輕量爬蟲。**不開瀏覽器**：用一般 HTTP 登入官方帳號，讀取商品目錄與商品頁，
-解析價格、規格與庫存。免費方案即可執行，手機瀏覽器直接開網址就能看。
+本專案提供 **步驟化診斷 Log**、**全方位防呆與資安防護**，並支援 **「自己網路 IP 登入官網 + Render 雲端渲染」** 的混合架構，徹底解決雲端機房 IP 被官網阻擋的問題，同時確保敏感資訊絕不暴露於 GitHub。
 
-## 運作方式
+---
 
-1. 服務啟動後**自動檢查一次**，之後每 `CHECK_INTERVAL` 秒（預設 30 分鐘，最低 10 分鐘）檢查一次。
-2. 目錄解析完成後（約數秒）就先顯示商品名稱與價格，接著逐頁補上規格與庫存。
-3. 最近一次成功的結果會存成快照（`data/snapshot.json`），重啟後馬上有資料可看。
-4. 失敗時頁面上方會顯示紅色橫幅：完整錯誤原因 + 每一步的 HTTP 狀態診斷。
+## 專案檔案結構（檔名完全一致）
 
-庫存只有在頁面**明確標示**時才判為「有貨 / 缺貨」，否則顯示「未知」，不猜測。
-規格庫存優先讀 WooCommerce 的 `data-product_variations`，其次 CSS class，最後才是頁面文字。
-
-## 部署到 Render
-
-1. 把整個資料夾推到 GitHub（`.env` 已在 `.gitignore`，不要提交帳密）。
-2. Render → New → **Blueprint**，選這個 repo（會讀 `render.yaml`）；或 New → Web Service，手動設定：
-   - Runtime：**Python 3**（不需要 Docker）
-   - Build Command：`pip install -r requirements.txt`
-   - Start Command：`gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT main:app`
-3. Environment 新增：`MARUKYU_EMAIL`、`MARUKYU_PASSWORD`
-4. 部署完成後開 `https://你的網址/health`，約 10～60 秒內 `products` 會大於 0。
-
-> 若之前建立的是 Docker 版服務，請刪除重建，或把 Runtime 改回 Python。
-
-## 環境變數（皆有預設值）
-
-| 變數 | 預設 | 說明 |
-|---|---|---|
-| `MARUKYU_EMAIL` / `MARUKYU_PASSWORD` | — | 官網帳密（必填） |
-| `ENABLE_SCHEDULER` | `true` | 啟動時與定時自動檢查 |
-| `CHECK_INTERVAL` | `1800` | 自動檢查間隔秒數（最低 600） |
-| `MAX_PRODUCTS_PER_CHECK` | `40` | 每次最多讀幾個商品頁（上限 80） |
-| `PRODUCT_PAGE_DELAY_SECONDS` | `0.8` | 商品頁之間的等待（最低 0.5） |
-| `MANUAL_CHECK_COOLDOWN` | `60` | 手動檢查最短間隔，避免手機連按 |
-| `MAX_CHECK_SECONDS` | `150` | 單次檢查時間上限 |
-
-## 本機執行與測試
-
-```bash
-pip install -r requirements.txt
-cp .env.example .env   # 填入帳密
-python main.py         # http://localhost:10000
-pip install pytest && pytest -q tests
+```text
+marukyu-matcha-monitor-web-login/
+├── app.py               # Flask 主程式（含資安標頭、速率限制、/api/ingest 接收端點）
+├── config.py            # 設定載入、啟動防呆驗證、Log 敏感字元自動遮罩
+├── local_agent.py       # 本機住宅 IP 登入代理腳本（用自己網路登入並推送到 Render）
+├── progress.py          # 即時執行步驟狀態追蹤
+├── render.yaml          # Render 部署設定檔（環境變數標記 sync: false）
+├── requirements.txt     # Python 套件清單
+├── scheduler.py         # 背景排程模組
+├── scraper.py           # 商品與庫存解析器
+├── shop_client.py       # 官網連線客戶端（6 階段詳細診斷 Log 與表單/CSRF 自動解析）
+├── storage.py           # 原子化快照儲存（過濾敏感資訊）
+├── templates/
+│   └── index.html       # 響應式監控儀表板（含即時診斷 Log 檢視器）
+├── .env.example         # 環境變數範本（不含任何密碼）
+└── .gitignore           # 嚴格排除 .env、快照資料與快取，防止外洩至 GitHub
 ```
 
-測試使用本機模擬的 WooCommerce 風格官網，涵蓋登入、規格解析、錯誤帳密、CAPTCHA、403。
+---
 
-## 限制與提醒
+## 快速開始與兩種登入模式
 
-- 程式**不會**繞過 CAPTCHA、403/429、人機驗證或任何存取控制，遇到就停止並顯示原因。
-- 若官網封鎖資料中心 IP（Render 屬於此類），橫幅會顯示 HTTP 403；此時只能改在自己的電腦執行。
-- 若官網的登入表單或商品列表需要 JavaScript 才會出現，輕量爬蟲讀不到，橫幅會明確說明。
-- Render 免費方案閒置 15 分鐘會休眠，喚醒後會讀取快照並重新檢查；重新部署會清空快照。
-- 請確認官網使用條款允許個人自動化存取，並維持低頻率。
+### 1. 本機啟動與測試
+```bash
+# 安裝依賴
+pip install -r requirements.txt
 
-## API
+# 複製環境變數範本（.env 已被 .gitignore 排除，不會上傳 GitHub）
+cp .env.example .env
 
-| 路徑 | 方法 | 說明 |
-|---|---|---|
-| `/` | GET | 儀表板（支援手機版面） |
-| `/api/status` | GET | 商品、統計、執行狀態與診斷 |
-| `/api/search?q=` | GET | 搜尋商品／規格 |
-| `/api/check` | POST | 手動檢查（有冷卻時間） |
-| `/health` | GET | 健康檢查，含目前進度與錯誤 |
+# 啟動伺服器
+python app.py
+```
+啟動後開啟瀏覽器前往 `http://localhost:10000`。
+
+---
+
+### 2. 透過「自己的網路 IP」登入官網並推送至 Render（推薦）
+
+當 Render 的雲端 IP 被丸久小山園防火牆或 Cloudflare 攔截時，請使用此模式：
+
+1. **在 Render 後台設定環境變數**（`Environment` 分頁）：
+   - `INGEST_SECRET_TOKEN`：設定一組高強度隨機字串（例如 `mk_live_98a7f6d5e4c3b2a1...`）。
+   - `DASHBOARD_PASSCODE`：（選填）設定網頁儀表板的存取密碼。
+2. **在自己電腦（使用家中 Wi-Fi 或手機熱點 IP）執行代理腳本**：
+   ```bash
+   python local_agent.py
+   ```
+3. 依提示輸入 Render 網址、`INGEST_SECRET_TOKEN` 與官網帳號密碼：
+   - 帳號密碼**只留在您電腦的記憶體**，直接向丸久小山園官網登入，**完全不會經過 Render**。
+   - 登入與抓取完成後，`local_agent.py` 會透過 HTTPS 攜帶 `X-Ingest-Token` 將商品庫存狀態推送至 Render 的 `/api/ingest`，網頁隨即自動渲染最新結果！
+
+---
+
+## 步驟化診斷 Log 說明
+
+無論使用雲端或本機模式，系統都會記錄以下 7 個階段的詳細狀態，出錯時會直接標示卡在哪一步：
+1. `1.取得登入頁面`：檢查是否能連線官網及 HTTP 狀態碼（若回傳 403/503 代表 IP 被阻擋）。
+2. `1.5.安全驗證偵測`：自動偵測 Cloudflare Turnstile、reCAPTCHA 或 WAF。
+3. `2.解析登入表單`：自動抓取 `<form>` 的 `action`、隱藏 CSRF Token 與實際帳號/密碼欄位名稱。
+4. `3.送出登入請求`：送出 POST 並檢查是否成功取得 Session Cookie。
+5. `4.驗證登入狀態`：檢查頁面是否出現登出/會員中心標記，或擷取官網的錯誤提示文字。
+6. `5.抓取商品目錄頁` & `6.解析商品庫存`：驗證商品清單抓取數量。
+7. `7.Render雲端接收渲染`：確認本機 IP 資料已安全寫入 Render。

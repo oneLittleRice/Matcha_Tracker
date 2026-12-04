@@ -2,26 +2,19 @@ import logging
 import threading
 import time
 
-logger = logging.getLogger(__name__)
-_stop_event = threading.Event()
-_thread = None
+logger = logging.getLogger("matcha_killer.scheduler")
 
-def _loop(callback, interval):
-    logger.info("排程監控啟動，間隔 %s 秒", interval)
-    while not _stop_event.is_set():
-        try:
-            callback()
-        except Exception:
-            logger.exception("排程檢查發生錯誤")
-        _stop_event.wait(interval)
 
-def start_scheduler(callback, interval):
-    global _thread
-    if _thread and _thread.is_alive():
-        return
-    _stop_event.clear()
-    _thread = threading.Thread(target=_loop, args=(callback, interval), daemon=True, name="matcha-killer-scheduler")
-    _thread.start()
+def start_scheduler(task_fn, interval_seconds: int):
+    def _loop():
+        logger.info("背景排程器已啟動，間隔 %s 秒", interval_seconds)
+        time.sleep(10)
+        while True:
+            try:
+                task_fn()
+            except Exception as exc:
+                logger.error("排程檢查發生未預期錯誤: %s", exc)
+            time.sleep(max(60, interval_seconds))
 
-def stop_scheduler():
-    _stop_event.set()
+    t = threading.Thread(target=_loop, daemon=True, name="stock-scheduler")
+    t.start()

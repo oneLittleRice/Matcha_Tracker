@@ -1,21 +1,20 @@
 services:
   - type: web
-    name: matcha-killer
+    name: marukyu-matcha-monitor
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT main:app
-    healthCheckPath: /health
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
+      - key: APP_NAME
+        value: 抹茶殺手
+      - key: LOG_LEVEL
+        value: INFO
       - key: ENABLE_SCHEDULER
         value: "false"
-      - key: CHECK_INTERVAL
-        value: "1800"
-      - key: MARUKYU_EMAIL
+      - key: ENABLE_MANUAL_CHECK
+        value: "true"
+      - key: DASHBOARD_PASSCODE
         sync: false
-      - key: MARUKYU_PASSWORD
-        sync: false
-      - key: PROXY_URL
+      - key: INGEST_SECRET_TOKEN
         sync: false

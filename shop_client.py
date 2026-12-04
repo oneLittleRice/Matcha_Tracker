@@ -1,227 +1,242 @@
-"""以一般 HTTP session 登入官方帳號並取得頁面（不使用瀏覽器）。
-
-不會繞過 CAPTCHA、封鎖、速率限制或其他存取控制；遇到時直接停止並回報。
-密碼只從環境變數或記憶體中的網頁登入工作階段讀取，永遠不會寫入診斷訊息。
-"""
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 import logging
 import re
-from urllib.parse import urljoin, urlparse
+import time
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
 
-from config import Config, mask_email
+from config import Config, mask_email, sanitize_log_text
 
-logger = logging.getLogger(__name__)
-
-BLOCK_TERMS = (
-    "verify you are human", "access denied", "temporarily blocked",
-    "attention required", "just a moment", "unusual traffic",
-)
-CAPTCHA_MARKERS = ("g-recaptcha", "h-captcha", "cf-turnstile", "data-sitekey")
+logger = logging.getLogger("matcha_killer.client")
 
 
-class ShopError(RuntimeError):
-    pass
+class ShopError(Exception):
+    def __init__(self, message: str, step: str = "unknown", diag: list[dict] | None = None):
+        super().__init__(message)
+        self.step = step
+        self.diag = diag or []
 
 
-def credentials_configured():
-    return bool(Config.MARUKYU_EMAIL and Config.MARUKYU_PASSWORD)
-
-
-def _snippet(html, limit=200):
-    text = BeautifulSoup(html or "", "html.parser").get_text(" ", strip=True)
-    return " ".join(text.split())[:limit]
+def _snippet(html_text: str, max_len: int = 240) -> str:
+    if not html_text:
+        return ""
+    soup = BeautifulSoup(html_text, "html.parser")
+    text = " ".join(soup.get_text(" ", strip=True).split())
+    return text[:max_len]
 
 
 class ShopClient:
-    def __init__(self, email=None, password=None, diag=None):
-        self.email = (email if email is not None else Config.MARUKYU_EMAIL).strip()
-        self.password = password if password is not None else Config.MARUKYU_PASSWORD
+    def __init__(self, diag_list: list[dict] | None = None):
         self.session = requests.Session()
+        self.diag = diag_list if diag_list is not None else []
         self.session.headers.update({
-            "User-Agent": Config.USER_AGENT,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "en-US,en;q=0.9",
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/128.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Accept-Language": "zh-TW,zh;q=0.9,ja;q=0.8,en-US;q=0.7,en;q=0.6",
+            "Connection": "keep-alive",
+            "Upgrade-Insecure-Requests": "1",
         })
-        if Config.PROXY_URL:
-            self.session.proxies.update({
-                "http": Config.PROXY_URL,
-                "https": Config.PROXY_URL,
-            })
-        self.diag = diag if diag is not None else []
-        self.logged_in = False
 
-    def _note(self, message):
-        self.diag.append(message)
-        logger.info(message)
-
-    def _request(self, method, url, label, **kwargs):
-        self._note(f"→ {method} {label}")
-
-        def _do_call():
-            return self.session.request(
-                method,
-                url,
-                timeout=(8, Config.REQUEST_TIMEOUT),
-                **kwargs,
-            )
-
-        pool = ThreadPoolExecutor(max_workers=1)
-        future = pool.submit(_do_call)
-        try:
-            resp = future.result(timeout=Config.HARD_REQUEST_TIMEOUT)
-        except FuturesTimeoutError as exc:
-            pool.shutdown(wait=False, cancel_futures=True)
-            msg = (
-                f"{label}：超過硬性上限 {Config.HARD_REQUEST_TIMEOUT} 秒仍無回應（Render 出站連線可能被官網防火牆丟包或限流）。"
-            )
-            self._note(f"✖ {msg}")
-            raise ShopError(msg) from exc
-        except requests.RequestException as exc:
-            pool.shutdown(wait=False)
-            msg = f"{label}：連線失敗（{type(exc).__name__}）"
-            self._note(f"✖ {msg}")
-            raise ShopError(msg) from exc
+    def record_step(self, step_name: str, ok: bool, detail: str, extra: dict | None = None):
+        safe_detail = sanitize_log_text(detail)
+        entry = {
+            "time": time.strftime("%H:%M:%S"),
+            "step": step_name,
+            "ok": ok,
+            "detail": safe_detail,
+        }
+        if extra:
+            entry.update(extra)
+        self.diag.append(entry)
+        if ok:
+            logger.info("[步驟成功][%s] %s", step_name, safe_detail)
         else:
-            pool.shutdown(wait=False)
+            logger.warning("[步驟失敗][%s] %s", step_name, safe_detail)
 
-        self._note(f"← {method} {label} HTTP {resp.status_code}（{len(resp.text)} 字元）")
-        self._check_blocked(resp, label)
-        return resp
-
-    def get(self, url, label=None):
-        return self._request("GET", url, label or url)
-
-    def _check_blocked(self, resp, label):
-        if resp.status_code in (401, 403, 429, 503):
-            raise ShopError(
-                f"{label} 回應 HTTP {resp.status_code}：官網拒絕或限制了這次請求"
-                f"（可能封鎖資料中心 IP 或需要驗證）。程式不會嘗試繞過。"
-                f" 頁面內容：{_snippet(resp.text)!r}"
+    def get(self, url: str, step_label: str = "GET請求", timeout: int = 20) -> requests.Response:
+        try:
+            resp = self.session.get(url, timeout=timeout, allow_redirects=True)
+            self.record_step(
+                step_label,
+                resp.status_code < 400,
+                f"HTTP {resp.status_code} | URL={resp.url} | 長度={len(resp.text)}",
+                {"status_code": resp.status_code, "url": resp.url},
             )
-        if resp.status_code >= 400:
-            raise ShopError(f"{label} 回應 HTTP {resp.status_code}")
-        lower = resp.text[:20000].casefold()
-        if any(term in lower for term in BLOCK_TERMS):
+            if resp.status_code in (403, 429, 503):
+                raise ShopError(
+                    f"[{step_label}] 官網回傳 HTTP {resp.status_code}，可能遭到防火牆或雲端 IP 封鎖（建議改用本機住宅 IP 代理模式）。",
+                    step=step_label,
+                    diag=self.diag,
+                )
+            resp.raise_for_status()
+            return resp
+        except requests.RequestException as exc:
+            msg = f"[{step_label}] 網路連線異常: {type(exc).__name__} - {exc}"
+            self.record_step(step_label, False, msg)
+            raise ShopError(msg, step=step_label, diag=self.diag) from exc
+
+    def _detect_protections(self, html: str, headers: dict) -> list[str]:
+        lower = html.lower()
+        issues = []
+        if "cf-ray" in {k.lower() for k in headers} and ("just a moment" in lower or "cf-turnstile" in lower):
+            issues.append("Cloudflare 盾牌/Turnstile 驗證攔截")
+        if "g-recaptcha" in lower:
+            issues.append("Google reCAPTCHA 驗證")
+        if "h-captcha" in lower:
+            issues.append("hCaptcha 驗證")
+        if "access denied" in lower or "waf" in lower:
+            issues.append("WAF 存取拒絕")
+        return issues
+
+    def login(self, email: str, password: str) -> bool:
+        """
+        完整分步登入流程，每一步都會留下詳細診斷紀錄，方便精準定位卡在哪一關：
+        Step 1: 連線登入頁面並取得初始 Session Cookie
+        Step 2: 解析 HTML <form>、隱藏欄位 (CSRF/Token) 與帳號密碼欄位名稱
+        Step 3: 送出 POST 登入表單並檢查回應狀態
+        Step 4: 驗證最終頁面是否出現「登出 / My Account / 會員中心」等已登入標記
+        """
+        if not email or not password:
+            raise ShopError("帳號或密碼為空，無法執行登入", step="參數防呆", diag=self.diag)
+
+        # Step 1: GET 登入頁
+        login_url = Config.ACCOUNT_URL
+        resp = self.get(login_url, "1.取得登入頁面")
+        html = resp.text
+
+        protections = self._detect_protections(html, dict(resp.headers))
+        if protections:
+            reason = "、".join(protections)
+            self.record_step("1.5.安全驗證偵測", False, f"偵測到反爬蟲驗證：{reason}")
             raise ShopError(
-                f"{label}：官網要求額外驗證或拒絕自動化存取，已停止（不繞過）。"
-                f" 頁面內容：{_snippet(resp.text)!r}"
+                f"登入頁存在 {reason}，純伺服器端自動登入受阻。請使用「本機住宅 IP 瀏覽器/代理腳本」登入後同步至 Render！",
+                step="1.5.安全驗證偵測",
+                diag=self.diag,
             )
 
-    @staticmethod
-    def _find_login_form(soup):
-        best = None
+        # Step 2: 解析登入表單與隱藏欄位
+        soup = BeautifulSoup(html, "html.parser")
+        target_form = None
         for form in soup.find_all("form"):
-            if not form.find("input", attrs={"type": "password"}):
-                continue
-            score = 0
-            if form.find(attrs={"name": "login"}):
-                score += 3
-            if form.find("input", attrs={"name": re.compile(r"^(username|email|log|user_email)$")}):
-                score += 2
-            if form.find("input", attrs={"type": "email"}):
-                score += 1
-            if form.find("input", attrs={"name": re.compile("confirm|register", re.I)}):
-                score -= 3
-            if best is None or score > best[0]:
-                best = (score, form)
-        return best[1] if best else None
+            if form.find("input", {"type": "password"}):
+                target_form = form
+                break
 
-    @staticmethod
-    def _collect_fields(form):
-        data = {}
-        for node in form.find_all(["input", "textarea", "select"]):
-            name = node.get("name")
+        if not target_form:
+            snippet = _snippet(html, 200)
+            self.record_step(
+                "2.解析登入表單",
+                False,
+                f"在 {resp.url} 找不到包含密碼框 (<input type='password'>) 的表單！頁面摘要：{snippet}",
+            )
+            raise ShopError(
+                f"找不到登入表單（可能網址不正確或被導向驗證頁）。頁面摘要：{snippet}",
+                step="2.解析登入表單",
+                diag=self.diag,
+            )
+
+        action_raw = target_form.get("action") or resp.url
+        post_url = urljoin(resp.url, action_raw)
+
+        payload = {}
+        email_field_name = None
+        pass_field_name = None
+
+        for inp in target_form.find_all("input"):
+            name = inp.get("name")
             if not name:
                 continue
-            ftype = (node.get("type") or "text").lower()
-            if ftype in {"submit", "button", "image", "file", "reset"}:
-                continue
-            if ftype in {"checkbox", "radio"} and not node.has_attr("checked"):
-                continue
-            if node.name == "select":
-                option = node.find("option", selected=True) or node.find("option")
-                data[name] = option.get("value", "") if option else ""
-            elif node.name == "textarea":
-                data[name] = node.get_text()
-            else:
-                data[name] = node.get("value", "")
-        return data
+            itype = (inp.get("type") or "text").lower()
+            val = inp.get("value", "")
 
-    def login(self):
-        if not (self.email and self.password):
-            raise ShopError("尚未設定官網帳號或密碼；請先在網頁上方登入。")
+            if itype == "password":
+                pass_field_name = name
+            elif itype in ("email", "text") and any(
+                k in name.lower() for k in ("mail", "user", "login", "id", "account")
+            ):
+                if not email_field_name:
+                    email_field_name = name
+            elif itype in ("hidden", "submit"):
+                payload[name] = val
 
-        resp = self.get(Config.ACCOUNT_URL, "登入頁")
-        soup = BeautifulSoup(resp.text, "html.parser")
+        # 備援預設欄位名稱
+        if not email_field_name:
+            email_field_name = "email"
+        if not pass_field_name:
+            pass_field_name = "password"
 
-        if self._is_logged_in(soup):
-            self.logged_in = True
-            self._note("✅ 登入頁顯示已是登入狀態")
-            return
+        payload[email_field_name] = email
+        payload[pass_field_name] = password
 
-        form = self._find_login_form(soup)
-        if form is None:
-            raise ShopError(
-                "登入頁找不到含密碼欄位的表單；網站結構可能已變更，或頁面需要 JavaScript 才能顯示登入表單。"
-                f" 頁面內容：{_snippet(resp.text)!r}"
+        hidden_keys = [k for k in payload.keys() if k not in (email_field_name, pass_field_name)]
+        self.record_step(
+            "2.解析登入表單",
+            True,
+            f"目標POST={post_url} | 帳號欄位='{email_field_name}' | 密碼欄位='{pass_field_name}' | 隱藏欄位={hidden_keys}",
+        )
+
+        # Step 3: 送出 POST 登入請求
+        post_headers = {
+            "Referer": resp.url,
+            "Origin": Config.BASE_URL,
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+        try:
+            post_resp = self.session.post(
+                post_url,
+                data=payload,
+                headers=post_headers,
+                timeout=20,
+                allow_redirects=True,
             )
-        if any(marker in str(form) for marker in CAPTCHA_MARKERS):
-            raise ShopError("登入表單含有人機驗證（CAPTCHA）；程式不會繞過，因此無法自動登入。")
+        except requests.RequestException as exc:
+            msg = f"送出登入表單時網路錯誤: {type(exc).__name__} - {exc}"
+            self.record_step("3.送出登入請求", False, msg)
+            raise ShopError(msg, step="3.送出登入請求", diag=self.diag) from exc
 
-        data = self._collect_fields(form)
-        pw_field = form.find("input", attrs={"type": "password"}).get("name")
-        user_node = None
-        for cand in form.find_all("input"):
-            ftype = (cand.get("type") or "text").lower()
-            if ftype in {"email", "text"} and cand.get("name"):
-                user_node = cand
-                break
-        if not pw_field or user_node is None:
-            raise ShopError("登入表單缺少帳號或密碼欄位名稱。")
-        data[user_node["name"]] = self.email
-        data[pw_field] = self.password
-
-        button = form.find(attrs={"name": "login"}) or form.find(
-            ["button", "input"], attrs={"type": "submit"}
-        )
-        if button is not None and button.get("name"):
-            data[button["name"]] = button.get("value", "")
-
-        action = urljoin(resp.url, form.get("action") or resp.url)
-        if urlparse(action).hostname != urlparse(Config.ACCOUNT_URL).hostname:
-            raise ShopError("登入表單送出網址不是官網網域，已停止。")
-
-        self._note(
-            f"送出登入表單（帳號 {mask_email(self.email)}，欄位 {sorted(k for k in data if k != pw_field)}）"
-        )
-        post = self._request(
-            "POST",
-            action,
-            "送出登入",
-            data=data,
-            headers={"Referer": resp.url},
-            allow_redirects=True,
+        cookies_names = list(self.session.cookies.keys())
+        self.record_step(
+            "3.送出登入請求",
+            post_resp.status_code < 400,
+            f"HTTP {post_resp.status_code} | 跳轉後URL={post_resp.url} | Cookies={cookies_names}",
         )
 
-        after = BeautifulSoup(post.text, "html.parser")
-        if self._is_logged_in(after):
-            self.logged_in = True
-            self._note(f"✅ 官網登入成功（最終路徑：{urlparse(post.url).path}）")
-            return
+        # Step 4: 驗證登入是否成功
+        post_html = post_resp.text
+        post_lower = post_html.lower()
+        post_soup = BeautifulSoup(post_html, "html.parser")
 
-        err = after.select_one(".woocommerce-error, .login-error, .notice-error, [role=alert]")
-        if err:
-            raise ShopError(f"官網登入失敗：{err.get_text(' ', strip=True)[:300]}")
-        raise ShopError(
-            "送出登入後仍沒有看到登入成功的跡象；請確認帳密，或官網登入流程已變更。"
-            f" 頁面內容：{_snippet(post.text)!r}"
-        )
+        # 檢查常見錯誤訊息提示
+        error_selectors = [".alert-danger", ".error", ".err", ".message-error", "#error", ".alert"]
+        found_errors = []
+        for sel in error_selectors:
+            for el in post_soup.select(sel):
+                txt = " ".join(el.get_text(" ", strip=True).split())
+                if txt and len(txt) < 180:
+                    found_errors.append(txt)
 
-    @staticmethod
-    def _is_logged_in(soup):
-        if soup.select_one('a[href*="logout"], a[href*="customer-logout"], .woocommerce-MyAccount-navigation'):
+        logged_in_markers = ["logout", "sign out", "登出", "ログアウト", "マイページ", "my account", "我的账户", "我的帳戶"]
+        has_logged_in_marker = any(m in post_lower for m in logged_in_markers)
+        still_has_password_box = bool(post_soup.find("input", {"type": "password"}))
+
+        if has_logged_in_marker and not still_has_password_box:
+            self.record_step(
+                "4.驗證登入狀態",
+                True,
+                f"帳號 {mask_email(email)} 登入成功！已偵測到會員中心/登出標記。",
+            )
             return True
-        return False
+
+        # 失敗原因精準診斷
+        err_hint = "；".join(dict.fromkeys(found_errors)) if found_errors else _snippet(post_html, 180)
+        fail_reason = (
+            f"登入未通過驗證 (URL={post_resp.url}, 仍有密碼框={still_has_password_box})。"
+            f"網頁提示訊息：{err_hint}"
+        )
+        self.record_step("4.驗證登入狀態", False, fail_reason)
+        raise ShopError(fail_reason, step="4.驗證登入狀態", diag=self.diag)

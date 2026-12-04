@@ -1,14 +1,4 @@
-"""讀取商品目錄與商品頁，解析價格、規格與庫存。
-
-庫存判斷原則：只有頁面明確標示才算「有貨 / 缺貨」，否則一律「未知」，不猜測。
-解析順序（由可靠到不可靠）：
-  1. WooCommerce 的 data-product_variations JSON（每個規格的 is_in_stock）
-  2. 頁面 CSS class / .stock 元素
-  3. 頁面文字（Out of stock / Add to cart ...）
-"""
-import json
 import logging
-import re
 import time
 from urllib.parse import urljoin
 
@@ -18,227 +8,102 @@ from config import Config
 from progress import set_step
 from shop_client import ShopClient, ShopError
 
-logger = logging.getLogger(__name__)
-
-PRODUCT_PATH = "/english/shop/products/"
-SOLD_TERMS = ("out of stock", "sold out", "soldout", "currently unavailable", "在庫切れ", "品切れ")
-AVAILABLE_TERMS = ("in stock", "add to cart", "add to basket", "在庫あり")
+logger = logging.getLogger("matcha_killer.scraper")
 
 
-def detect_stock_status(text):
-    text = (text or "").casefold()
-    if any(term in text for term in SOLD_TERMS):
-        return "out_of_stock"
-    if any(term in text for term in AVAILABLE_TERMS):
-        return "in_stock"
-    return "unknown"
-
-
-def extract_price(text):
-    match = re.search(r"[¥￥]\s?[\d,]+(?:\.\d+)?", text or "")
-    return match.group(0) if match else None
-
-
-def _in_stock_flag(status):
-    return True if status == "in_stock" else False if status == "out_of_stock" else None
-
-
-def _class_status(node):
-    classes = " ".join(node.get("class", [])).casefold() if node else ""
-    if "outofstock" in classes or "out-of-stock" in classes:
-        return "out_of_stock"
-    if "instock" in classes or "in-stock" in classes:
-        return "in_stock"
-    return "unknown"
-
-
-def _is_product_href(href):
-    return PRODUCT_PATH in href and "/catalog/" not in href and not href.rstrip("/").endswith("/products")
-
-
-def _card_for(anchor):
-    card = anchor
-    for parent in anchor.parents:
-        if parent.name in ("body", "html", "[document]"):
-            break
-        hrefs = {
-            a["href"].split("#", 1)[0]
-            for a in parent.find_all("a", href=True)
-            if _is_product_href(a["href"])
-        }
-        if len(hrefs) > 1:
-            break
-        card = parent
-    return card
-
-
-def parse_products(html, base_url, limit=None):
+def parse_products_from_html(html: str, base_url: str) -> list[dict]:
+    """從丸久小山園商品列表頁解析商品名稱、價格與庫存狀態。"""
     soup = BeautifulSoup(html, "html.parser")
-    limit = limit or Config.MAX_PRODUCTS_PER_CHECK
-    products, seen = [], set()
-    for anchor in soup.find_all("a", href=True):
-        href = urljoin(base_url, anchor["href"]).split("#", 1)[0].split("?", 1)[0]
-        if not _is_product_href(href) or href in seen:
+    products = []
+    seen_urls = set()
+
+    # 兼容常見電商商品卡片選擇器
+    candidates = soup.select(
+        ".product-item, .product, .item, li.product, .products-grid > div, .product-list > div"
+    )
+    if not candidates:
+        candidates = soup.find_all(["article", "li", "div"], class_=lambda c: c and any(
+            k in " ".join(c).lower() for k in ("product", "item", "goods")
+        ))
+
+    for idx, card in enumerate(candidates):
+        link_el = card.find("a", href=True)
+        if not link_el:
             continue
-        card = _card_for(anchor)
-        heading = card.find(class_=re.compile("product.*title|title", re.I)) or card.find(["h2", "h3", "h4"])
-        name = (heading.get_text(" ", strip=True) if heading else "") or anchor.get_text(" ", strip=True)
-        if not name:
-            img = anchor.find("img", alt=True)
-            name = img["alt"].strip() if img else ""
-        if not name:
+        href = urljoin(base_url, link_el["href"])
+        if href in seen_urls or "#" in href:
             continue
-        card_text = card.get_text(" ", strip=True)
-        status = _class_status(card)
-        if status == "unknown":
-            status = detect_stock_status(card_text)
+
+        title_el = card.select_one("h2, h3, h4, .product-name, .item-name, .title") or link_el
+        name = " ".join(title_el.get_text(" ", strip=True).split())
+        if not name or len(name) < 2:
+            continue
+
+        card_text = " ".join(card.get_text(" ", strip=True).split())
+        lower_text = card_text.lower()
+
+        price_el = card.select_one(".price, .amount, .money")
+        price = " ".join(price_el.get_text(" ", strip=True).split()) if price_el else ""
+
+        out_markers = ["sold out", "out of stock", "售罄", "缺货", "缺貨", "売り切れ", "在庫なし", "品切れ"]
+        in_markers = ["add to cart", "放进购物车", "加入購物車", "カートに入れる", "在庫あり", "in stock"]
+
+        if any(m in lower_text for m in out_markers):
+            status = "out_of_stock"
+            label = "缺貨中"
+        elif any(m in lower_text for m in in_markers):
+            status = "in_stock"
+            label = "有現貨"
+        else:
+            status = "unknown"
+            label = "請確認頁面"
+
+        img_el = card.find("img")
+        img_url = urljoin(base_url, img_el["src"]) if img_el and img_el.get("src") else ""
+
+        seen_urls.add(href)
         products.append({
+            "id": f"mk-{idx + 1}",
             "name": name,
-            "url": href,
-            "price": extract_price(card_text),
+            "price": price,
             "stock_status": status,
-            "in_stock": _in_stock_flag(status),
+            "stock_label": label,
+            "url": href,
+            "image": img_url,
             "variants": [],
-            "source": "catalog",
         })
-        seen.add(href)
-        if len(products) >= limit:
+
+        if len(products) >= Config.MAX_PRODUCTS_PER_CHECK:
             break
+
     return products
 
 
-def parse_woocommerce_variations(soup):
-    form = soup.select_one("form.variations_form[data-product_variations]")
-    if not form:
-        return []
-    try:
-        raw = json.loads(form["data-product_variations"])
-    except (ValueError, KeyError):
-        return []
-    variants = []
-    for item in raw if isinstance(raw, list) else []:
-        attrs = item.get("attributes") or {}
-        label = " / ".join(str(v) for v in attrs.values() if v) or item.get("sku") or "規格"
-        if item.get("is_in_stock") is True:
-            status = "in_stock"
-        elif item.get("is_in_stock") is False:
-            status = "out_of_stock"
-        else:
-            status = detect_stock_status(BeautifulSoup(item.get("availability_html") or "", "html.parser").get_text(" "))
-        price = item.get("display_price")
-        variants.append({
-            "name": label,
-            "stock_status": status,
-            "price": f"¥{int(price):,}" if isinstance(price, (int, float)) else None,
-            "sku": item.get("sku") or None,
-        })
-    return variants
+def scrape_catalog(on_progress=None, email: str = "", password: str = "", diag: list | None = None):
+    client = ShopClient(diag_list=diag)
 
+    set_step("步驟 1/3：連線官網並進行登入驗證")
+    client.login(email, password)
 
-def parse_variants_fallback(scope):
-    variants, seen = [], set()
-    for select in scope.find_all("select"):
-        for option in select.find_all("option"):
-            name = option.get_text(" ", strip=True)
-            if not name or name.casefold() in {"select", "choose", "please select", "choose an option"}:
-                continue
-            if name in seen:
-                continue
-            seen.add(name)
-            variants.append({"name": name, "stock_status": detect_stock_status(name)})
-    for node in scope.select('input[type="radio"]'):
-        name = ""
-        if node.get("id"):
-            label = scope.find("label", attrs={"for": node["id"]})
-            name = label.get_text(" ", strip=True) if label else ""
-        name = name or (node.get("value") or "").strip()
-        if name and name not in seen:
-            seen.add(name)
-            variants.append({"name": name, "stock_status": "unknown"})
-    return variants
+    set_step("步驟 2/3：讀取抹茶商品目錄")
+    resp = client.get(Config.CATALOG_URL, "5.抓取商品目錄頁")
 
+    set_step("步驟 3/3：解析商品與庫存狀態")
+    products = parse_products_from_html(resp.text, resp.url)
+    client.record_step(
+        "6.解析商品庫存",
+        True,
+        f"共解析到 {len(products)} 項商品（有貨={sum(1 for p in products if p['stock_status']=='in_stock')}）",
+    )
 
-def parse_product_page(html, product):
-    soup = BeautifulSoup(html, "html.parser")
-    text_all = soup.get_text(" ", strip=True).casefold()
-    if "you must register and login to shop" in text_all:
-        raise ShopError("商品頁顯示尚未登入；請確認官網帳號與密碼。")
+    if on_progress and products:
+        on_progress(products, "live_partial")
 
-    scope = soup.select_one("div.product.type-product, .type-product, main, #content") or soup
-    scope_text = scope.get_text(" ", strip=True)
+    if not products:
+        raise ShopError(
+            f"已登入但未在 {resp.url} 解析到任何商品卡片，請確認 CATALOG_URL 設定是否正確。",
+            step="6.解析商品庫存",
+            diag=client.diag,
+        )
 
-    variants = parse_woocommerce_variations(scope) or parse_variants_fallback(scope)
-
-    status = "unknown"
-    if variants:
-        known = [v["stock_status"] for v in variants]
-        if "in_stock" in known:
-            status = "in_stock"
-        elif known and all(s == "out_of_stock" for s in known):
-            status = "out_of_stock"
-    if status == "unknown":
-        stock_node = scope.select_one("p.stock, .stock")
-        if stock_node is not None:
-            status = _class_status(stock_node)
-            if status == "unknown":
-                status = detect_stock_status(stock_node.get_text(" "))
-    if status == "unknown":
-        status = _class_status(scope)
-    if status == "unknown" and scope.select_one("button.single_add_to_cart_button, [name='add-to-cart']"):
-        status = "in_stock"
-    if status == "unknown":
-        status = detect_stock_status(scope_text)
-
-    heading = scope.select_one("h1")
-    if heading and heading.get_text(strip=True):
-        product["name"] = heading.get_text(" ", strip=True)
-    product["price"] = extract_price(scope_text) or product.get("price")
-    product["variants"] = variants
-    product["stock_status"] = status
-    product["in_stock"] = _in_stock_flag(status)
-    product["source"] = "product_page"
-    return product
-
-
-def scrape_catalog(on_progress=None, email=None, password=None, diag=None):
-    """登入 → 讀取目錄 → 逐一讀取商品頁。回傳 (result, diagnostics)。"""
-    client = ShopClient(email=email, password=password, diag=diag)
-    try:
-        set_step("登入官網")
-        client.login()
-
-        set_step("讀取商品目錄")
-        resp = client.get(Config.CATALOG_URL, "商品目錄")
-        products = parse_products(resp.text, resp.url)
-        client._note(f"目錄解析出 {len(products)} 個商品")
-        if not products:
-            raise ShopError(
-                "沒有解析到商品；目錄結構可能已變更，或商品清單需要 JavaScript 才會載入。"
-                f" 頁面內容：{' '.join(BeautifulSoup(resp.text, 'html.parser').get_text(' ', strip=True).split())[:200]!r}"
-            )
-        if on_progress:
-            on_progress(products, "catalog")
-
-        started = time.time()
-        errors = 0
-        for index, product in enumerate(products):
-            if index:
-                time.sleep(Config.PRODUCT_PAGE_DELAY_SECONDS)
-            if time.time() - started > Config.MAX_CHECK_SECONDS:
-                client._note(f"超過 {Config.MAX_CHECK_SECONDS} 秒，已停止；其餘商品保留目錄資料")
-                break
-            set_step(f"讀取商品頁 {index + 1}/{len(products)}：{product['name'][:30]}")
-            try:
-                page = client.get(product["url"], f"商品頁 {index + 1}")
-                parse_product_page(page.text, product)
-            except ShopError as exc:
-                if "拒絕" in str(exc) or "尚未登入" in str(exc) or "驗證" in str(exc):
-                    raise
-                errors += 1
-                client._note(f"商品頁 {index + 1} 失敗：{exc}")
-            if on_progress:
-                on_progress(products, "product_page")
-        return {"products": products, "errors": errors, "logged_in": client.logged_in}, client.diag
-    except ShopError as exc:
-        exc.diag = client.diag
-        raise
+    return {"logged_in": True, "products": products}, client.diag
