@@ -10,10 +10,12 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: ENABLE_SCHEDULER
-        value: "true"
+        value: "false"
       - key: CHECK_INTERVAL
         value: "1800"
       - key: MARUKYU_EMAIL
         sync: false
       - key: MARUKYU_PASSWORD
+        sync: false
+      - key: PROXY_URL
         sync: false

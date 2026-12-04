@@ -36,29 +36,33 @@ class Config:
     PORT = _int("PORT", 10000)
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
-    # 自動檢查：預設開啟，服務啟動後立刻檢查一次，之後每 CHECK_INTERVAL 秒一次（最低 10 分鐘）
-    ENABLE_SCHEDULER = _bool("ENABLE_SCHEDULER", True)
+    # 啟動時預設不自動卡死背景排程，等待使用者在網頁登入（或設 ENABLE_SCHEDULER=true 開啟）
+    ENABLE_SCHEDULER = _bool("ENABLE_SCHEDULER", False)
     CHECK_INTERVAL = _int("CHECK_INTERVAL", 1800, lo=600)
     ENABLE_MANUAL_CHECK = _bool("ENABLE_MANUAL_CHECK", True)
-    # 手動檢查的最短間隔（秒），避免手機上連按造成對官網過度請求
-    MANUAL_CHECK_COOLDOWN = _int("MANUAL_CHECK_COOLDOWN", 60, lo=10)
+    MANUAL_CHECK_COOLDOWN = _int("MANUAL_CHECK_COOLDOWN", 15, lo=5)
 
+    # 官網登入帳密（可由 Render Environment 預設，或由網頁登入表單動態設定）
     MARUKYU_EMAIL = os.getenv("MARUKYU_EMAIL", "").strip()
-    MARUKYU_PASSWORD = os.getenv("MARUKYU_PASSWORD", "")
+    MARUKYU_PASSWORD = os.getenv("MARUKYU_PASSWORD", "").strip()
+
+    # 對齊官網 WooCommerce 登入表單 action="/english/shop/account"
     ACCOUNT_URL = os.getenv(
-        "ACCOUNT_URL", "https://www.marukyu-koyamaen.co.jp/english/shop/account/"
-    )
+        "ACCOUNT_URL",
+        "https://www.marukyu-koyamaen.co.jp/english/shop/account",
+    ).strip()
     CATALOG_URL = os.getenv(
         "CATALOG_URL",
         "https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha?viewall=1",
-    )
+    ).strip()
+
+    # 選填：若 Render 機房 IP 被官網限流或丟包，可填入外部 HTTP/SOCKS5 Proxy URL
+    PROXY_URL = os.getenv("PROXY_URL", "").strip()
 
     MAX_PRODUCTS_PER_CHECK = _int("MAX_PRODUCTS_PER_CHECK", 40, lo=1, hi=80)
     PRODUCT_PAGE_DELAY_SECONDS = _float("PRODUCT_PAGE_DELAY_SECONDS", 0.8, lo=0.5)
-    REQUEST_TIMEOUT = _int("REQUEST_TIMEOUT", 25, lo=5, hi=60)
-    # 單一請求的「硬性」總時間上限（含 DNS、連線、下載），超過就放棄並回報
-    HARD_REQUEST_TIMEOUT = _int("HARD_REQUEST_TIMEOUT", 30, lo=5, hi=120)
-    # 一次檢查的總時間上限（秒），超過就保留已讀到的資料
+    REQUEST_TIMEOUT = _int("REQUEST_TIMEOUT", 15, lo=5, hi=60)
+    HARD_REQUEST_TIMEOUT = _int("HARD_REQUEST_TIMEOUT", 20, lo=5, hi=120)
     MAX_CHECK_SECONDS = _int("MAX_CHECK_SECONDS", 150, lo=30, hi=600)
 
     DATA_DIR = Path(os.getenv("DATA_DIR", str(ROOT / "data")))
@@ -68,7 +72,8 @@ class Config:
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     )
 
-def _mask_email(email: str) -> str:
+
+def mask_email(email: str) -> str:
     if not email or "@" not in email:
         return "(未設定)" if not email else "(格式異常)"
     name, domain = email.split("@", 1)
@@ -77,13 +82,11 @@ def _mask_email(email: str) -> str:
 
 
 def log_config_summary(logger):
-    """在服務啟動時印出組態與帳密設定狀態（不輸出明文密碼）。"""
     logger.info(
-        "[Config] APP=%s | ACCOUNT_URL=%s | CATALOG_URL=%s | EMAIL=%s | PW_LEN=%d | PW_HAS_SPACE=%s",
+        "[Config] APP=%s | ACCOUNT_URL=%s | EMAIL=%s | PW_LEN=%d | PROXY=%s",
         Config.APP_NAME,
         Config.ACCOUNT_URL,
-        Config.CATALOG_URL,
-        _mask_email(Config.MARUKYU_EMAIL),
+        mask_email(Config.MARUKYU_EMAIL),
         len(Config.MARUKYU_PASSWORD),
-        Config.MARUKYU_PASSWORD != Config.MARUKYU_PASSWORD.strip(),
+        "已設定" if Config.PROXY_URL else "未設定",
     )

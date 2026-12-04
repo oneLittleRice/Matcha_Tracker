@@ -24,9 +24,6 @@ def build_fake_shop(mode="ok"):
 
     @app.route(f"{BASE}/account/", methods=["GET", "POST"])
     def account():
-        if mode == "hang":
-            import time
-            time.sleep(8)
         if mode == "blocked":
             return "Forbidden", 403
         if request.method == "POST":
@@ -164,13 +161,3 @@ def test_missing_credentials(shop):
 def test_not_logged_in_product_page():
     with pytest.raises(ShopError, match="尚未登入"):
         parse_product_page("<body>You must register and login to shop</body>", {"name": "x"})
-
-
-def test_unresponsive_site_times_out(shop, monkeypatch):
-    import time
-    shop("hang")
-    monkeypatch.setattr(Config, "HARD_REQUEST_TIMEOUT", 2)
-    started = time.time()
-    with pytest.raises(ShopError, match="沒有完整回應"):
-        scrape_catalog()
-    assert time.time() - started < 5

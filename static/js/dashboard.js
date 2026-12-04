@@ -7,7 +7,7 @@ function escapeHtml(value) {
 }
 function showToast(message) {
   const el = $("toast"); el.textContent = message; el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2800);
+  setTimeout(() => el.classList.remove("show"), 3000);
 }
 function statusPill(status) {
   const s = labels[status] ? status : "unknown";
@@ -22,7 +22,7 @@ function variantLine(p) {
 }
 function renderProducts(products) {
   const host = $("productRows");
-  if (!products.length) { host.innerHTML = '<div class="empty-state">沒有符合的商品</div>'; return; }
+  if (!products.length) { host.innerHTML = '<div class="empty-state">尚無商品資料（請先登入官網帳號並等待抓取完成）</div>'; return; }
   host.innerHTML = products.map(p => `
     <div class="product-row">
       <div><div class="product-name">${escapeHtml(p.name)}</div><a class="product-url" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.url)}</a>${variantLine(p)}</div>
@@ -32,30 +32,7 @@ function renderProducts(products) {
       <span class="muted">${escapeHtml(sourceLabels[p.source] || p.source || "目錄資料")}</span>
     </div>`).join("");
 }
-let plotlyPromise = null, latestProducts = [];
-function ensurePlotly() {
-  if (window.Plotly) return Promise.resolve();
-  if (!plotlyPromise) {
-    plotlyPromise = new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
-      s.async = true;
-      s.onload = resolve;
-      s.onerror = () => { plotlyPromise = null; reject(new Error("Plotly 載入失敗")); };
-      document.head.appendChild(s);
-    });
-  }
-  return plotlyPromise;
-}
 function render3D(products) {
-  latestProducts = products;
-  if (!products.length) return;
-  ensurePlotly().then(() => drawChart(latestProducts)).catch(() => {
-    const ph = $("chartPlaceholder"); if (ph) ph.textContent = "3D 圖表無法載入（不影響商品清單）";
-  });
-}
-function drawChart(products) {
-  const ph = $("chartPlaceholder"); if (ph) ph.remove();
   const xs=[], ys=[], zs=[], colors=[], texts=[];
   products.forEach((p, i) => {
     const variants = p.variants && p.variants.length ? p.variants : [{name:"商品層級",stock_status:p.stock_status}];
@@ -82,6 +59,7 @@ function drawChart(products) {
   };
   Plotly.react("stock3d",[trace],layout,{responsive:true,displayModeBar:false});
 }
+
 async function loadDashboard() {
   try {
     const statusRes = await fetch("/api/status");
@@ -92,8 +70,30 @@ async function loadDashboard() {
     $("outStock").textContent = data.out_of_stock ?? 0;
     $("unknown").textContent = data.unknown ?? 0;
     $("lastChecked").textContent = data.last_checked ? `LAST CHECK ${data.last_checked}` : "尚未完成有效檢查";
-    renderProducts(data.products || []); render3D(data.products || []);
+    renderProducts(data.products || []);
+    render3D(data.products || []);
+
     const rt = data.runtime || {};
+    const badge = $("loginStatusBadge");
+    if (rt.logged_in) {
+      badge.textContent = `已登入官網（${rt.active_account || "已驗證"}）`;
+      badge.classList.add("ok");
+    } else if (data.credentials_configured) {
+      badge.textContent = `已設定帳號（${rt.active_account || "待驗證"}）`;
+      badge.classList.remove("ok");
+    } else {
+      badge.textContent = "尚未登入官網";
+      badge.classList.remove("ok");
+    }
+
+    const diagList = rt.diagnostics || [];
+    const diagBox = $("liveDiagBox");
+    if (diagList.length) {
+      diagBox.innerHTML = diagList.slice(-4).map(escapeHtml).join("<br>");
+    } else if (!data.credentials_configured) {
+      diagBox.textContent = "請先在上方輸入官網帳號與密碼，送出後 Render 會自動登入官網抓取資料。";
+    }
+
     const banner = $("errorBanner");
     if (rt.is_checking) {
       const pg = rt.progress || {};
@@ -102,29 +102,74 @@ async function loadDashboard() {
       scheduleFastPoll();
     } else if (rt.last_error) {
       $("lastChecked").textContent = "最近檢查失敗";
-      const lines = (rt.diagnostics || []).map(escapeHtml).join("<br>");
-      banner.innerHTML = `<b>${escapeHtml(rt.last_error)}</b>` + (lines ? `<br><br>診斷：<br>${lines}` : "");
+      const lines = diagList.map(escapeHtml).join("<br>");
+      banner.innerHTML = `<b>${escapeHtml(rt.last_error)}</b>` + (lines ? `<br><br>診斷紀錄：<br>${lines}` : "");
       banner.hidden = false;
     } else {
       banner.hidden = true;
     }
-  } catch (err) { showToast("無法載入儀表板：" + err.message); }
+  } catch (err) {
+    showToast("無法載入儀表板：" + err.message);
+  }
 }
+
 let fastPoll = null;
 function scheduleFastPoll() {
   if (fastPoll) return;
-  fastPoll = setTimeout(() => { fastPoll = null; loadDashboard(); }, 4000);
+  fastPoll = setTimeout(() => { fastPoll = null; loadDashboard(); }, 3000);
 }
+
+$("webLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("loginSubmitBtn");
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+  if (!email || !password) return;
+
+  btn.disabled = true;
+  btn.textContent = "送出中…";
+  try {
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: email, password }),
+    });
+    const data = await res.json();
+    showToast(data.message || "已送出登入");
+    $("loginPassword").value = "";
+    setTimeout(loadDashboard, 600);
+  } catch (err) {
+    showToast("送出登入失敗：" + err.message);
+  } finally {
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = "登入並抓取商品";
+    }, 1000);
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    const res = await fetch("/api/logout", { method: "POST" });
+    const data = await res.json();
+    showToast(data.message || "已清除");
+    loadDashboard();
+  } catch (err) {
+    showToast("清除失敗：" + err.message);
+  }
+});
+
 $("checkBtn").addEventListener("click", async () => {
   const btn = $("checkBtn"); btn.disabled = true; btn.innerHTML = "<span>↻</span> 檢查中…";
   try {
     const res = await fetch("/api/check",{method:"POST"});
     const data = await res.json();
     showToast(data.message || "已送出檢查");
-    if (res.status === 202 || res.status === 409) setTimeout(loadDashboard, 1500);
+    if (res.status === 202 || res.status === 409) setTimeout(loadDashboard, 1000);
   } catch (e) { showToast("無法啟動檢查：" + e.message); }
   finally { setTimeout(() => {btn.disabled=false;btn.innerHTML="<span>↻</span> 立即檢查";}, 1300); }
 });
+
 $("searchInput").addEventListener("input", async (e) => {
   const q = e.target.value.trim();
   try {
@@ -132,5 +177,6 @@ $("searchInput").addEventListener("input", async (e) => {
     renderProducts(await res.json());
   } catch (_) { showToast("搜尋失敗"); }
 });
+
 loadDashboard();
 setInterval(loadDashboard, 60000);

@@ -52,14 +52,11 @@ def _class_status(node):
     return "unknown"
 
 
-# ---------------- 商品目錄 ----------------
-
 def _is_product_href(href):
     return PRODUCT_PATH in href and "/catalog/" not in href and not href.rstrip("/").endswith("/products")
 
 
-def _card_for(anchor, product_hrefs_by_node):
-    """往上找「只包含這一個商品連結」的最大容器，避免把整個列表當成一張卡片。"""
+def _card_for(anchor):
     card = anchor
     for parent in anchor.parents:
         if parent.name in ("body", "html", "[document]"):
@@ -83,7 +80,7 @@ def parse_products(html, base_url, limit=None):
         href = urljoin(base_url, anchor["href"]).split("#", 1)[0].split("?", 1)[0]
         if not _is_product_href(href) or href in seen:
             continue
-        card = _card_for(anchor, None)
+        card = _card_for(anchor)
         heading = card.find(class_=re.compile("product.*title|title", re.I)) or card.find(["h2", "h3", "h4"])
         name = (heading.get_text(" ", strip=True) if heading else "") or anchor.get_text(" ", strip=True)
         if not name:
@@ -109,8 +106,6 @@ def parse_products(html, base_url, limit=None):
             break
     return products
 
-
-# ---------------- 商品頁 ----------------
 
 def parse_woocommerce_variations(soup):
     form = soup.select_one("form.variations_form[data-product_variations]")
@@ -167,7 +162,7 @@ def parse_product_page(html, product):
     soup = BeautifulSoup(html, "html.parser")
     text_all = soup.get_text(" ", strip=True).casefold()
     if "you must register and login to shop" in text_all:
-        raise ShopError("商品頁顯示尚未登入；請確認官網帳號與 Render 帳密。")
+        raise ShopError("商品頁顯示尚未登入；請確認官網帳號與密碼。")
 
     scope = soup.select_one("div.product.type-product, .type-product, main, #content") or soup
     scope_text = scope.get_text(" ", strip=True)
@@ -205,15 +200,9 @@ def parse_product_page(html, product):
     return product
 
 
-# ---------------- 主流程 ----------------
-
-def scrape_catalog(on_progress=None, diag=None):
-    """登入 → 讀取目錄 → 逐一讀取商品頁。回傳 (result, diagnostics)。
-
-    on_progress(products, note) 會在目錄解析完成後、以及每讀完一頁後呼叫，
-    讓儀表板在幾秒內就能看到資料，而不是等整輪結束。
-    """
-    client = ShopClient(diag)
+def scrape_catalog(on_progress=None, email=None, password=None, diag=None):
+    """登入 → 讀取目錄 → 逐一讀取商品頁。回傳 (result, diagnostics)。"""
+    client = ShopClient(email=email, password=password, diag=diag)
     try:
         set_step("登入官網")
         client.login()
@@ -243,14 +232,13 @@ def scrape_catalog(on_progress=None, diag=None):
                 page = client.get(product["url"], f"商品頁 {index + 1}")
                 parse_product_page(page.text, product)
             except ShopError as exc:
-                # 被擋或未登入：整輪停止；單頁錯誤：記錄後繼續
                 if "拒絕" in str(exc) or "尚未登入" in str(exc) or "驗證" in str(exc):
                     raise
                 errors += 1
                 client._note(f"商品頁 {index + 1} 失敗：{exc}")
             if on_progress:
                 on_progress(products, "product_page")
-        return {"products": products, "errors": errors}, client.diag
+        return {"products": products, "errors": errors, "logged_in": client.logged_in}, client.diag
     except ShopError as exc:
         exc.diag = client.diag
         raise

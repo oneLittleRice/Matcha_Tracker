@@ -1,17 +1,17 @@
 """以一般 HTTP session 登入官方帳號並取得頁面（不使用瀏覽器）。
 
 不會繞過 CAPTCHA、封鎖、速率限制或其他存取控制；遇到時直接停止並回報。
-密碼只從環境變數讀取，永遠不會寫入診斷訊息。
+密碼只從環境變數或記憶體中的網頁登入工作階段讀取，永遠不會寫入診斷訊息。
 """
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 import logging
 import re
-import threading
 from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
-from config import Config
+from config import Config, mask_email
 
 logger = logging.getLogger(__name__)
 
@@ -36,58 +36,63 @@ def _snippet(html, limit=200):
 
 
 class ShopClient:
-    def __init__(self, diag=None):
+    def __init__(self, email=None, password=None, diag=None):
+        self.email = (email if email is not None else Config.MARUKYU_EMAIL).strip()
+        self.password = password if password is not None else Config.MARUKYU_PASSWORD
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": Config.USER_AGENT,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
         })
+        if Config.PROXY_URL:
+            self.session.proxies.update({
+                "http": Config.PROXY_URL,
+                "https": Config.PROXY_URL,
+            })
         self.diag = diag if diag is not None else []
+        self.logged_in = False
 
-    # ---- 基礎 ----
     def _note(self, message):
         self.diag.append(message)
         logger.info(message)
 
     def _request(self, method, url, label, **kwargs):
-        """在背景執行緒送出請求並設硬性期限。
-
-        requests 的 timeout 只管單次連線 / 單次讀取，擋不住 DNS 卡住或對方慢慢滴流資料，
-        所以這裡另外限制整體時間，保證一定會回報而不是無限等待。
-        """
-        box = {}
-
-        def run():
-            try:
-                resp = self.session.request(
-                    method, url, timeout=(10, Config.REQUEST_TIMEOUT), **kwargs
-                )
-                _ = resp.content  # 把整個回應讀完才算完成
-                box["resp"] = resp
-            except Exception as exc:  # noqa: BLE001
-                box["err"] = exc
-
         self._note(f"→ {method} {label}")
-        worker = threading.Thread(target=run, daemon=True, name="shop-request")
-        worker.start()
-        worker.join(Config.HARD_REQUEST_TIMEOUT)
-        if worker.is_alive():
-            raise ShopError(
-                f"{label}：官網在 {Config.HARD_REQUEST_TIMEOUT} 秒內沒有完整回應。"
-                "常見原因是官網或其防護服務不回應 Render 的 IP（資料中心 IP 常被限制）。"
-                "程式不會嘗試繞過。"
-            )
-        if "err" in box:
-            raise ShopError(f"{label}：連線失敗（{type(box['err']).__name__}）") from box["err"]
-        return box["resp"]
 
-    def get(self, url, label=None):
-        label = label or url
-        resp = self._request("GET", url, label)
-        self._note(f"GET {label} → HTTP {resp.status_code}，{len(resp.text)} 字元")
+        def _do_call():
+            return self.session.request(
+                method,
+                url,
+                timeout=(8, Config.REQUEST_TIMEOUT),
+                **kwargs,
+            )
+
+        pool = ThreadPoolExecutor(max_workers=1)
+        future = pool.submit(_do_call)
+        try:
+            resp = future.result(timeout=Config.HARD_REQUEST_TIMEOUT)
+        except FuturesTimeoutError as exc:
+            pool.shutdown(wait=False, cancel_futures=True)
+            msg = (
+                f"{label}：超過硬性上限 {Config.HARD_REQUEST_TIMEOUT} 秒仍無回應（Render 出站連線可能被官網防火牆丟包或限流）。"
+            )
+            self._note(f"✖ {msg}")
+            raise ShopError(msg) from exc
+        except requests.RequestException as exc:
+            pool.shutdown(wait=False)
+            msg = f"{label}：連線失敗（{type(exc).__name__}）"
+            self._note(f"✖ {msg}")
+            raise ShopError(msg) from exc
+        else:
+            pool.shutdown(wait=False)
+
+        self._note(f"← {method} {label} HTTP {resp.status_code}（{len(resp.text)} 字元）")
         self._check_blocked(resp, label)
         return resp
+
+    def get(self, url, label=None):
+        return self._request("GET", url, label or url)
 
     def _check_blocked(self, resp, label):
         if resp.status_code in (401, 403, 429, 503):
@@ -105,7 +110,6 @@ class ShopClient:
                 f" 頁面內容：{_snippet(resp.text)!r}"
             )
 
-    # ---- 登入 ----
     @staticmethod
     def _find_login_form(soup):
         best = None
@@ -147,14 +151,15 @@ class ShopClient:
         return data
 
     def login(self):
-        if not credentials_configured():
-            raise ShopError("缺少 MARUKYU_EMAIL 或 MARUKYU_PASSWORD；請在 Render Environment 設定。")
+        if not (self.email and self.password):
+            raise ShopError("尚未設定官網帳號或密碼；請先在網頁上方登入。")
 
         resp = self.get(Config.ACCOUNT_URL, "登入頁")
         soup = BeautifulSoup(resp.text, "html.parser")
 
         if self._is_logged_in(soup):
-            self._note("登入頁顯示已是登入狀態")
+            self.logged_in = True
+            self._note("✅ 登入頁顯示已是登入狀態")
             return
 
         form = self._find_login_form(soup)
@@ -176,8 +181,8 @@ class ShopClient:
                 break
         if not pw_field or user_node is None:
             raise ShopError("登入表單缺少帳號或密碼欄位名稱。")
-        data[user_node["name"]] = Config.MARUKYU_EMAIL
-        data[pw_field] = Config.MARUKYU_PASSWORD
+        data[user_node["name"]] = self.email
+        data[pw_field] = self.password
 
         button = form.find(attrs={"name": "login"}) or form.find(
             ["button", "input"], attrs={"type": "submit"}
@@ -188,19 +193,25 @@ class ShopClient:
         action = urljoin(resp.url, form.get("action") or resp.url)
         if urlparse(action).hostname != urlparse(Config.ACCOUNT_URL).hostname:
             raise ShopError("登入表單送出網址不是官網網域，已停止。")
-        self._note(f"送出登入表單（欄位 {sorted(k for k in data if k != pw_field)}）")
-        post = self._request(
-            "POST", action, "登入送出", data=data,
-            headers={"Referer": resp.url}, allow_redirects=True,
+
+        self._note(
+            f"送出登入表單（帳號 {mask_email(self.email)}，欄位 {sorted(k for k in data if k != pw_field)}）"
         )
-        self._note(f"POST 登入 → HTTP {post.status_code}，最終網址 {urlparse(post.url).path}")
-        self._check_blocked(post, "登入結果")
+        post = self._request(
+            "POST",
+            action,
+            "送出登入",
+            data=data,
+            headers={"Referer": resp.url},
+            allow_redirects=True,
+        )
 
         after = BeautifulSoup(post.text, "html.parser")
         if self._is_logged_in(after):
-            self._note(f"✅ 官網登入成功（最終網址：{post.url}）")
-            logger.info("官網登入成功：account=%s final_url=%s", _mask_email(Config.MARUKYU_EMAIL), post.url)
+            self.logged_in = True
+            self._note(f"✅ 官網登入成功（最終路徑：{urlparse(post.url).path}）")
             return
+
         err = after.select_one(".woocommerce-error, .login-error, .notice-error, [role=alert]")
         if err:
             raise ShopError(f"官網登入失敗：{err.get_text(' ', strip=True)[:300]}")
