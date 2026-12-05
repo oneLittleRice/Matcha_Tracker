@@ -98,9 +98,12 @@ def _parse_variations_from_json(raw: str) -> list[dict]:
         name = " / ".join(str(v) for v in attrs.values() if v) or f"Variation {index}"
         # WooCommerce's is_in_stock is the clearest signal; do not infer stock
         # from the product's aggregate catalog class.
-        if variation.get("is_in_stock") is True:
+        # Match Matcha Slayer Pro v2.5:
+        # a variation is available only when in stock AND not explicitly
+        # marked as not purchasable. Missing stock data stays unknown.
+        if variation.get("is_in_stock") is True and variation.get("is_purchasable") is not False:
             status = "in_stock"
-        elif variation.get("is_in_stock") is False:
+        elif variation.get("is_in_stock") is False or variation.get("is_purchasable") is False:
             status = "out_of_stock"
         else:
             status = "unknown"
@@ -193,7 +196,9 @@ def _extract_catalog(page) -> list[dict]:
     if re.search(r"just a moment|attention required", page.title(), re.I):
         raise RuntimeError("目錄頁出現 Cloudflare／網站驗證頁，無法讀取商品")
 
-    links = page.locator('a[href*="/english/shop/products/"]')
+    # Same strategy as JS parseCatalogPage(): collect product links from the
+    # catalog, then use the final URL path segment as the SKU.
+    links = page.locator('a[href*="/products/"]')
     by_sku: dict[str, dict] = {}
     for index in range(links.count()):
         link = links.nth(index)
@@ -345,12 +350,23 @@ def fetch_products(previous_products: list[dict] | None = None) -> list[dict]:
                 old = previous_by_sku.get(item["sku"], {})
                 log.info("[%d/%d] 檢查 %s (%s)", index, len(catalog), item["name"], item["sku"])
                 try:
-                    response = page.goto(item["url"], wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_MS)
+                    # IMPORTANT: navigate to the exact URL discovered on the catalog,
+                    # just as fetchProductPage(product.url, product.sku) does in v2.5.
+                    response = page.goto(
+                        item["url"],
+                        wait_until="domcontentloaded",
+                        timeout=PAGE_TIMEOUT_MS,
+                    )
                     if response and response.status == 429:
-                        raise RateLimitedError()
+                        retry_header = response.headers.get("retry-after", "")
+                        retry_seconds = int(retry_header) if retry_header.isdigit() else None
+                        raise RateLimitedError(retry_seconds)
                     if response and response.status >= 400:
                         raise RuntimeError(f"商品頁 HTTP {response.status}")
                     page.wait_for_timeout(1800)
+                    if "/english/shop/products/" not in urlparse(page.url).path:
+                        raise RuntimeError(f"導向非商品頁：{page.url}")
+                    log.info("已開啟商品頁：%s", page.url)
                     title = page.title()
                     if re.search(r"just a moment|attention required", title, re.I):
                         raise RuntimeError("商品頁出現 Cloudflare／網站驗證頁")
@@ -365,6 +381,11 @@ def fetch_products(previous_products: list[dict] | None = None) -> list[dict]:
                         "failed": False,
                     }
                     products.append(product)
+                    log.info(
+                        "判讀結果 SKU=%s stock=%s reason=%s Taiwan=%s",
+                        item["sku"], product["stock_status"],
+                        product.get("stock_reason"), product.get("shipping_status"),
+                    )
                 except RateLimitedError:
                     raise
                 except (PlaywrightTimeoutError, Exception) as exc:
