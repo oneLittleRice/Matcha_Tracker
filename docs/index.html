@@ -1,127 +1,162 @@
-#!/usr/bin/env python3
-"""Rebuild index.html with a green glass UI.
-Your original <script> block is copied byte-for-byte (paths, URLs, parameters, fields,
-localStorage keys, data.json fetch all unchanged). Only CSS/markup change, plus a small
-extra script that draws charts by wrapping renderTable().
-Usage:  py -3.12 apply_glass_ui.py index.html     (a .bak backup is written first)"""
-import re, shutil, sys
-from pathlib import Path
-
-HEAD = r'''<!doctype html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-%%TITLE%%
-<style>
-:root{--ink:#0f2a1d;--muted:#4f6b5c;--g1:#1f7a52;--g2:#34c38f;--glass:rgba(255,255,255,.42);--line:rgba(255,255,255,.72);--shadow:0 10px 40px rgba(20,90,60,.14);--in:#10b981;--out:#f43f5e;--unk:#94a3b8;--tw:#0ea5e9}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei",Roboto,sans-serif;line-height:1.5;background:linear-gradient(160deg,#dff5e8 0%,#bfe8d3 45%,#e6f7ee 100%) fixed}
-.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.orbs::before,.orbs::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
-.orbs::before{width:520px;height:520px;left:-120px;top:-100px;background:#6fe0b0}
-.orbs::after{width:460px;height:460px;right:-100px;top:35%;background:#9be7d6}
-.container{max-width:1240px;margin:0 auto;padding:0 18px}
-.glass,.notify-bar,.controls-panel,.table-wrapper{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:22px}
-@supports not (backdrop-filter:blur(1px)){.glass,.notify-bar,.controls-panel,.table-wrapper{background:rgba(255,255,255,.88)}}
-.hero-header{padding:26px 0 10px}
-.header-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-.brand-title{display:flex;align-items:center;gap:12px}
-.brand-title h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#0f5132,#1f9d68);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-badge{font-size:12px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid var(--line);color:var(--g1);font-weight:600}
-.sync-status{font-size:13px;color:var(--muted);padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.5);border:1px solid var(--line)}
-.overview{display:grid;grid-template-columns:190px 1fr 1.15fr;gap:26px;padding:24px 28px;align-items:center}
-.donut-wrap{position:relative;width:170px;height:170px;margin:0 auto}
-.donut-wrap svg{width:100%;height:100%}
-.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.donut-center b{font-size:30px;line-height:1;color:var(--g1)}
-.donut-center small{font-size:12px;color:var(--muted);margin-top:4px}
-.dashboard-metrics{min-width:0}
-.metrics-grid{display:flex;flex-wrap:wrap}
-.metric-box{flex:1 1 45%;padding:6px 14px 10px 0;margin-bottom:6px;border-bottom:1px dashed rgba(31,122,82,.25)}
-.metric-label{font-size:12px;color:var(--muted)}
-.metric-val{font-size:30px;font-weight:800;line-height:1.15}
-#in{color:var(--in)}#out{color:var(--out)}#tw-count{color:var(--tw)}
-.progress-bar-wrap{height:10px;margin-top:10px;border-radius:99px;overflow:hidden;display:flex;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
-.bar-in{background:linear-gradient(90deg,#34d399,#10b981)}.bar-out{background:linear-gradient(90deg,#fb7185,#f43f5e)}.bar-unk{background:#b6c2cc}
-.viz h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:700}
-.cat-row{display:grid;grid-template-columns:104px 1fr 44px;gap:8px;align-items:center;width:100%;padding:4px 6px;border:0;background:none;border-radius:10px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
-.cat-row:hover,.cat-row.active{background:rgba(255,255,255,.6)}
-.cat-name{font-size:12px;font-weight:600}.cat-num{font-size:12px;color:var(--muted);text-align:right}
-.track{display:flex;height:9px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.6)}
-.track i{display:block;height:100%}.s-in{background:var(--in)}.s-out{background:var(--out)}.s-unk{background:var(--unk)}.s-tw{background:var(--tw)}.s-no{background:#f59e0b}
-.tw-legend{font-size:12px;color:var(--muted);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
-.main-content{padding:16px 18px 60px}
-.notify-bar{padding:12px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px;border-radius:99px}
-.btn-group{display:flex;gap:8px}
-.btn-primary,.btn-secondary{padding:8px 16px;border-radius:99px;font-weight:700;cursor:pointer;font-size:13px}
-.btn-primary{background:linear-gradient(135deg,var(--g2),var(--g1));color:#fff;border:0;box-shadow:0 4px 14px rgba(31,122,82,.3)}
-.btn-secondary{background:rgba(255,255,255,.6);color:var(--g1);border:1px solid var(--g2)}
-.controls-panel{padding:16px 20px;margin-bottom:16px}
-.category-tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(31,122,82,.15)}
-.tab-btn,.status-filter-btn{background:rgba(255,255,255,.55);border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
-.tab-btn:hover,.status-filter-btn:hover{background:rgba(255,255,255,.9)}
-.tab-btn.active,.status-filter-btn.active{background:linear-gradient(135deg,var(--g2),var(--g1));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(31,122,82,.28)}
-.filter-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.filter-row:last-child{margin-bottom:0}
-.search-box{flex:1;min-width:240px;padding:10px 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:rgba(255,255,255,.6);outline:none;color:var(--ink)}
-.search-box:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(52,195,143,.25)}
-.status-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.filter-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
-.table-wrapper{overflow-x:auto}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
-thead{background:rgba(15,70,45,.8);color:#fff}
-th{padding:13px 14px;font-weight:600;font-size:13px;white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid rgba(31,122,82,.12);vertical-align:middle}
-tbody tr{transition:.15s}tbody tr:hover{background:rgba(255,255,255,.55)}
-tbody tr.row-soldout{background:rgba(244,63,94,.05)}
-tbody tr:has(.badge-in) td:first-child{box-shadow:inset 3px 0 0 var(--in)}
-tbody tr:has(.badge-out) td:first-child{box-shadow:inset 3px 0 0 var(--out)}
-.star-toggle{background:none;border:none;font-size:20px;cursor:pointer;color:#b8c9bf}.star-toggle.watched{color:#f5b50a;text-shadow:0 0 10px rgba(245,181,10,.5)}
-.cat-tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(52,195,143,.16);color:var(--g1);font-weight:600;white-space:nowrap}
-.product-zh{display:block;color:var(--ink);font-size:15px;font-weight:800;text-decoration:none}.product-zh:hover{color:var(--g1);text-decoration:underline}
-.product-en{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.sku-sub{display:inline-block;font-size:11px;color:#6b8577;font-family:monospace;margin-top:2px;background:rgba(255,255,255,.6);padding:1px 6px;border-radius:99px}
-.badge-status{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent}
-.badge-in{background:rgba(16,185,129,.16);color:#047857;border-color:rgba(16,185,129,.4)}
-.badge-out{background:rgba(244,63,94,.13);color:#be123c;border-color:rgba(244,63,94,.35)}
-.badge-unk{background:rgba(148,163,184,.2);color:#475569;border-color:rgba(148,163,184,.4)}
-.badge-tw-ok{background:rgba(14,165,233,.15);color:#0369a1;border-color:rgba(14,165,233,.4)}
-.badge-tw-no{background:rgba(245,158,11,.16);color:#b45309;border-color:rgba(245,158,11,.4)}
-.action-link{display:inline-block;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.65);color:var(--g1);border:1px solid var(--g2);white-space:nowrap}
-.action-link:hover{background:var(--g1);color:#fff}
-@media(max-width:900px){.overview{grid-template-columns:1fr;gap:18px;padding:20px}.notify-bar{border-radius:22px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🍵 抹茶殺手｜MATCHA SLAYER 台灣直購監控戰情室</title>
+  <style>
+    :root {
+      --bg-page: #f0f4ef;
+      --bg-surface: #ffffff;
+      --uji-dark: #143022;
+      --matcha-main: #2d6a4f;
+      --matcha-light: #52b788;
+      --matcha-tint: #e8f3ec;
+      --text-main: #1b2a22;
+      --text-muted: #5c7065;
+      --border-color: #d5e0d8;
+      --sold-out-bg: #fee2e2;
+      --sold-out-text: #b91c1c;
+      --in-stock-bg: #dcfce7;
+      --in-stock-text: #15803d;
+      --tw-ok-bg: #e0f2fe;
+      --tw-ok-text: #0369a1;
+      --tw-no-bg: #fef3c7;
+      --tw-no-text: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, var(--uji-dark) 0%, var(--matcha-main) 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--matcha-light);
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .brand-title { display: flex; align-items: center; gap: 12px; }
+    .brand-title h1 { margin: 0; font-size: 26px; font-weight: 800; }
+    .brand-badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 3px 10px; border-radius: 99px; font-size: 12px; }
+    .sync-status { font-size: 13px; color: #cce3d6; background: rgba(0,0,0,0.25); padding: 6px 14px; border-radius: 8px; }
+
+    .dashboard-metrics {
+      margin-top: 24px; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 16px 20px;
+    }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 14px; }
+    @media (max-width: 640px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .metric-box { border-left: 3px solid var(--matcha-light); padding-left: 12px; }
+    .metric-box.sold { border-left-color: #f87171; }
+    .metric-box.tw { border-left-color: #38bdf8; }
+    .metric-label { font-size: 12px; color: #d8ebe0; }
+    .metric-val { font-size: 26px; font-weight: 800; margin-top: 2px; }
+
+    .progress-bar-wrap { height: 10px; background: rgba(0,0,0,0.3); border-radius: 99px; overflow: hidden; display: flex; }
+    .bar-in { background: #4ade80; }
+    .bar-out { background: #f87171; }
+    .bar-unk { background: #9ca3af; }
+
+    .main-content { padding: 24px 20px 60px; }
+
+    .notify-bar {
+      background: var(--matcha-tint);
+      border: 1px solid var(--matcha-light);
+      color: var(--uji-dark);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn-primary { background: var(--matcha-main); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: var(--uji-dark); }
+    .btn-secondary { background: white; color: var(--matcha-main); border: 1px solid var(--matcha-main); padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+    .controls-panel { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+    .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px; }
+    .tab-btn { background: var(--bg-page); border: 1px solid var(--border-color); color: var(--text-muted); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--matcha-main); color: white; border-color: var(--matcha-main); }
+
+    .filter-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .filter-row:last-child { margin-bottom: 0; }
+    .search-box { flex: 1; min-width: 240px; padding: 9px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; }
+    .status-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
+    .status-filter-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: white; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .status-filter-btn.active { background: var(--uji-dark); color: white; border-color: var(--uji-dark); }
+
+    .table-wrapper { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    thead { background: var(--uji-dark); color: #ffffff; }
+    th { padding: 12px 14px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+    tbody tr:hover { background-color: var(--matcha-tint); }
+    tbody tr.row-soldout { background-color: #fffafa; }
+
+    .star-toggle { background: none; border: none; font-size: 20px; cursor: pointer; color: #cbd5e1; }
+    .star-toggle.watched { color: #eab308; }
+    .cat-tag { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--bg-page); color: var(--matcha-main); font-weight: 600; white-space: nowrap; }
+
+    .product-zh { display: block; color: var(--uji-dark); font-size: 15px; font-weight: 800; text-decoration: none; }
+    .product-zh:hover { text-decoration: underline; color: var(--matcha-main); }
+    .product-en { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .sku-sub { display: inline-block; font-size: 11px; color: #7c8f85; font-family: monospace; margin-top: 2px; background: #f3f6f4; padding: 1px 5px; border-radius: 4px; }
+
+    .badge-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .badge-in { background: var(--in-stock-bg); color: var(--in-stock-text); border: 1px solid #86efac; }
+    .badge-out { background: var(--sold-out-bg); color: var(--sold-out-text); border: 1px solid #fca5a5; }
+    .badge-unk { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
+
+    .badge-tw-ok { background: var(--tw-ok-bg); color: var(--tw-ok-text); border: 1px solid #bae6fd; }
+    .badge-tw-no { background: var(--tw-no-bg); color: var(--tw-no-text); border: 1px solid #fde68a; }
+
+    .action-link { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; background: var(--matcha-tint); color: var(--matcha-main); border: 1px solid var(--matcha-light); white-space: nowrap; }
+  </style>
 </head>
 <body>
-<div class="orbs" aria-hidden="true"></div>
-'''
 
-BODY = r'''
-<header class="hero-header">
-  <div class="container">
-    <div class="header-top">
-      <div class="brand-title">
-        <h1>🍵 抹茶殺手</h1>
-        <span class="brand-badge">丸久小山園 台灣直購監控</span>
+  <header class="hero-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-title">
+          <h1>🍵 抹茶殺手</h1>
+          <span class="brand-badge">丸久小山園 台灣直購監控</span>
+        </div>
+        <div class="sync-status" id="updated">最後同步時間：讀取中...</div>
       </div>
-      <div class="sync-status" id="updated">最後同步時間：讀取中...</div>
-    </div>
-    <section class="overview glass">
-      <div class="donut-wrap">
-        <svg viewBox="0 0 140 140" role="img" aria-label="庫存比例">
-          <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="14"/>
-          <circle id="dn-in" cx="70" cy="70" r="54" fill="none" stroke="#10b981" stroke-width="14" transform="rotate(-90 70 70)"/>
-          <circle id="dn-out" cx="70" cy="70" r="54" fill="none" stroke="#f43f5e" stroke-width="14" transform="rotate(-90 70 70)"/>
-          <circle id="dn-unk" cx="70" cy="70" r="54" fill="none" stroke="#94a3b8" stroke-width="14" transform="rotate(-90 70 70)"/>
-        </svg>
-        <div class="donut-center"><b id="donut-pct">0%</b><small>有貨率</small></div>
-      </div>
+
       <div class="dashboard-metrics">
         <div class="metrics-grid">
-          <div class="metric-box"><div class="metric-label">監控總品項</div><div class="metric-val" id="total">—</div></div>
-          <div class="metric-box"><div class="metric-label">🟢 目前有貨</div><div class="metric-val" id="in">—</div></div>
-          <div class="metric-box"><div class="metric-label">🔴 已售罄 (Sold Out)</div><div class="metric-val" id="out">—</div></div>
-          <div class="metric-box"><div class="metric-label">🇹🇼 支援運送台灣</div><div class="metric-val" id="tw-count">—</div></div>
+          <div class="metric-box">
+            <div class="metric-label">監控總品項</div>
+            <div class="metric-val" id="total">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">🟢 目前有貨</div>
+            <div class="metric-val" id="in" style="color:#4ade80">—</div>
+          </div>
+          <div class="metric-box sold">
+            <div class="metric-label">🔴 已售罄 (Sold Out)</div>
+            <div class="metric-val" id="out" style="color:#f87171">—</div>
+          </div>
+          <div class="metric-box tw">
+            <div class="metric-label">🇹🇼 支援運送台灣</div>
+            <div class="metric-val" id="tw-count" style="color:#38bdf8">—</div>
+          </div>
         </div>
         <div class="progress-bar-wrap">
           <div id="bar-in" class="bar-in" style="width: 0%"></div>
@@ -129,146 +164,515 @@ BODY = r'''
           <div id="bar-unk" class="bar-unk" style="width: 0%"></div>
         </div>
       </div>
-      <div class="viz">
-        <h3>系列庫存分布（點擊篩選）</h3>
-        <div id="cat-bars"></div>
-        <h3 style="margin-top:14px">台灣配送比例</h3>
-        <div class="track" id="tw-track"></div>
-        <div class="tw-legend" id="tw-legend"></div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="notify-bar">
+      <span>🔔 <strong>通知測試中心：</strong>點擊右側按鈕可授權並發送測試推播，確認 Windows 或 iOS 裝置通知功能。</span>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="requestNotifyPermission()">1. 啟用授權</button>
+        <button class="btn-primary" onclick="sendTestNotification()">2. 測試發送通知</button>
+      </div>
+    </div>
+
+    <section class="controls-panel">
+      <div class="category-tabs" id="category-tabs">
+        <button class="tab-btn active" data-cat="ALL" onclick="setCategory('ALL')">全部系列</button>
+        <button class="tab-btn" data-cat="Principal Matcha" onclick="setCategory('Principal Matcha')">高級濃茶/薄茶</button>
+        <button class="tab-btn" data-cat="Tea Schools" onclick="setCategory('Tea Schools')">茶道流派/寺院御好</button>
+        <button class="tab-btn" data-cat="Cooking Matcha" onclick="setCategory('Cooking Matcha')">烘焙/料理用抹茶</button>
+        <button class="tab-btn" data-cat="Limited Edition" onclick="setCategory('Limited Edition')">季節/新春限定</button>
+        <button class="tab-btn" data-cat="Sweetened / Other" onclick="setCategory('Sweetened / Other')">低咖啡因/含糖/其他</button>
+      </div>
+
+      <div class="filter-row">
+        <input type="search" id="search" class="search-box" placeholder="🔍 搜尋中文或英文抹茶名稱（如：五十鈴、青嵐、Isuzu、若竹）..." oninput="renderTable()">
+        <div class="status-pills">
+          <span class="filter-label">庫存狀態：</span>
+          <button class="status-filter-btn active" data-status="ALL" onclick="setStatus('ALL')">全部</button>
+          <button class="status-filter-btn" data-status="WATCHLIST" onclick="setStatus('WATCHLIST')">⭐ 目標追蹤 (<span id="watch-count">0</span>)</button>
+          <button class="status-filter-btn" data-status="in_stock" onclick="setStatus('in_stock')">🟢 僅看有貨</button>
+          <button class="status-filter-btn" data-status="out_of_stock" onclick="setStatus('out_of_stock')">🔴 僅看 Sold Out</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="status-pills">
+          <span class="filter-label">台灣配送：</span>
+          <button class="status-filter-btn active" data-tw="ALL" onclick="setTwFilter('ALL')">全部地區</button>
+          <button class="status-filter-btn" data-tw="TW_YES" onclick="setTwFilter('TW_YES')">🇹🇼 僅看可寄台灣</button>
+          <button class="status-filter-btn" data-tw="TW_NO" onclick="setTwFilter('TW_NO')">🚫 台灣禁運</button>
+        </div>
       </div>
     </section>
-  </div>
-</header>
 
-<main class="container main-content">
-  <div class="notify-bar">
-    <span>🔔 <strong>通知測試中心：</strong>點擊右側按鈕可授權並發送測試推播，確認 Windows 或 iOS 裝置通知功能。</span>
-    <div class="btn-group">
-      <button class="btn-secondary" onclick="requestNotifyPermission()">1. 啟用授權</button>
-      <button class="btn-primary" onclick="sendTestNotification()">2. 測試發送通知</button>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 48px; text-align:center;">追蹤</th>
+            <th style="width: 140px;">系列分類</th>
+            <th>商品名稱（中文 / 英文原名）</th>
+            <th style="width: 110px;">價格參考</th>
+            <th style="width: 125px;">庫存狀態</th>
+            <th style="width: 130px;">台灣配送狀態</th>
+            <th style="width: 90px; text-align:center;">官網連結</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr><td colspan="7" style="text-align:center; padding:30px; color:var(--text-muted);">正在載入抹茶庫存數據...</td></tr>
+        </tbody>
+      </table>
     </div>
-  </div>
+  </main>
 
-  <section class="controls-panel">
-    <div class="category-tabs" id="category-tabs">
-      <button class="tab-btn active" data-cat="ALL" onclick="setCategory('ALL')">全部系列</button>
-      <button class="tab-btn" data-cat="Principal Matcha" onclick="setCategory('Principal Matcha')">高級濃茶/薄茶</button>
-      <button class="tab-btn" data-cat="Tea Schools" onclick="setCategory('Tea Schools')">茶道流派/寺院御好</button>
-      <button class="tab-btn" data-cat="Cooking Matcha" onclick="setCategory('Cooking Matcha')">烘焙/料理用抹茶</button>
-      <button class="tab-btn" data-cat="Limited Edition" onclick="setCategory('Limited Edition')">季節/新春限定</button>
-      <button class="tab-btn" data-cat="Sweetened / Other" onclick="setCategory('Sweetened / Other')">低咖啡因/含糖/其他</button>
-    </div>
-    <div class="filter-row">
-      <input type="search" id="search" class="search-box" placeholder="🔍 搜尋中文或英文抹茶名稱（如：五十鈴、青嵐、Isuzu、若竹）..." oninput="renderTable()">
-      <div class="status-pills">
-        <span class="filter-label">庫存狀態：</span>
-        <button class="status-filter-btn active" data-status="ALL" onclick="setStatus('ALL')">全部</button>
-        <button class="status-filter-btn" data-status="WATCHLIST" onclick="setStatus('WATCHLIST')">⭐ 目標追蹤 (<span id="watch-count">0</span>)</button>
-        <button class="status-filter-btn" data-status="in_stock" onclick="setStatus('in_stock')">🟢 僅看有貨</button>
-        <button class="status-filter-btn" data-status="out_of_stock" onclick="setStatus('out_of_stock')">🔴 僅看 Sold Out</button>
-      </div>
-    </div>
-    <div class="filter-row">
-      <div class="status-pills">
-        <span class="filter-label">台灣配送：</span>
-        <button class="status-filter-btn active" data-tw="ALL" onclick="setTwFilter('ALL')">全部地區</button>
-        <button class="status-filter-btn" data-tw="TW_YES" onclick="setTwFilter('TW_YES')">🇹🇼 僅看可寄台灣</button>
-        <button class="status-filter-btn" data-tw="TW_NO" onclick="setTwFilter('TW_NO')">🚫 台灣禁運</button>
-      </div>
-    </div>
-  </section>
+  <script>
+    let allProducts = [];
+    let currentCategory = 'ALL';
+    let currentStatus = 'ALL';
+    let currentTwFilter = 'ALL';
+    let watchlist = JSON.parse(localStorage.getItem('matcha_slayer_watchlist') || '[]');
 
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 48px; text-align:center;">追蹤</th>
-          <th style="width: 140px;">系列分類</th>
-          <th>商品名稱（中文 / 英文原名）</th>
-          <th style="width: 110px;">價格參考</th>
-          <th style="width: 125px;">庫存狀態</th>
-          <th style="width: 130px;">台灣配送狀態</th>
-          <th style="width: 90px; text-align:center;">官網連結</th>
-        </tr>
-      </thead>
-      <tbody id="table-body">
-        <tr><td colspan="7" style="text-align:center; padding:30px; color:var(--muted);">正在載入抹茶庫存數據...</td></tr>
-      </tbody>
-    </table>
-  </div>
-</main>
+    // 補貨通知狀態記錄
+    const LAST_STATE_KEY = 'matcha_slayer_last_stock_state';
 
-'''
+    function getProductId(p) {
+      return String(p.sku || p.name || '').trim();
+    }
 
-EXTRA = r'''
-(function () {
-  var C = 2 * Math.PI * 54;
-  var CATS = ['Principal Matcha', 'Tea Schools', 'Cooking Matcha', 'Limited Edition', 'Sweetened / Other'];
-  function st(p) { return p.stock_status || p.status || 'unknown'; }
-  function pct(x, n) { return n ? (x / n * 100).toFixed(1) : 0; }
-  function seg(id, len, off) {
-    var c = document.getElementById(id);
-    c.setAttribute('stroke-dasharray', len + ' ' + (C - len));
-    c.setAttribute('stroke-dashoffset', -off);
-  }
-  function draw() {
-    var ps = allProducts || [];
-    var n = ps.length;
-    var i = ps.filter(function (p) { return st(p) === 'in_stock'; }).length;
-    var o = ps.filter(function (p) { return st(p) === 'out_of_stock'; }).length;
-    var u = n - i - o;
-    var li = n ? C * i / n : 0, lo = n ? C * o / n : 0, lu = n ? C * u / n : 0;
-    seg('dn-in', li, 0); seg('dn-out', lo, li); seg('dn-unk', lu, li + lo);
-    document.getElementById('donut-pct').textContent = Math.round(n ? i / n * 100 : 0) + '%';
+    function getStockStatus(p) {
+      return p.stock_status || p.status || 'unknown';
+    }
 
-    var box = document.getElementById('cat-bars');
-    box.innerHTML = '';
-    CATS.forEach(function (cat) {
-      var list = ps.filter(function (p) { return getCategory(p.name || '') === cat; });
-      var t = list.length;
-      var ci = list.filter(function (p) { return st(p) === 'in_stock'; }).length;
-      var co = list.filter(function (p) { return st(p) === 'out_of_stock'; }).length;
-      var row = document.createElement('button');
-      row.type = 'button';
-      row.className = 'cat-row' + (currentCategory === cat ? ' active' : '');
-      row.innerHTML = '<span class="cat-name">' + getCategoryZh(cat) + '</span>' +
-        '<span class="track"><i class="s-in" style="width:' + pct(ci, t) + '%"></i>' +
-        '<i class="s-out" style="width:' + pct(co, t) + '%"></i>' +
-        '<i class="s-unk" style="width:' + pct(t - ci - co, t) + '%"></i></span>' +
-        '<span class="cat-num">' + ci + '/' + t + '</span>';
-      row.onclick = function () { setCategory(cat); };
-      box.appendChild(row);
-    });
+    function readLastStockState() {
+      try {
+        return JSON.parse(localStorage.getItem(LAST_STATE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
 
-    var y = ps.filter(function (p) { return p.ship_to_taiwan === true; }).length;
-    var no = ps.filter(function (p) { return p.ship_to_taiwan === false; }).length;
-    var tu = n - y - no;
-    document.getElementById('tw-track').innerHTML =
-      '<i class="s-tw" style="width:' + pct(y, n) + '%"></i><i class="s-no" style="width:' + pct(no, n) + '%"></i><i class="s-unk" style="width:' + pct(tu, n) + '%"></i>';
-    document.getElementById('tw-legend').innerHTML =
-      '<span>🇹🇼 可寄 ' + y + '</span><span>🚫 禁運 ' + no + '</span><span>⚪ 未檢測 ' + tu + '</span>';
-  }
-  var original = window.renderTable;
-  window.renderTable = function () { original.apply(this, arguments); draw(); };
-  draw();
-})();
-'''
+    // 頁面內補貨提示
+    function showRestockToast(products) {
+      const oldToast = document.getElementById('restock-toast');
+      if (oldToast) oldToast.remove();
 
-path = Path(sys.argv[1] if len(sys.argv) > 1 else "index.html")
-src = path.read_text(encoding="utf-8")
-scripts = re.findall(r"<script>(.*?)</script>", src, re.S)
-if len(scripts) != 1:
-    sys.exit("Expected exactly one <script> block, found %d. Nothing changed." % len(scripts))
-orig_js = scripts[0]
-t = re.search(r"<title>.*?</title>", src, re.S)
-title = t.group(0) if t else "<title>抹茶殺手</title>"
-out = HEAD.replace("%%TITLE%%", title) + BODY + "<script>" + orig_js + "</script>\n<script>" + EXTRA + "</script>\n</body>\n</html>\n"
+      const toast = document.createElement('div');
+      toast.id = 'restock-toast';
 
-needed = set(re.findall(r"getElementById\(['\"]([^'\"]+)['\"]\)", orig_js)) - {"restock-toast"}
-missing = sorted(i for i in needed if 'id="%s"' % i not in out)
-if missing:
-    sys.exit("Missing element ids used by your script: %s. Nothing changed." % missing)
+      toast.style.cssText = `
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 99999;
+        max-width: 380px;
+        width: calc(100% - 40px);
+        background: #143022;
+        color: white;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        font-size: 14px;
+        line-height: 1.6;
+      `;
 
-shutil.copy(path, str(path) + ".bak")
-path.write_text(out, encoding="utf-8")
-print("Done. Backup saved as", str(path) + ".bak")
+      const title = document.createElement('div');
+      title.textContent = '🍵 目標商品補貨了！';
+      title.style.cssText = 'font-size:17px;font-weight:800;margin-bottom:8px;';
+
+      const list = document.createElement('div');
+
+      products.forEach(p => {
+        const item = document.createElement('div');
+        item.style.cssText = 'padding:4px 0;border-top:1px solid rgba(255,255,255,0.2);';
+
+        const name = document.createElement('strong');
+        name.textContent = translateName((p.name || '未命名商品').split('¥')[0].replace(/\n/g, ' ').trim());
+
+        const link = document.createElement('a');
+        link.href = p.url || '#';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = ' 前往官網 ↗';
+        link.style.cssText = 'color:#86efac;margin-left:6px;';
+
+        item.appendChild(name);
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+
+      const close = document.createElement('button');
+      close.textContent = '關閉';
+      close.style.cssText = 'margin-top:10px;padding:5px 12px;border:0;border-radius:6px;cursor:pointer;';
+      close.onclick = () => toast.remove();
+
+      toast.appendChild(title);
+      toast.appendChild(list);
+      toast.appendChild(close);
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 15000);
+    }
+
+    // 桌面通知 + 頁面內提示
+    function triggerRestockAlert(products) {
+      if (!products.length) return;
+
+      showRestockToast(products);
+
+      if (!('Notification' in window)) return;
+      if (Notification.permission !== 'granted') return;
+
+      const names = products.map(p =>
+        translateName((p.name || '未命名商品').split('¥')[0].replace(/\n/g, ' ').trim())
+      );
+
+      const notification = new Notification('🍵 抹茶殺手：目標商品補貨！', {
+        body: names.join('、') + ' 已經有庫存，可以前往官網查看！',
+        icon: 'https://images.emojiterra.com/google/android-11/512px/1f375.png',
+        tag: 'matcha-restock-' + Date.now()
+      });
+
+      notification.onclick = () => {
+        window.focus();
+        if (products[0].url) {
+          window.open(products[0].url, '_blank', 'noopener');
+        }
+        notification.close();
+      };
+    }
+
+    // 僅偵測：已追蹤商品 out_of_stock -> in_stock
+    function checkRestockAndNotify(products) {
+      const previousState = readLastStockState();
+      const currentState = {};
+      const restockedProducts = [];
+
+      products.forEach(p => {
+        const id = getProductId(p);
+        if (!id) return;
+
+        const newStatus = getStockStatus(p);
+        const oldStatus = previousState[id];
+
+        // 只有使用者加星號的商品才會進入補貨通知判斷
+        if (
+          watchlist.includes(id) &&
+          oldStatus === 'out_of_stock' &&
+          newStatus === 'in_stock'
+        ) {
+          restockedProducts.push(p);
+        }
+
+        currentState[id] = newStatus;
+      });
+
+      // 更新狀態快照，避免同一次補貨重複通知
+      localStorage.setItem(LAST_STATE_KEY, JSON.stringify(currentState));
+
+      if (restockedProducts.length > 0) {
+        triggerRestockAlert(restockedProducts);
+      }
+    }
+
+    // 丸久小山園中英對照字典
+    const ZH_DICT = [
+      { re: /Tenju/i, zh: '天授（全國茶品評會受賞抹茶）' },
+      { re: /Choan/i, zh: '長安' },
+      { re: /Eiju/i, zh: '永壽' },
+      { re: /Unkaku/i, zh: '雲鶴' },
+      { re: /Kinrin/i, zh: '金輪' },
+      { re: /Wako/i, zh: '和光' },
+      { re: /Yugen/i, zh: '又玄' },
+      { re: /Chigi no Shiro/i, zh: '千木之白' },
+      { re: /Isuzu/i, zh: '五十鈴' },
+      { re: /Aoarashi/i, zh: '青嵐' },
+      { re: /Wakatake/i, zh: '若竹' },
+      { re: /Midorigi/i, zh: '綠樹' },
+      { re: /Shirogiku/i, zh: '白菊' },
+      { re: /Rindo/i, zh: '龍膽' },
+      { re: /Suisen/i, zh: '水仙' },
+      { re: /Byakuren/i, zh: '白蓮' },
+      { re: /Tsubokiri/i, zh: '壺切抹茶（秋季限定）' },
+      { re: /Daifukucha/i, zh: '大福茶（新春限定）' },
+      { re: /Seiya no Shiro/i, zh: '聖夜之白（聖誕限定）' },
+      { re: /Low[- ]caffeine/i, zh: '低咖啡因抹茶' },
+      { re: /Itteikisui.*GOLD/i, zh: '大德寺御好 一滴水（金）' },
+      { re: /Itteikisui/i, zh: '大德寺御好 一滴水' },
+      { re: /Mannen no Midori/i, zh: '相國寺御好 萬年乃翠' },
+      { re: /Joko/i, zh: '相國寺御好 常光' },
+      { re: /Kousai no Shiro/i, zh: '表千家御好 交彩之白' },
+      { re: /Myofu no Mukashi/i, zh: '表千家御好 妙風之昔' },
+      { re: /Saiun/i, zh: '表千家御好 彩雲' },
+      { re: /Seiun/i, zh: '裏千家御好 清雲' },
+      { re: /Kagetsu/i, zh: '裏千家御好 嘉辰' },
+      { re: /Sweetened Matcha/i, zh: '加糖抹茶粉' },
+      { re: /Stick/i, zh: '隨身條裝' },
+      { re: /Can/i, zh: '罐裝' },
+      { re: /Bag/i, zh: '袋裝' }
+    ];
+
+    function translateName(enName) {
+      const cleanEn = enName.split('¥')[0].replace(/\n/g, ' ').trim();
+      let matchedParts = [];
+
+      for (const item of ZH_DICT) {
+        if (item.re.test(cleanEn)) {
+          matchedParts.push(item.zh);
+        }
+      }
+
+      // 補充字首修飾詞翻譯
+      let prefix = '';
+      if (/Cooking Matcha/i.test(cleanEn) && !matchedParts.some(p => p.includes('烘焙') || p.includes('若竹') || p.includes('綠樹'))) {
+        prefix = '烘焙料理用抹茶 ';
+      } else if (/Principal Matcha/i.test(cleanEn)) {
+        prefix = '【丸久招牌】';
+      } else if (/Urasenke/i.test(cleanEn) && !matchedParts.some(p => p.includes('裏千家'))) {
+        prefix = '【裏千家御好】';
+      } else if (/Omotesenke/i.test(cleanEn) && !matchedParts.some(p => p.includes('表千家'))) {
+        prefix = '【表千家御好】';
+      } else if (/Mushanokoji/i.test(cleanEn)) {
+        prefix = '【武者小路千家御好】';
+      }
+
+      if (matchedParts.length > 0) {
+        return prefix + matchedParts.join(' · ');
+      }
+      return prefix ? prefix + cleanEn : cleanEn;
+    }
+
+    function getCategory(name) {
+      if (/Principal/i.test(name)) return 'Principal Matcha';
+      if (/Urasenke|Omotesenke|Mushanokoji|School|Favored|Shoun|Daitokuji|Shokokuji/i.test(name)) return 'Tea Schools';
+      if (/Cooking|Wakatake|Midori|Aoarashi|Rindo|Suisen|Shirogiku|Byakuren/i.test(name)) return 'Cooking Matcha';
+      if (/Limited|Edition|Christmas|New Year|Daifukucha|Seiya|Tsubokiri/i.test(name)) return 'Limited Edition';
+      return 'Sweetened / Other';
+    }
+
+    function getCategoryZh(cat) {
+      const map = {
+        'Principal Matcha': '高級濃茶/薄茶',
+        'Tea Schools': '茶道/寺院御好',
+        'Cooking Matcha': '烘焙/料理用',
+        'Limited Edition': '季節/新春限定',
+        'Sweetened / Other': '低咖啡因/其他'
+      };
+      return map[cat] || cat;
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderTable();
+    }
+
+    function setStatus(st) {
+      currentStatus = st;
+      document.querySelectorAll('.status-filter-btn[data-status]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === st);
+      });
+      renderTable();
+    }
+
+    function setTwFilter(tw) {
+      currentTwFilter = tw;
+      document.querySelectorAll('.status-filter-btn[data-tw]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tw === tw);
+      });
+      renderTable();
+    }
+
+    function toggleWatch(id) {
+      const idx = watchlist.indexOf(id);
+      if (idx > -1) watchlist.splice(idx, 1);
+      else watchlist.push(id);
+      localStorage.setItem('matcha_slayer_watchlist', JSON.stringify(watchlist));
+      document.getElementById('watch-count').textContent = watchlist.length;
+      renderTable();
+    }
+
+    function requestNotifyPermission() {
+      if (!('Notification' in window)) {
+        alert('此瀏覽器不支援桌面通知功能。');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          alert('✅ 成功：通知權限已獲得授權！');
+        } else {
+          alert('❌ 失敗：通知權限被拒絕，請至瀏覽器設定中開啟。');
+        }
+      });
+    }
+
+    function sendTestNotification() {
+      if (!('Notification' in window)) {
+        alert('此裝置不支援 Notification API。');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        new Notification('🍵 抹茶殺手測試通知', {
+          body: '太棒了！這是一則來自 Windows / iOS 的測試推播，代表系統運作正常！',
+          icon: 'https://images.emojiterra.com/google/android-11/512px/1f375.png'
+        });
+      } else {
+        alert('請先點擊左側的「1. 啟用授權」按鈕並允許權限，才能發送測試通知！');
+        Notification.requestPermission();
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const tbody = document.getElementById('table-body');
+
+      const filtered = allProducts.filter(p => {
+        const id = p.sku || p.name;
+        const cat = getCategory(p.name || '');
+        const zhName = translateName(p.name || '');
+        const matchCat = currentCategory === 'ALL' || cat === currentCategory;
+
+        const matchQuery =
+          (p.name || '').toLowerCase().includes(q) ||
+          zhName.toLowerCase().includes(q) ||
+          (p.sku || '').toLowerCase().includes(q);
+
+        let matchStatus = true;
+        if (currentStatus === 'WATCHLIST') matchStatus = watchlist.includes(id);
+        else if (currentStatus !== 'ALL') matchStatus = (p.stock_status || 'unknown') === currentStatus;
+
+        let matchTw = true;
+        if (currentTwFilter === 'TW_YES') matchTw = p.ship_to_taiwan === true;
+        else if (currentTwFilter === 'TW_NO') matchTw = p.ship_to_taiwan === false;
+
+        return matchCat && matchQuery && matchStatus && matchTw;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">找不到符合目前篩選條件的抹茶品項</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const id = p.sku || p.name;
+        const isWatched = watchlist.includes(id);
+        const cat = getCategory(p.name || '');
+        const catZh = getCategoryZh(cat);
+        const st = p.stock_status || 'unknown';
+
+        // 庫存狀態標籤
+        let badgeHtml = `<span class="badge-status badge-unk">⚪ 無法確認</span>`;
+        let rowClass = '';
+        if (st === 'in_stock') {
+          badgeHtml = `<span class="badge-status badge-in">🟢 有庫存</span>`;
+        } else if (st === 'out_of_stock') {
+          badgeHtml = `<span class="badge-status badge-out">🔴 SOLD OUT</span>`;
+          rowClass = 'row-soldout';
+        }
+
+        // 台灣配送狀態標籤
+        let twBadgeHtml = `<span class="badge-status badge-unk">⚪ 未檢測</span>`;
+        if (p.ship_to_taiwan === true) {
+          const label = p.shipping_cost && p.shipping_cost !== '檢測中...' ? p.shipping_cost : '可寄台灣';
+          twBadgeHtml = `<span class="badge-status badge-tw-ok">🇹🇼 ${label}</span>`;
+        } else if (p.ship_to_taiwan === false) {
+          twBadgeHtml = `<span class="badge-status badge-tw-no">🚫 台灣禁運</span>`;
+        }
+
+        const cleanEnName = (p.name || '未命名商品').split('¥')[0].replace(/\n/g, ' ').trim();
+        const zhName = translateName(cleanEnName);
+
+        return `
+          <tr class="${rowClass}">
+            <td style="text-align:center;">
+              <button class="star-toggle ${isWatched ? 'watched' : ''}" onclick="toggleWatch('${id.replace(/'/g, "\\'")}')" title="點擊切換目標追蹤">
+                ${isWatched ? '★' : '☆'}
+              </button>
+            </td>
+            <td><span class="cat-tag">${catZh}</span></td>
+            <td>
+              <a href="${p.url || '#'}" target="_blank" rel="noopener noreferrer" class="product-zh">${zhName}</a>
+              ${zhName !== cleanEnName ? `<span class="product-en">${cleanEnName}</span>` : ''}
+              ${p.sku ? `<span class="sku-sub">SKU: ${p.sku}</span>` : ''}
+            </td>
+            <td style="font-weight:700; color:var(--text-main);">${p.price || '—'}</td>
+            <td>${badgeHtml}</td>
+            <td>${twBadgeHtml}</td>
+            <td style="text-align:center;">
+              <a href="${p.url || '#'}" target="_blank" rel="noopener noreferrer" class="action-link">前往官網 ↗</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function load() {
+      try {
+        const r = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+
+        const d = await r.json();
+        const newProducts = d.products || [];
+
+        // 先檢查新舊庫存狀態，再更新畫面
+        checkRestockAndNotify(newProducts);
+
+        allProducts = newProducts;
+
+        const total = allProducts.length;
+        const inCount = allProducts.filter(p => getStockStatus(p) === 'in_stock').length;
+        const outCount = allProducts.filter(p => getStockStatus(p) === 'out_of_stock').length;
+        const unkCount = total - inCount - outCount;
+        const twCount = allProducts.filter(p => p.ship_to_taiwan === true).length;
+
+        document.getElementById('total').textContent = total;
+        document.getElementById('in').textContent = inCount;
+        document.getElementById('out').textContent = outCount;
+        document.getElementById('tw-count').textContent = twCount;
+        document.getElementById('watch-count').textContent = watchlist.length;
+
+        if (total > 0) {
+          document.getElementById('bar-in').style.width = ((inCount / total) * 100) + '%';
+          document.getElementById('bar-out').style.width = ((outCount / total) * 100) + '%';
+          document.getElementById('bar-unk').style.width = ((unkCount / total) * 100) + '%';
+        } else {
+          document.getElementById('bar-in').style.width = '0%';
+          document.getElementById('bar-out').style.width = '0%';
+          document.getElementById('bar-unk').style.width = '0%';
+        }
+
+        document.getElementById('updated').textContent = d.last_checked
+          ? '最後成功同步：' + new Date(d.last_checked).toLocaleString('zh-TW')
+          : '尚未成功同步';
+
+        renderTable();
+      } catch (e) {
+        document.getElementById('table-body').innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#b91c1c;">讀取 data.json 失敗：${e.message}</td></tr>`;
+      }
+    }
+
+    // 防止上一次檢查尚未完成時重複啟動
+    let isLoading = false;
+
+    async function scheduledLoad() {
+      if (isLoading) return;
+
+      isLoading = true;
+      try {
+        await load();
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    // 網頁開啟後立即檢查，之後每 2 分鐘檢查一次
+    scheduledLoad();
+    setInterval(scheduledLoad, 2 * 60 * 1000);
+  </script>
+</body>
+</html>
