@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-05T16:00:27.017Z",
+  "last_checked": "2026-12-05T16:43:54.033Z",
   "total_products": 53,
   "in_stock": 53,
   "out_of_stock": 0,
@@ -9,6 +9,15 @@
       "name": "Principal matcha Kiwami Choan ¥12,600〜",
       "price": "¥12,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_cost": "EMS 支援"
+    },
+    {
+      "sku": "1111020c1",
+      "name": "Principal matcha Tenju ¥20,100〜",
+      "price": "¥20,100",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
       "stock_status": "in_stock",
       "ship_to_taiwan": true,
       "shipping_cost": "EMS 支援"
@@ -27,15 +36,6 @@
       "name": "Principal matcha Wako ¥2,400〜",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_cost": "EMS 支援"
-    },
-    {
-      "sku": "1111020c1",
-      "name": "Principal matcha Tenju ¥20,100〜",
-      "price": "¥20,100",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
       "stock_status": "in_stock",
       "ship_to_taiwan": true,
       "shipping_cost": "EMS 支援"
@@ -356,6 +356,15 @@
       "shipping_cost": "EMS 支援"
     },
     {
+      "sku": "1f94020c1",
+      "name": "Limited Edition Teas Low Caffeine Matcha ¥2,200〜",
+      "price": "¥2,200",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_cost": "EMS 支援"
+    },
+    {
       "sku": "1d48020c1",
       "name": "Limited Edition Teas Christmas Limited Edition Matcha Seiya no Shiro ¥2,400〜",
       "price": "¥2,400",
@@ -378,15 +387,6 @@
       "name": "Limited Edition Teas Matcha Obukucha (GOLD) ¥4,600〜",
       "price": "¥4,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_cost": "EMS 支援"
-    },
-    {
-      "sku": "1f94020c1",
-      "name": "Limited Edition Teas Low Caffeine Matcha ¥2,200〜",
-      "price": "¥2,200",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
       "stock_status": "in_stock",
       "ship_to_taiwan": true,
       "shipping_cost": "EMS 支援"
