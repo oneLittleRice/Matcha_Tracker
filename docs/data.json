@@ -1,16 +1,9 @@
 {
-  "last_checked": "2026-12-06T23:00:54.733Z",
+  "last_checked": "2026-12-07T00:00:54.813Z",
   "total_products": 53,
-  "in_stock": 6,
-  "out_of_stock": 47,
+  "in_stock": 5,
+  "out_of_stock": 48,
   "products": [
-    {
-      "sku": "1111020c1",
-      "name": "Tenju",
-      "price": "¥20,100",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-      "stock_status": "in_stock"
-    },
     {
       "sku": "1g36020c1",
       "name": "Kiwami Choan",
@@ -30,6 +23,13 @@
       "name": "Wako",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+      "stock_status": "out_of_stock"
+    },
+    {
+      "sku": "1111020c1",
+      "name": "Tenju",
+      "price": "¥20,100",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
       "stock_status": "out_of_stock"
     },
     {
