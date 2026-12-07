@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-07T06:00:54.479Z",
+  "last_checked": "2026-12-07T06:51:55.694Z",
   "total_products": 53,
   "in_stock": 13,
   "out_of_stock": 40,
@@ -9,371 +9,477 @@
       "name": "Unkaku",
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1131020c1",
       "name": "Eiju",
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1151020c1",
       "name": "Kinrin",
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1171020c1",
       "name": "Yugen",
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1191040c1",
       "name": "Isuzu",
       "price": "¥2,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11a1040c1",
       "name": "Aoarashi",
       "price": "¥2,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1g36020c1",
       "name": "Kiwami Choan",
       "price": "¥12,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1161020c1",
       "name": "Wako",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1111020c1",
       "name": "Tenju",
       "price": "¥20,100",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1121020c1",
       "name": "Choan",
       "price": "¥7,150",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1181040c1",
       "name": "Chigi no Shiro",
       "price": "¥2,920",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1152020c1",
       "name": "Urasenke School Favored Matcha Shoun no Mukashi",
       "price": "¥4,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1152020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1f62020c1",
       "name": "Yabunouchi School Iemoto Favored Matcha Yoyo no Shiro",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f62020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1f52020c1",
       "name": "Yabunouchi School Iemoto Favored Matcha Hekiun no Mukashi",
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f52020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1172020c1",
       "name": "Urasenke School Favored Matcha Shoka no Mukashi",
       "price": "¥4,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1172020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1182020c1",
       "name": "Urasenke School Favored Matcha Seijo no Shiro",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1182020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1112020c1",
       "name": "Urasenke School Favored Matcha Keichi no Mukashi",
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1112020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1132020c1",
       "name": "Urasenke School Favored Matcha Tama no Shiro",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1132020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1122020c1",
       "name": "Urasenke School Favored Matcha Kiun",
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1122020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1142020c1",
       "name": "Urasenke School Favored Matcha Shohaku",
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1142020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1192020c1",
       "name": "Omotesenke School Favored Matcha Myofu no Mukashi",
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1192020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11a2020c1",
       "name": "Omotesenke School Favored Matcha Saiun",
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a2020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11b2040c1",
       "name": "Omotesenke School Favored Matcha Sanyu no Shiro",
       "price": "¥4,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b2040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11c2020c1",
       "name": "Omotesenke School Favored Matcha Kissho",
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11c2020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1f68020c1",
       "name": "Omotesenke School Yuyusai Iemoto Favored Matcha Saiho no Mukashi",
       "price": "¥4,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f68020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1f78020c1",
       "name": "Omotesenke School Yuyusai Iemoto Favored Matcha Yukyu no Shiro",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f78020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1114020c1",
       "name": "Mushakojisenke School Favored Matcha Suisho no Mukashi",
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1114020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1124020c1",
       "name": "Mushakojisenke School Favored Matcha Shofu",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1124020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1144020c1",
       "name": "Yabunouchi School Favored Matcha Seiwa no Shiro",
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1144020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1154020c1",
       "name": "Yabunouchi School Favored Matcha Ao no Mori",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1154020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1143020c1",
       "name": "Enshuryu School Favored Matcha Ichigen no Shiro",
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1143020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1153020c1",
       "name": "Enshuryu School Favored Matcha Hatsu no Mori",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1153020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1183040c1",
       "name": "Sohenryu School Favored Matcha Kokonoe no Mukashi",
       "price": "¥7,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1183040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11c3020c1",
       "name": "Sohenryu School Favored Matcha Miya no Shiro",
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11c3020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1d23040c1",
       "name": "Sohenryu School Favored Matcha Tomo no Shiro",
       "price": "¥3,720",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d23040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1134040c1",
       "name": "Daitokuji Temple Favored Matcha Itteikisui (GOLD)",
       "price": "¥8,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1134040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11a4040c1",
       "name": "Daitokuji Temple Favored Matcha Itteikisui",
       "price": "¥5,720",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a4040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1174040c1",
       "name": "Shokokuji Temple Favored Matcha Mannen no Midori",
       "price": "¥7,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1174040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1184040c1",
       "name": "Shokokuji Temple Favored Matcha Joko",
       "price": "¥4,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1184040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1f94020c1",
       "name": "Low Caffeine Matcha",
       "price": "¥2,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1d48020c1",
       "name": "Christmas Limited Edition Matcha Seiya no Shiro",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1155020c1",
       "name": "Matcha Obukucha",
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1145020c1",
       "name": "Matcha Obukucha (GOLD)",
       "price": "¥4,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1dbd020c1",
       "name": "Matcha for cold water Suzukumo",
       "price": "¥2,900",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1dbd020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11b5040c1",
       "name": "Gabaron Matcha",
       "price": "¥3,920",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b5040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1dcd020c1",
       "name": "Matcha for cold water Awaraku",
       "price": "¥2,100",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1dcd020c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "11b1100c1",
       "name": "Wakatake",
       "price": "¥3,340",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1262040c1",
       "name": "Cooking Matcha (in a sifter can) – Excellent",
       "price": "¥1,720",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1262040c1",
-      "stock_status": "out_of_stock"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1186000cc",
       "name": "Sweetened Matcha – Excellent",
       "price": "¥1,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1186000cc",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1c55000cc",
       "name": "Sweetened Matcha – Designed For Milk",
       "price": "¥1,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1c55000cc",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1g28200c6",
       "name": "Hojicha Mix",
       "price": "¥800",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g28200c6",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1g9d000cc",
       "name": "Matcha Mix",
       "price": "¥1,300",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g9d000cc",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     },
     {
       "sku": "1d9d000cc",
       "name": "Matcha Soda",
       "price": "¥1,250",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d9d000cc",
-      "stock_status": "in_stock"
+      "stock_status": "in_stock",
+      "ship_to_taiwan": true,
+      "shipping_method": "EMS (Japan Post)"
     }
   ]
 }
