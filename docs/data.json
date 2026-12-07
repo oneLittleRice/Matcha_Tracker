@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-07T07:00:55.959Z",
+  "last_checked": "2026-12-07T07:13:36.404Z",
   "total_products": 53,
   "in_stock": 13,
   "out_of_stock": 40,
@@ -10,8 +10,11 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1131020c1",
@@ -19,8 +22,11 @@
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1151020c1",
@@ -28,8 +34,11 @@
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1171020c1",
@@ -37,8 +46,11 @@
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1191040c1",
@@ -46,8 +58,11 @@
       "price": "¥2,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11a1040c1",
@@ -55,8 +70,11 @@
       "price": "¥2,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1g36020c1",
@@ -64,8 +82,11 @@
       "price": "¥12,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1161020c1",
@@ -73,8 +94,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1111020c1",
@@ -82,8 +106,11 @@
       "price": "¥20,100",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1121020c1",
@@ -91,8 +118,11 @@
       "price": "¥7,150",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1181040c1",
@@ -100,8 +130,11 @@
       "price": "¥2,920",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1152020c1",
@@ -109,8 +142,11 @@
       "price": "¥4,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1152020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1f62020c1",
@@ -118,8 +154,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f62020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1f52020c1",
@@ -127,8 +166,11 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f52020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1172020c1",
@@ -136,8 +178,11 @@
       "price": "¥4,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1172020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1182020c1",
@@ -145,8 +190,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1182020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1112020c1",
@@ -154,8 +202,11 @@
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1112020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1132020c1",
@@ -163,8 +214,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1132020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1122020c1",
@@ -172,8 +226,11 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1122020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1142020c1",
@@ -181,8 +238,11 @@
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1142020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1192020c1",
@@ -190,8 +250,11 @@
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1192020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11a2020c1",
@@ -199,8 +262,11 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a2020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11b2040c1",
@@ -208,8 +274,11 @@
       "price": "¥4,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b2040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11c2020c1",
@@ -217,8 +286,11 @@
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11c2020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1f68020c1",
@@ -226,8 +298,11 @@
       "price": "¥4,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f68020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1f78020c1",
@@ -235,8 +310,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f78020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1114020c1",
@@ -244,8 +322,11 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1114020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1124020c1",
@@ -253,8 +334,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1124020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1144020c1",
@@ -262,8 +346,11 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1144020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1154020c1",
@@ -271,8 +358,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1154020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1143020c1",
@@ -280,8 +370,11 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1143020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1153020c1",
@@ -289,8 +382,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1153020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1183040c1",
@@ -298,8 +394,11 @@
       "price": "¥7,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1183040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11c3020c1",
@@ -307,8 +406,11 @@
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11c3020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1d23040c1",
@@ -316,8 +418,11 @@
       "price": "¥3,720",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d23040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1134040c1",
@@ -325,8 +430,11 @@
       "price": "¥8,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1134040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11a4040c1",
@@ -334,8 +442,11 @@
       "price": "¥5,720",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a4040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1174040c1",
@@ -343,8 +454,11 @@
       "price": "¥7,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1174040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1184040c1",
@@ -352,8 +466,11 @@
       "price": "¥4,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1184040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1f94020c1",
@@ -361,8 +478,11 @@
       "price": "¥2,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1d48020c1",
@@ -370,8 +490,11 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1155020c1",
@@ -379,8 +502,11 @@
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1145020c1",
@@ -388,8 +514,11 @@
       "price": "¥4,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1dbd020c1",
@@ -397,8 +526,11 @@
       "price": "¥2,900",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1dbd020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11b5040c1",
@@ -406,8 +538,11 @@
       "price": "¥3,920",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b5040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1dcd020c1",
@@ -415,8 +550,11 @@
       "price": "¥2,100",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1dcd020c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "11b1100c1",
@@ -424,8 +562,11 @@
       "price": "¥3,340",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1262040c1",
@@ -433,8 +574,11 @@
       "price": "¥1,720",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1262040c1",
       "stock_status": "out_of_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1186000cc",
@@ -442,8 +586,11 @@
       "price": "¥1,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1186000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1c55000cc",
@@ -451,8 +598,11 @@
       "price": "¥1,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1c55000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1g28200c6",
@@ -460,8 +610,11 @@
       "price": "¥800",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g28200c6",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1g9d000cc",
@@ -469,8 +622,11 @@
       "price": "¥1,300",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g9d000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     },
     {
       "sku": "1d9d000cc",
@@ -478,8 +634,11 @@
       "price": "¥1,250",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d9d000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_method": "EMS (Japan Post)"
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
     }
   ]
 }
