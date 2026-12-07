@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-07T20:00:56.537Z",
+  "last_checked": "2026-12-07T21:00:56.125Z",
   "total_products": 53,
-  "in_stock": 10,
-  "out_of_stock": 43,
+  "in_stock": 9,
+  "out_of_stock": 44,
   "products": [
     {
       "sku": "1131020c1",
@@ -21,18 +21,6 @@
       "name": "Yugen",
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": null,
-      "shipping_status": "unknown",
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": null
-    },
-    {
-      "sku": "1191040c1",
-      "name": "Isuzu",
-      "price": "¥2,520",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
       "stock_status": "in_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -129,6 +117,18 @@
       "name": "Chigi no Shiro",
       "price": "¥2,920",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
+    },
+    {
+      "sku": "1191040c1",
+      "name": "Isuzu",
+      "price": "¥2,520",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
