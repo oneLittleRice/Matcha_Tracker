@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-07T04:00:58.115Z",
+  "last_checked": "2026-12-07T05:00:55.045Z",
   "total_products": 53,
-  "in_stock": 14,
-  "out_of_stock": 39,
+  "in_stock": 13,
+  "out_of_stock": 40,
   "products": [
     {
       "sku": "1141020c1",
@@ -30,13 +30,6 @@
       "name": "Yugen",
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-      "stock_status": "in_stock"
-    },
-    {
-      "sku": "1181040c1",
-      "name": "Chigi no Shiro",
-      "price": "¥2,920",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
       "stock_status": "in_stock"
     },
     {
@@ -79,6 +72,13 @@
       "name": "Choan",
       "price": "¥7,150",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
+      "stock_status": "out_of_stock"
+    },
+    {
+      "sku": "1181040c1",
+      "name": "Chigi no Shiro",
+      "price": "¥2,920",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
       "stock_status": "out_of_stock"
     },
     {
