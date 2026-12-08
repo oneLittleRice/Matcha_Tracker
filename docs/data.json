@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-08T15:00:56.555Z",
+  "last_checked": "2026-12-08T16:00:57.061Z",
   "total_products": 53,
-  "in_stock": 13,
-  "out_of_stock": 40,
+  "in_stock": 12,
+  "out_of_stock": 41,
   "products": [
     {
       "sku": "1141020c1",
@@ -473,18 +473,6 @@
       "shipping_checked_at": null
     },
     {
-      "sku": "1f94020c1",
-      "name": "Low Caffeine Matcha",
-      "price": "¥2,200",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": null,
-      "shipping_status": "unknown",
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": null
-    },
-    {
       "sku": "1d48020c1",
       "name": "Christmas Limited Edition Matcha Seiya no Shiro",
       "price": "¥2,400",
@@ -513,6 +501,18 @@
       "name": "Matcha Obukucha (GOLD)",
       "price": "¥4,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
+    },
+    {
+      "sku": "1f94020c1",
+      "name": "Low Caffeine Matcha",
+      "price": "¥2,200",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
