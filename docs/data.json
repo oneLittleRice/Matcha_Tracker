@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-08T09:00:56.280Z",
+  "last_checked": "2026-12-08T10:00:55.289Z",
   "total_products": 53,
-  "in_stock": 17,
-  "out_of_stock": 36,
+  "in_stock": 16,
+  "out_of_stock": 37,
   "products": [
     {
       "sku": "1141020c1",
@@ -473,18 +473,6 @@
       "shipping_checked_at": null
     },
     {
-      "sku": "1d48020c1",
-      "name": "Christmas Limited Edition Matcha Seiya no Shiro",
-      "price": "¥2,400",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": null,
-      "shipping_status": "unknown",
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": null
-    },
-    {
       "sku": "1155020c1",
       "name": "Matcha Obukucha",
       "price": "¥3,000",
@@ -514,6 +502,18 @@
       "price": "¥2,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
       "stock_status": "in_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
+    },
+    {
+      "sku": "1d48020c1",
+      "name": "Christmas Limited Edition Matcha Seiya no Shiro",
+      "price": "¥2,400",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
+      "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
       "shipping_methods": [],
