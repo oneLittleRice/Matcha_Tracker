@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -150,9 +149,15 @@ input:focus{border-color:var(--green)}
 }
 .sku{font-size:11px;color:var(--muted)}
 .price{font-size:13px;color:var(--gold)}
+.meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+}
 .status{
   display:inline-block;
-  margin-top:12px;
   border-radius:20px;
   padding:5px 10px;
   font-size:11px;
@@ -160,6 +165,14 @@ input:focus{border-color:var(--green)}
 .in{color:#a5f2bf;background:rgba(53,160,94,.18)}
 .out{color:#ffaaaa;background:rgba(210,65,65,.15)}
 .unknown{color:#e7d59d;background:rgba(210,170,65,.13)}
+.ship{
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:11px;
+  color:var(--mint);
+  background:rgba(117,214,155,.12);
+}
 .star{
   position:absolute;
   top:13px;
@@ -260,6 +273,7 @@ footer{
 (() => {
   const API = 'https://matcha-test.onelittlerice.workers.dev';
   const DATA_URL = './data.json';
+  const STORAGE_KEY = 'matcha_session';
 
   const $ = id => document.getElementById(id);
 
@@ -267,7 +281,7 @@ footer{
   let watchlist = new Set();
   let filter = 'all';
   let accountEmail = null;
-  let session = sessionStorage.getItem('matcha_session') || '';
+  let session = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || '';
 
   function authHeaders() {
     return {
@@ -313,8 +327,8 @@ footer{
   async function requestLogin(email) {
     const response = await fetch(API + '/auth/start', {
       method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({email})
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
     });
 
     const data = await response.json();
@@ -343,7 +357,8 @@ footer{
       updateAccountUI();
     } catch (error) {
       session = '';
-      sessionStorage.removeItem('matcha_session');
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
       accountEmail = null;
       watchlist.clear();
       updateAccountUI();
@@ -450,7 +465,10 @@ footer{
       price.className = 'price';
       price.textContent = p.price || '價格未提供';
 
-      const status = document.createElement('div');
+      const metaRow = document.createElement('div');
+      metaRow.className = 'meta-row';
+
+      const status = document.createElement('span');
       const state = p.stock_status || 'unknown';
       status.className = 'status ' +
         (state === 'in_stock' ? 'in' :
@@ -460,7 +478,16 @@ footer{
         state === 'in_stock' ? '● 有庫存' :
         state === 'out_of_stock' ? '● 缺貨' : '● 未知';
 
-      card.append(star, skuEl, title, price, status);
+      metaRow.appendChild(status);
+
+      if (p.ship_to_taiwan === true) {
+        const ship = document.createElement('span');
+        ship.className = 'ship';
+        ship.textContent = p.shipping_cost ? `🇹🇼 ${p.shipping_cost}` : '🇹🇼 可寄台灣';
+        metaRow.appendChild(ship);
+      }
+
+      card.append(star, skuEl, title, price, metaRow);
 
       if (p.url) {
         const link = document.createElement('p');
@@ -493,7 +520,10 @@ footer{
       products = Array.isArray(data) ? data : (data.products || []);
       render();
     } catch (error) {
-      $('productList').textContent = error.message;
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = error.message;
+      $('productList').replaceChildren(empty);
     }
   }
 
@@ -518,13 +548,14 @@ footer{
 
   $('logoutBtn').addEventListener('click', async () => {
     try {
-      await api('/api/logout', {method:'POST'});
+      await api('/api/logout', { method: 'POST' });
     } catch (_) {}
 
     session = '';
     accountEmail = null;
     watchlist.clear();
-    sessionStorage.removeItem('matcha_session');
+    localStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(STORAGE_KEY);
 
     updateAccountUI();
     setMessage('已登出帳號。');
@@ -544,15 +575,13 @@ footer{
     });
   });
 
-  // 登入連結驗證成功後，Worker 將 Session 放在網址 Hash。
-  // 讀取後立即清除網址中的 Session。
   if (location.hash.startsWith('#session=')) {
     const params = new URLSearchParams(location.hash.slice(1));
     const receivedSession = params.get('session');
 
     if (receivedSession) {
       session = receivedSession;
-      sessionStorage.setItem('matcha_session', session);
+      localStorage.setItem(STORAGE_KEY, session);
     }
 
     history.replaceState(null, '', location.pathname + location.search);
@@ -565,7 +594,6 @@ footer{
 
   init();
 
-  // 每兩分鐘刷新商品資料，不會覆蓋其他使用者的追蹤清單。
   setInterval(loadProducts, 2 * 60 * 1000);
 })();
 </script>
