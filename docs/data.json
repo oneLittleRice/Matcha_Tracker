@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-08T08:00:54.932Z",
+  "last_checked": "2026-12-08T09:00:56.280Z",
   "total_products": 53,
-  "in_stock": 18,
-  "out_of_stock": 35,
+  "in_stock": 17,
+  "out_of_stock": 36,
   "products": [
     {
       "sku": "1141020c1",
@@ -65,18 +65,6 @@
       "shipping_checked_at": null
     },
     {
-      "sku": "1171020c1",
-      "name": "Yugen",
-      "price": "¥2,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": null,
-      "shipping_status": "unknown",
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": null
-    },
-    {
       "sku": "1191040c1",
       "name": "Isuzu",
       "price": "¥2,520",
@@ -117,6 +105,18 @@
       "name": "Tenju",
       "price": "¥20,100",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
+    },
+    {
+      "sku": "1171020c1",
+      "name": "Yugen",
+      "price": "¥2,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
