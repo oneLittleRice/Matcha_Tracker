@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-09T13:01:43.208Z",
+  "last_checked": "2026-12-09T14:01:32.368Z",
   "total_products": 53,
-  "in_stock": 8,
-  "out_of_stock": 45,
+  "in_stock": 6,
+  "out_of_stock": 47,
   "products": [
     {
       "sku": "1111020c1",
@@ -32,38 +32,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T13:01:02.871Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
-    },
-    {
-      "sku": "1151020c1",
-      "name": "Kinrin",
-      "price": "¥3,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
-        {
-          "country": "DE",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "Express Courier: ¥7,848"
-        }
-      ],
-      "shipping_cost": {
-        "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848"
-      },
-      "shipping_checked_at": "2026-12-09T13:01:09.896Z",
+      "shipping_checked_at": "2026-12-09T14:01:01.493Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -127,6 +96,20 @@
       "name": "Eiju",
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1151020c1",
+      "name": "Kinrin",
+      "price": "¥3,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -687,31 +670,14 @@
       "name": "Wakatake",
       "price": "¥3,340",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
-        {
-          "country": "DE",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "Express Courier: ¥7,848"
-        }
-      ],
-      "shipping_cost": {
-        "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848"
-      },
-      "shipping_checked_at": "2026-12-09T13:01:15.543Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
     },
     {
       "sku": "1262040c1",
@@ -755,7 +721,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T13:01:20.973Z",
+      "shipping_checked_at": "2026-12-09T14:01:07.985Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -786,7 +752,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T13:01:26.146Z",
+      "shipping_checked_at": "2026-12-09T14:01:14.325Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -817,7 +783,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T13:01:31.613Z",
+      "shipping_checked_at": "2026-12-09T14:01:20.547Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -848,7 +814,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T13:01:37.096Z",
+      "shipping_checked_at": "2026-12-09T14:01:25.938Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -879,7 +845,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T13:01:42.563Z",
+      "shipping_checked_at": "2026-12-09T14:01:31.779Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     }
   ]
