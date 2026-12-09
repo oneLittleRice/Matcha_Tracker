@@ -13,6 +13,18 @@ header{max-width:1180px;margin:auto;padding:36px 22px 20px}.eyebrow{color:var(--
 .login-form{display:flex;gap:10px;margin-top:15px}.login-form input{flex:1;min-width:0}.message{margin-top:12px;color:var(--gold);font-size:13px}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0}.search{flex:1;min-width:220px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button.active{background:rgba(117,214,155,.25);border-color:var(--green)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.stat{padding:17px;border-radius:15px;background:rgba(0,0,0,.17);border:1px solid var(--line)}.stat b{display:block;font-size:27px;color:var(--mint)}.stat span{font-size:12px;color:var(--muted)}.product-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.product{position:relative;padding:17px;border:1px solid var(--line);background:rgba(3,22,15,.35);border-radius:15px;min-width:0}.product h3{font-size:15px;line-height:1.5;margin:5px 34px 12px 0}.sku{font-size:11px;color:var(--muted)}.price{font-size:13px;color:var(--gold)}.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.status,.ship{display:inline-block;border-radius:20px;padding:5px 10px;font-size:11px}.in{color:#a5f2bf;background:rgba(53,160,94,.18)}.out{color:#ffaaaa;background:rgba(210,65,65,.15)}.unknown{color:#e7d59d;background:rgba(210,170,65,.13)}.ship{color:var(--mint);background:rgba(117,214,155,.12)}.ship.no{color:#ffaaaa;background:rgba(210,65,65,.15)}.star{position:absolute;top:13px;right:13px;border:0;background:transparent;font-size:24px;padding:0 5px;color:#668273}.star.selected{color:#f3d778}.product a{color:var(--mint);font-size:12px}.empty{padding:35px 15px;text-align:center;color:var(--muted)}.hidden{display:none!important}footer{text-align:center;color:#789787;padding:30px;font-size:12px}
 .preference{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.preference-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.preference h2{font-size:17px;margin:0 0 5px;color:var(--mint)}.country-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin:15px 0}.country-option{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.14);font-size:13px;cursor:pointer}.country-option input{accent-color:#75d69b;width:16px;height:16px}.hint{font-size:12px;color:var(--muted);line-height:1.7}.preference-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.preference-message{font-size:12px;color:var(--gold)}.ship-summary{margin-top:9px;padding:9px 11px;border-radius:10px;background:rgba(117,214,155,.07);border:1px solid rgba(117,214,155,.12);font-size:12px;color:var(--muted);line-height:1.7}
+.activity-bar{margin:18px 0 6px;padding:12px 15px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.activity-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px}
+.activity-status{display:flex;align-items:center;gap:8px;color:var(--mint);font-weight:600}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(117,214,155,.7);animation:pulseDot 2s infinite}
+.activity-bar.syncing .pulse-dot{background:var(--gold);animation:pulseDotFast .8s infinite}
+.activity-bar.error .pulse-dot{background:var(--red);animation:none}
+.progress-track{position:relative;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+.progress-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,rgba(117,214,155,.25),var(--green),var(--gold));transform:translateX(-65%);transition:transform .3s ease}
+.activity-bar.syncing .progress-fill{animation:scanBar 1.1s ease-in-out infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(117,214,155,.65)}70%{box-shadow:0 0 0 8px rgba(117,214,155,0)}100%{box-shadow:0 0 0 0 rgba(117,214,155,0)}}
+@keyframes pulseDotFast{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes scanBar{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 @media(max-width:600px){header{padding-top:25px}.login-form{flex-direction:column}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:22px}.panel{padding:16px}.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -44,6 +56,13 @@ header{max-width:1180px;margin:auto;padding:36px 22px 20px}.eyebrow{color:var(--
     <div class="preference-actions"><span class="preference-message" id="shippingMessage">預設配送地區：台灣</span></div>
     <div class="hint">注意：這裡設定的是你的監控偏好，不代表官網已確認可配送。商品資料尚未取得各國配送查詢結果時，商品卡片會標示「尚未查證」。</div>
   </section>
+  <div class="activity-bar" id="activityBar" aria-live="polite">
+    <div class="activity-top">
+      <div class="activity-status"><span class="pulse-dot"></span><span id="activityText">正在初始化監控動態…</span></div>
+      <div class="muted" id="activityMeta">最後抓取：—｜下次同步：120s</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
 </section>
 <section class="stats"><div class="stat"><b id="totalCount">—</b><span>商品總數</span></div><div class="stat"><b id="inCount">—</b><span>有庫存</span></div><div class="stat"><b id="watchCount">—</b><span>我的追蹤商品</span></div></section>
 <section class="panel"><div class="toolbar"><input id="searchInput" class="search" type="search" placeholder="搜尋商品名稱或 SKU…"><div class="filters"><button class="active" data-filter="all">全部</button><button data-filter="in_stock">有貨</button><button data-filter="out_of_stock">缺貨</button><button data-filter="watch">我的追蹤</button></div></div><div class="muted" id="syncMessage">登入後，點選商品右上角的星號即可同步到你的個人帳號。</div><div class="product-list" id="productList"><div class="empty">正在載入商品資料…</div></div></section>
@@ -54,16 +73,22 @@ header{max-width:1180px;margin:auto;padding:36px 22px 20px}.eyebrow{color:var(--
   const API = 'https://matcha-test.onelittlerice.workers.dev';
   const DATA_URL = './data.json';
   const STORAGE_KEY = 'matcha_session';
+  const POLL_SECONDS = 120;
   const COUNTRY_NAMES = {TW:'台灣',JP:'日本',HK:'香港',MO:'澳門',SG:'新加坡',MY:'馬來西亞',TH:'泰國',KR:'韓國',US:'美國',CA:'加拿大',AU:'澳洲',NZ:'紐西蘭',GB:'英國',DE:'德國',FR:'法國'};
   const $ = id => document.getElementById(id);
   let products = [], watchlist = new Set(), filter = 'all', accountEmail = null;
   let shippingCountries = ['TW'];
+  let lastCheckedIso = null;
+  let countdownSec = POLL_SECONDS;
   let session = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || '';
   function authHeaders(){return {'Content-Type':'application/json','Authorization':'Bearer '+session};}
   function setMessage(message,isError=false){$('loginMessage').textContent=message;$('loginMessage').style.color=isError?'#ff8585':'#e9ce83';}
   function selectedCountries(){return [...document.querySelectorAll('#countryGrid input:checked')].map(x=>x.value);}
   function setSelectedCountries(countries){const selected=new Set(Array.isArray(countries)&&countries.length?countries:['TW']);document.querySelectorAll('#countryGrid input').forEach(x=>x.checked=selected.has(x.value));updateShippingSummary();}
   function updateShippingSummary(){const names=selectedCountries().map(x=>COUNTRY_NAMES[x]||x);$('shippingMessage').textContent='目前選取：'+(names.length?names.join('、'):'尚未選擇（儲存時將預設台灣）');}
+  function formatTime(iso){if(!iso)return '—';const d=new Date(iso);if(Number.isNaN(d.getTime()))return String(iso);return d.toLocaleString('zh-TW',{hour12:false});}
+  function setActivityState(mode,text){const bar=$('activityBar');bar.classList.remove('syncing','error');if(mode)bar.classList.add(mode);$('activityText').textContent=text;updateActivityMeta();}
+  function updateActivityMeta(){const ratio=Math.max(0,Math.min(1,(POLL_SECONDS-countdownSec)/POLL_SECONDS));$('progressFill').style.transform=`translateX(${(ratio*100-100).toFixed(1)}%)`;$('activityMeta').textContent=`最後抓取：${formatTime(lastCheckedIso)}｜下次同步：${countdownSec}s`;}
   function updateAccountUI(){ $('accountEmail').textContent=accountEmail||'尚未登入';$('accountStatus').textContent=accountEmail?'已登入，追蹤清單與配送偏好會同步到個人帳號':'登入後可同步個人追蹤清單與配送地區';$('loginArea').classList.toggle('hidden',!!accountEmail);$('logoutBtn').classList.toggle('hidden',!accountEmail);$('saveShippingBtn').disabled=!accountEmail;render(); }
   async function api(path,options={}){const response=await fetch(API+path,{...options,headers:{...authHeaders(),...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.message||'伺服器請求失敗');return data;}
   async function requestLogin(email){const response=await fetch(API+'/auth/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.message||'登入信寄送失敗');return data;}
@@ -76,12 +101,12 @@ header{max-width:1180px;margin:auto;padding:36px 22px 20px}.eyebrow{color:var(--
     filtered.forEach(p=>{const card=document.createElement('article');card.className='product';const sku=String(p.sku||'');const star=document.createElement('button');star.className='star'+(watchlist.has(sku)?' selected':'');star.textContent=watchlist.has(sku)?'★':'☆';star.title=watchlist.has(sku)?'取消追蹤':'加入個人追蹤';star.addEventListener('click',()=>toggleWatch(sku));const skuEl=document.createElement('div');skuEl.className='sku';skuEl.textContent='SKU · '+sku;const title=document.createElement('h3');title.textContent=p.name||'未命名商品';const price=document.createElement('div');price.className='price';price.textContent=p.price||'價格未提供';const metaRow=document.createElement('div');metaRow.className='meta-row';const status=document.createElement('span');const state=p.stock_status||'unknown';status.className='status '+(state==='in_stock'?'in':state==='out_of_stock'?'out':'unknown');status.textContent=state==='in_stock'?'● 有庫存':state==='out_of_stock'?'● 缺貨':'● 庫存未知';metaRow.appendChild(status);
       const shipTitle=document.createElement('div');shipTitle.className='ship-summary';shipTitle.textContent='配送查詢（你的偏好地區）';const shipRow=document.createElement('div');shipRow.className='meta-row';const countries=shippingCountries.length?shippingCountries:['TW'];countries.forEach(code=>{const state=shippingState(p,code);const badge=document.createElement('span');badge.className='status '+(state==='yes'?'in':state==='no'?'out':'unknown');badge.textContent=(COUNTRY_NAMES[code]||code)+'：'+(state==='yes'?'可配送':state==='no'?'不可配送':'尚未查證');shipRow.appendChild(badge);});
       card.append(star,skuEl,title,price,metaRow,shipTitle,shipRow);if(p.url){const link=document.createElement('p');const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='前往官網商品頁 ↗';link.appendChild(a);card.appendChild(link);}root.appendChild(card);});}
-  async function loadProducts(){try{let response=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!response.ok)response=await fetch(API+'/products');if(!response.ok)throw new Error('商品資料讀取失敗');const data=await response.json();products=Array.isArray(data)?data:(data.products||[]);render();}catch(error){const empty=document.createElement('div');empty.className='empty';empty.textContent=error.message;$('productList').replaceChildren(empty);}}
+  async function loadProducts(){countdownSec=POLL_SECONDS;setActivityState('syncing','正在抓取最新庫存與配送資料…');try{let response=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!response.ok)response=await fetch(API+'/products');if(!response.ok)throw new Error('商品資料讀取失敗');const data=await response.json();if(!Array.isArray(data)&&data.last_checked){lastCheckedIso=data.last_checked;}products=Array.isArray(data)?data:(data.products||[]);render();const checkedCount=products.filter(p=>p.shipping_status==='checked').length;setActivityState('','監控運作中｜已查證 '+checkedCount+'/'+products.length+' 項配送');}catch(error){setActivityState('error','資料同步失敗：'+error.message);const empty=document.createElement('div');empty.className='empty';empty.textContent=error.message;$('productList').replaceChildren(empty);}}
   $('loginForm').addEventListener('submit',async event=>{event.preventDefault();const email=$('emailInput').value.trim(),btn=$('loginBtn');btn.disabled=true;setMessage('正在寄送登入連結…');try{const result=await requestLogin(email);setMessage(result.message);}catch(error){setMessage(error.message,true);}finally{btn.disabled=false;}});
   $('logoutBtn').addEventListener('click',async()=>{try{await api('/api/logout',{method:'POST'});}catch(_){}session='';accountEmail=null;watchlist.clear();shippingCountries=['TW'];localStorage.removeItem(STORAGE_KEY);sessionStorage.removeItem(STORAGE_KEY);setSelectedCountries(shippingCountries);updateAccountUI();setMessage('已登出帳號。');});
   $('saveShippingBtn').addEventListener('click',saveShipping);document.querySelectorAll('#countryGrid input').forEach(x=>x.addEventListener('change',updateShippingSummary));$('searchInput').addEventListener('input',render);document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===button));render();}));
   if(location.hash.startsWith('#session=')){const params=new URLSearchParams(location.hash.slice(1));const receivedSession=params.get('session');if(receivedSession){session=receivedSession;localStorage.setItem(STORAGE_KEY,session);}history.replaceState(null,'',location.pathname+location.search);}
-  async function init(){setSelectedCountries(shippingCountries);await loadProducts();await loadAccount();}init();setInterval(loadProducts,2*60*1000);
+  async function init(){setSelectedCountries(shippingCountries);await loadProducts();await loadAccount();setInterval(()=>{countdownSec=Math.max(0,countdownSec-1);updateActivityMeta();},1000);setInterval(loadProducts,POLL_SECONDS*1000);}init();
 })();
 </script>
 </body>
