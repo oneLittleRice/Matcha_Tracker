@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-09T14:01:32.368Z",
+  "last_checked": "2026-12-09T15:01:31.915Z",
   "total_products": 53,
   "in_stock": 6,
   "out_of_stock": 47,
@@ -32,7 +32,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T14:01:01.493Z",
+      "shipping_checked_at": "2026-12-09T15:01:04.880Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -721,7 +721,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T14:01:07.985Z",
+      "shipping_checked_at": "2026-12-09T15:01:10.984Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -752,7 +752,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T14:01:14.325Z",
+      "shipping_checked_at": "2026-12-09T15:01:16.045Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -783,7 +783,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T14:01:20.547Z",
+      "shipping_checked_at": "2026-12-09T15:01:21.240Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -814,7 +814,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T14:01:25.938Z",
+      "shipping_checked_at": "2026-12-09T15:01:26.462Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -845,7 +845,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T14:01:31.779Z",
+      "shipping_checked_at": "2026-12-09T15:01:31.372Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     }
   ]
