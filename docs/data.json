@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-09T08:00:56.115Z",
+  "last_checked": "2026-12-09T09:00:58.687Z",
   "total_products": 53,
-  "in_stock": 15,
-  "out_of_stock": 38,
+  "in_stock": 13,
+  "out_of_stock": 40,
   "products": [
     {
       "sku": "1g36020c1",
@@ -145,34 +145,6 @@
       "shipping_check_reason": "country_options_read"
     },
     {
-      "sku": "1191040c1",
-      "name": "Isuzu",
-      "price": "¥2,520",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "HK",
-        "MO",
-        "SG",
-        "MY",
-        "TH",
-        "KR",
-        "US",
-        "CA",
-        "AU",
-        "NZ",
-        "GB",
-        "DE",
-        "FR"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-09T06:01:07.624Z",
-      "shipping_check_reason": "country_options_read"
-    },
-    {
       "sku": "11a1040c1",
       "name": "Aoarashi",
       "price": "¥2,120",
@@ -269,6 +241,34 @@
       "shipping_cost": null,
       "shipping_checked_at": null,
       "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1191040c1",
+      "name": "Isuzu",
+      "price": "¥2,520",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": false,
+      "shipping_status": "checked",
+      "shipping_countries": [
+        "HK",
+        "MO",
+        "SG",
+        "MY",
+        "TH",
+        "KR",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "GB",
+        "DE",
+        "FR"
+      ],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": "2026-12-09T06:01:07.624Z",
+      "shipping_check_reason": "country_options_read"
     },
     {
       "sku": "1152020c1",
@@ -663,34 +663,6 @@
       "shipping_check_reason": "not_checked_yet"
     },
     {
-      "sku": "1155020c1",
-      "name": "Matcha Obukucha",
-      "price": "¥3,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "HK",
-        "MO",
-        "SG",
-        "MY",
-        "TH",
-        "KR",
-        "US",
-        "CA",
-        "AU",
-        "NZ",
-        "GB",
-        "DE",
-        "FR"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-09T06:01:10.414Z",
-      "shipping_check_reason": "country_options_read"
-    },
-    {
       "sku": "1f94020c1",
       "name": "Low Caffeine Matcha",
       "price": "¥2,200",
@@ -731,6 +703,34 @@
       "shipping_cost": null,
       "shipping_checked_at": null,
       "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1155020c1",
+      "name": "Matcha Obukucha",
+      "price": "¥3,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": false,
+      "shipping_status": "checked",
+      "shipping_countries": [
+        "HK",
+        "MO",
+        "SG",
+        "MY",
+        "TH",
+        "KR",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "GB",
+        "DE",
+        "FR"
+      ],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": "2026-12-09T06:01:10.414Z",
+      "shipping_check_reason": "country_options_read"
     },
     {
       "sku": "1145020c1",
