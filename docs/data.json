@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-09T11:01:53.161Z",
+  "last_checked": "2026-12-09T12:01:41.158Z",
   "total_products": 53,
   "in_stock": 8,
   "out_of_stock": 45,
@@ -14,8 +14,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -27,20 +26,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:10.000Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:01.738Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
       "sku": "1151020c1",
@@ -52,8 +45,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -65,20 +57,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:16.043Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:07.257Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
       "sku": "1g36020c1",
@@ -706,8 +692,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -719,20 +704,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:21.982Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:12.972Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
       "sku": "1262040c1",
@@ -758,8 +737,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -771,20 +749,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:27.995Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:18.490Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
       "sku": "1c55000cc",
@@ -796,8 +768,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -809,20 +780,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:33.907Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:23.608Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
       "sku": "1g28200c6",
@@ -834,8 +799,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -847,20 +811,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:39.855Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:29.953Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
       "sku": "1g9d000cc",
@@ -872,8 +830,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -885,20 +842,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:46.629Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:35.328Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
       "sku": "1d9d000cc",
@@ -910,8 +861,7 @@
       "shipping_status": "checked",
       "shipping_countries": [
         "TW",
-        "DE",
-        "TH"
+        "DE"
       ],
       "shipping_methods": [
         {
@@ -923,20 +873,14 @@
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
           "cost": "Express Courier: ¥7,848"
-        },
-        {
-          "country": "TH",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,900"
         }
       ],
       "shipping_cost": {
         "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848",
-        "TH": "EMS: ¥2,900"
+        "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-09T11:01:52.532Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found,TH:shipping_method_found"
+      "shipping_checked_at": "2026-12-09T12:01:40.472Z",
+      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     }
   ]
 }
