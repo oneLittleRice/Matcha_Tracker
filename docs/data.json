@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-09T09:00:58.687Z",
+  "last_checked": "2026-12-09T10:00:56.122Z",
   "total_products": 53,
-  "in_stock": 13,
-  "out_of_stock": 40,
+  "in_stock": 11,
+  "out_of_stock": 42,
   "products": [
     {
       "sku": "1g36020c1",
@@ -30,34 +30,6 @@
       "shipping_methods": [],
       "shipping_cost": null,
       "shipping_checked_at": "2026-12-09T06:00:58.829Z",
-      "shipping_check_reason": "country_options_read"
-    },
-    {
-      "sku": "1141020c1",
-      "name": "Unkaku",
-      "price": "¥3,700",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "HK",
-        "MO",
-        "SG",
-        "MY",
-        "TH",
-        "KR",
-        "US",
-        "CA",
-        "AU",
-        "NZ",
-        "GB",
-        "DE",
-        "FR"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-09T06:01:00.218Z",
       "shipping_check_reason": "country_options_read"
     },
     {
@@ -170,6 +142,34 @@
       "shipping_methods": [],
       "shipping_cost": null,
       "shipping_checked_at": "2026-12-09T06:01:09.071Z",
+      "shipping_check_reason": "country_options_read"
+    },
+    {
+      "sku": "1141020c1",
+      "name": "Unkaku",
+      "price": "¥3,700",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": false,
+      "shipping_status": "checked",
+      "shipping_countries": [
+        "HK",
+        "MO",
+        "SG",
+        "MY",
+        "TH",
+        "KR",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "GB",
+        "DE",
+        "FR"
+      ],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": "2026-12-09T06:01:00.218Z",
       "shipping_check_reason": "country_options_read"
     },
     {
@@ -663,34 +663,6 @@
       "shipping_check_reason": "not_checked_yet"
     },
     {
-      "sku": "1f94020c1",
-      "name": "Low Caffeine Matcha",
-      "price": "¥2,200",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "HK",
-        "MO",
-        "SG",
-        "MY",
-        "TH",
-        "KR",
-        "US",
-        "CA",
-        "AU",
-        "NZ",
-        "GB",
-        "DE",
-        "FR"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-09T06:01:11.740Z",
-      "shipping_check_reason": "country_options_read"
-    },
-    {
       "sku": "1d48020c1",
       "name": "Christmas Limited Edition Matcha Seiya no Shiro",
       "price": "¥2,400",
@@ -745,6 +717,34 @@
       "shipping_cost": null,
       "shipping_checked_at": null,
       "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1f94020c1",
+      "name": "Low Caffeine Matcha",
+      "price": "¥2,200",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": false,
+      "shipping_status": "checked",
+      "shipping_countries": [
+        "HK",
+        "MO",
+        "SG",
+        "MY",
+        "TH",
+        "KR",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "GB",
+        "DE",
+        "FR"
+      ],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": "2026-12-09T06:01:11.740Z",
+      "shipping_check_reason": "country_options_read"
     },
     {
       "sku": "1dbd020c1",
