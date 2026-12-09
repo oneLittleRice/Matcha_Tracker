@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-09T03:01:00.931Z",
+  "last_checked": "2026-12-09T04:00:57.770Z",
   "total_products": 53,
-  "in_stock": 20,
-  "out_of_stock": 33,
+  "in_stock": 18,
+  "out_of_stock": 35,
   "products": [
     {
       "sku": "1g36020c1",
@@ -77,18 +77,6 @@
       "shipping_checked_at": null
     },
     {
-      "sku": "1171020c1",
-      "name": "Yugen",
-      "price": "¥2,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": null,
-      "shipping_status": "unknown",
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": null
-    },
-    {
       "sku": "1181040c1",
       "name": "Chigi no Shiro",
       "price": "¥2,920",
@@ -129,6 +117,18 @@
       "name": "Choan",
       "price": "¥7,150",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null
+    },
+    {
+      "sku": "1171020c1",
+      "name": "Yugen",
+      "price": "¥2,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -497,10 +497,10 @@
       "shipping_checked_at": null
     },
     {
-      "sku": "1145020c1",
-      "name": "Matcha Obukucha (GOLD)",
-      "price": "¥4,600",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
+      "sku": "1f94020c1",
+      "name": "Low Caffeine Matcha",
+      "price": "¥2,200",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
       "stock_status": "in_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -509,11 +509,11 @@
       "shipping_checked_at": null
     },
     {
-      "sku": "1f94020c1",
-      "name": "Low Caffeine Matcha",
-      "price": "¥2,200",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1f94020c1",
-      "stock_status": "in_stock",
+      "sku": "1145020c1",
+      "name": "Matcha Obukucha (GOLD)",
+      "price": "¥4,600",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
+      "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
       "shipping_methods": [],
