@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-09T06:01:21.503Z",
+  "last_checked": "2026-12-09T07:00:58.436Z",
   "total_products": 53,
-  "in_stock": 16,
-  "out_of_stock": 37,
+  "in_stock": 15,
+  "out_of_stock": 38,
   "products": [
     {
       "sku": "1g36020c1",
@@ -58,34 +58,6 @@
       "shipping_methods": [],
       "shipping_cost": null,
       "shipping_checked_at": "2026-12-09T06:01:00.218Z",
-      "shipping_check_reason": "country_options_read"
-    },
-    {
-      "sku": "1161020c1",
-      "name": "Wako",
-      "price": "¥2,400",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "HK",
-        "MO",
-        "SG",
-        "MY",
-        "TH",
-        "KR",
-        "US",
-        "CA",
-        "AU",
-        "NZ",
-        "GB",
-        "DE",
-        "FR"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-09T06:01:01.661Z",
       "shipping_check_reason": "country_options_read"
     },
     {
@@ -226,6 +198,34 @@
       "shipping_methods": [],
       "shipping_cost": null,
       "shipping_checked_at": "2026-12-09T06:01:09.071Z",
+      "shipping_check_reason": "country_options_read"
+    },
+    {
+      "sku": "1161020c1",
+      "name": "Wako",
+      "price": "¥2,400",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": false,
+      "shipping_status": "checked",
+      "shipping_countries": [
+        "HK",
+        "MO",
+        "SG",
+        "MY",
+        "TH",
+        "KR",
+        "US",
+        "CA",
+        "AU",
+        "NZ",
+        "GB",
+        "DE",
+        "FR"
+      ],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": "2026-12-09T06:01:01.661Z",
       "shipping_check_reason": "country_options_read"
     },
     {
