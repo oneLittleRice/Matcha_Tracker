@@ -1,40 +1,9 @@
 {
-  "last_checked": "2026-12-10T00:01:24.212Z",
+  "last_checked": "2026-12-10T01:01:31.369Z",
   "total_products": 53,
-  "in_stock": 6,
-  "out_of_stock": 47,
+  "in_stock": 5,
+  "out_of_stock": 48,
   "products": [
-    {
-      "sku": "1111020c1",
-      "name": "Tenju",
-      "price": "¥20,100",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
-        {
-          "country": "DE",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "Express Courier: ¥7,848"
-        }
-      ],
-      "shipping_cost": {
-        "TW": "EMS: ¥2,450",
-        "DE": "Express Courier: ¥7,848"
-      },
-      "shipping_checked_at": "2026-12-10T00:01:01.055Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
-    },
     {
       "sku": "1g36020c1",
       "name": "Kiwami Choan",
@@ -68,6 +37,20 @@
       "name": "Wako",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1111020c1",
+      "name": "Tenju",
+      "price": "¥20,100",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -721,7 +704,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T00:01:05.958Z",
+      "shipping_checked_at": "2026-12-10T01:01:05.278Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -752,7 +735,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T00:01:10.278Z",
+      "shipping_checked_at": "2026-12-10T01:01:11.694Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -783,7 +766,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T00:01:14.477Z",
+      "shipping_checked_at": "2026-12-10T01:01:17.977Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -814,7 +797,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T00:01:18.906Z",
+      "shipping_checked_at": "2026-12-10T01:01:24.024Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -845,7 +828,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T00:01:23.280Z",
+      "shipping_checked_at": "2026-12-10T01:01:30.656Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     }
   ]
