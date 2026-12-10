@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-10T17:01:21.890Z",
+  "last_checked": "2026-12-10T18:01:27.770Z",
   "total_products": 53,
   "in_stock": 5,
   "out_of_stock": 48,
@@ -704,7 +704,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T17:01:01.660Z",
+      "shipping_checked_at": "2026-12-10T18:01:03.771Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -735,7 +735,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T17:01:06.769Z",
+      "shipping_checked_at": "2026-12-10T18:01:09.485Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -766,7 +766,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T17:01:11.488Z",
+      "shipping_checked_at": "2026-12-10T18:01:15.138Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -797,7 +797,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T17:01:16.446Z",
+      "shipping_checked_at": "2026-12-10T18:01:20.751Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     },
     {
@@ -828,7 +828,7 @@
         "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-10T17:01:21.267Z",
+      "shipping_checked_at": "2026-12-10T18:01:26.269Z",
       "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
     }
   ]
