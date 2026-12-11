@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-11T07:02:30.250Z",
+  "last_checked": "2026-12-11T08:02:34.226Z",
   "total_products": 53,
   "in_stock": 18,
   "out_of_stock": 35,
@@ -10,18 +10,12 @@
       "price": "¥3,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -29,11 +23,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:00:59.632Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:03.439Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1161020c1",
@@ -41,18 +34,12 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -60,11 +47,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:13.161Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:08.894Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1111020c1",
@@ -72,18 +58,12 @@
       "price": "¥20,100",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -91,11 +71,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:19.552Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:14.296Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1121020c1",
@@ -103,18 +82,12 @@
       "price": "¥7,150",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -122,11 +95,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:24.045Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:19.550Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1131020c1",
@@ -134,18 +106,12 @@
       "price": "¥4,700",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -153,11 +119,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:28.577Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:24.867Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1151020c1",
@@ -165,18 +130,12 @@
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -184,11 +143,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:33.058Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:30.213Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1171020c1",
@@ -196,18 +154,12 @@
       "price": "¥2,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -215,11 +167,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:37.564Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:35.556Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1191040c1",
@@ -227,18 +178,12 @@
       "price": "¥2,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -246,11 +191,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:43.024Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:40.914Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "11a1040c1",
@@ -258,18 +202,12 @@
       "price": "¥2,120",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -277,11 +215,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:47.704Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:46.236Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1g36020c1",
@@ -709,18 +646,12 @@
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -728,11 +659,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:52.625Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:51.553Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1155020c1",
@@ -740,18 +670,12 @@
       "price": "¥3,000",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -759,11 +683,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:01:57.388Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:01:56.554Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1145020c1",
@@ -771,18 +694,12 @@
       "price": "¥4,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -790,11 +707,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:02:01.959Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:02:01.960Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1f94020c1",
@@ -858,18 +774,12 @@
       "price": "¥3,340",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -877,11 +787,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:02:06.941Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:02:07.228Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1262040c1",
@@ -903,18 +812,12 @@
       "price": "¥1,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1186000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -922,11 +825,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:02:11.646Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:02:12.578Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1c55000cc",
@@ -934,18 +836,12 @@
       "price": "¥1,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1c55000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -953,11 +849,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:02:16.105Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:02:17.553Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1g28200c6",
@@ -965,18 +860,12 @@
       "price": "¥800",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g28200c6",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -984,11 +873,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:02:20.598Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:02:22.652Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1g9d000cc",
@@ -996,18 +884,12 @@
       "price": "¥1,300",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g9d000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -1015,11 +897,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:02:25.098Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:02:27.998Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     },
     {
       "sku": "1d9d000cc",
@@ -1027,18 +908,12 @@
       "price": "¥1,250",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d9d000cc",
       "stock_status": "in_stock",
-      "ship_to_taiwan": true,
+      "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TW",
         "DE"
       ],
       "shipping_methods": [
-        {
-          "country": "TW",
-          "label": "Calculate Shipping & Handling Fee",
-          "cost": "EMS: ¥2,450"
-        },
         {
           "country": "DE",
           "label": "Calculate Shipping & Handling Fee",
@@ -1046,11 +921,10 @@
         }
       ],
       "shipping_cost": {
-        "TW": "EMS: ¥2,450",
         "DE": "Express Courier: ¥7,848"
       },
-      "shipping_checked_at": "2026-12-11T07:02:29.659Z",
-      "shipping_check_reason": "TW:shipping_method_found,DE:shipping_method_found"
+      "shipping_checked_at": "2026-12-11T08:02:33.565Z",
+      "shipping_check_reason": "TW:country_not_in_list,DE:shipping_method_found"
     }
   ]
 }
