@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-12T06:01:22.386Z",
+  "last_checked": "2026-12-12T07:01:21.255Z",
   "total_products": 53,
-  "in_stock": 10,
-  "out_of_stock": 43,
+  "in_stock": 9,
+  "out_of_stock": 44,
   "products": [
     {
       "sku": "1111020c1",
@@ -19,7 +19,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:00:58.638Z",
+      "shipping_checked_at": "2026-12-12T07:00:57.499Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -37,7 +37,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:01.319Z",
+      "shipping_checked_at": "2026-12-12T07:01:00.338Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -55,7 +55,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:03.693Z",
+      "shipping_checked_at": "2026-12-12T07:01:02.790Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -563,28 +563,24 @@
       "shipping_check_reason": "not_checked_yet"
     },
     {
-      "sku": "1155020c1",
-      "name": "Matcha Obukucha",
-      "price": "¥3,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "TH",
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:06.035Z",
-      "shipping_check_reason": "country_options_read:sig=64-432ae945"
-    },
-    {
       "sku": "1d48020c1",
       "name": "Christmas Limited Edition Matcha Seiya no Shiro",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1155020c1",
+      "name": "Matcha Obukucha",
+      "price": "¥3,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1155020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -679,7 +675,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:10.419Z",
+      "shipping_checked_at": "2026-12-12T07:01:05.772Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -711,7 +707,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:12.623Z",
+      "shipping_checked_at": "2026-12-12T07:01:09.095Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -729,7 +725,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:14.866Z",
+      "shipping_checked_at": "2026-12-12T07:01:12.624Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -747,7 +743,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:17.152Z",
+      "shipping_checked_at": "2026-12-12T07:01:15.870Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -765,7 +761,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:19.414Z",
+      "shipping_checked_at": "2026-12-12T07:01:18.406Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     },
     {
@@ -783,7 +779,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-12T06:01:21.903Z",
+      "shipping_checked_at": "2026-12-12T07:01:20.829Z",
       "shipping_check_reason": "country_options_read:sig=64-432ae945"
     }
   ]
