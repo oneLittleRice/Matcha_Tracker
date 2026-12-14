@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-14T09:01:32.032Z",
+  "last_checked": "2026-12-14T10:01:27.169Z",
   "total_products": 53,
-  "in_stock": 17,
-  "out_of_stock": 36,
+  "in_stock": 14,
+  "out_of_stock": 39,
   "products": [
     {
       "sku": "1141020c1",
@@ -17,7 +17,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:00:57.928Z",
+      "shipping_checked_at": "2026-12-14T10:00:59.067Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -33,7 +33,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:00.286Z",
+      "shipping_checked_at": "2026-12-14T10:01:01.382Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -49,7 +49,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:02.625Z",
+      "shipping_checked_at": "2026-12-14T10:01:03.665Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -65,39 +65,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:04.926Z",
-      "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
-    },
-    {
-      "sku": "1171020c1",
-      "name": "Yugen",
-      "price": "¥2,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:06.991Z",
-      "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
-    },
-    {
-      "sku": "1181040c1",
-      "name": "Chigi no Shiro",
-      "price": "¥2,920",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:08.989Z",
+      "shipping_checked_at": "2026-12-14T10:01:05.873Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -113,7 +81,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:10.994Z",
+      "shipping_checked_at": "2026-12-14T10:01:08.070Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -129,7 +97,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:13.011Z",
+      "shipping_checked_at": "2026-12-14T10:01:10.129Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -165,6 +133,34 @@
       "name": "Choan",
       "price": "¥7,150",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1171020c1",
+      "name": "Yugen",
+      "price": "¥2,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1181040c1",
+      "name": "Chigi no Shiro",
+      "price": "¥2,920",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1181040c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -567,22 +563,6 @@
       "shipping_check_reason": "not_checked_yet"
     },
     {
-      "sku": "1d48020c1",
-      "name": "Christmas Limited Edition Matcha Seiya no Shiro",
-      "price": "¥2,400",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:15.022Z",
-      "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
-    },
-    {
       "sku": "1145020c1",
       "name": "Matcha Obukucha (GOLD)",
       "price": "¥4,600",
@@ -595,7 +575,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:17.204Z",
+      "shipping_checked_at": "2026-12-14T10:01:12.127Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -611,8 +591,22 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:19.208Z",
+      "shipping_checked_at": "2026-12-14T10:01:14.126Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
+    },
+    {
+      "sku": "1d48020c1",
+      "name": "Christmas Limited Edition Matcha Seiya no Shiro",
+      "price": "¥2,400",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
     },
     {
       "sku": "1155020c1",
@@ -683,7 +677,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:21.203Z",
+      "shipping_checked_at": "2026-12-14T10:01:16.142Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -713,7 +707,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:23.210Z",
+      "shipping_checked_at": "2026-12-14T10:01:18.116Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -729,7 +723,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:25.207Z",
+      "shipping_checked_at": "2026-12-14T10:01:20.112Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -745,7 +739,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:27.208Z",
+      "shipping_checked_at": "2026-12-14T10:01:22.098Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -761,7 +755,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:29.369Z",
+      "shipping_checked_at": "2026-12-14T10:01:24.118Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -777,7 +771,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T09:01:31.528Z",
+      "shipping_checked_at": "2026-12-14T10:01:26.131Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     }
   ]
