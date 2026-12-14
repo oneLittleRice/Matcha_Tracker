@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-14T07:01:52.342Z",
+  "last_checked": "2026-12-14T08:01:44.472Z",
   "total_products": 53,
   "in_stock": 17,
   "out_of_stock": 36,
@@ -13,12 +13,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:00.011Z",
+      "shipping_checked_at": "2026-12-14T08:01:00.313Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -30,12 +29,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:03.108Z",
+      "shipping_checked_at": "2026-12-14T08:01:03.204Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -47,12 +45,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:06.155Z",
+      "shipping_checked_at": "2026-12-14T08:01:05.998Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -64,12 +61,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:09.010Z",
+      "shipping_checked_at": "2026-12-14T08:01:08.572Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -81,12 +77,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:11.937Z",
+      "shipping_checked_at": "2026-12-14T08:01:11.259Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -98,12 +93,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:14.833Z",
+      "shipping_checked_at": "2026-12-14T08:01:13.825Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -115,12 +109,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:17.712Z",
+      "shipping_checked_at": "2026-12-14T08:01:16.422Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -132,12 +125,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:20.610Z",
+      "shipping_checked_at": "2026-12-14T08:01:19.058Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -583,12 +575,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:24.436Z",
+      "shipping_checked_at": "2026-12-14T08:01:22.231Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -600,12 +591,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:27.853Z",
+      "shipping_checked_at": "2026-12-14T08:01:25.283Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -617,12 +607,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:30.631Z",
+      "shipping_checked_at": "2026-12-14T08:01:27.948Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -690,12 +679,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:33.905Z",
+      "shipping_checked_at": "2026-12-14T08:01:30.886Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -721,12 +709,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:37.618Z",
+      "shipping_checked_at": "2026-12-14T08:01:33.428Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -738,12 +725,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:41.194Z",
+      "shipping_checked_at": "2026-12-14T08:01:36.108Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -755,12 +741,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:45.182Z",
+      "shipping_checked_at": "2026-12-14T08:01:38.677Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -772,12 +757,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:47.969Z",
+      "shipping_checked_at": "2026-12-14T08:01:41.340Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     },
     {
@@ -789,12 +773,11 @@
       "ship_to_taiwan": false,
       "shipping_status": "checked",
       "shipping_countries": [
-        "TH",
         "DE"
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-14T07:01:51.509Z",
+      "shipping_checked_at": "2026-12-14T08:01:43.999Z",
       "shipping_check_reason": "country_options_read:sig=63-b27bac8e"
     }
   ]
