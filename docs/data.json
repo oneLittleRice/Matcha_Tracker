@@ -1,42 +1,22 @@
 {
-  "last_checked": "2026-12-16T16:01:16.967Z",
+  "last_checked": "2026-12-17T00:01:14.322Z",
   "total_products": 53,
-  "in_stock": 8,
-  "out_of_stock": 45,
+  "in_stock": 5,
+  "out_of_stock": 48,
   "products": [
     {
       "sku": "1g36020c1",
       "name": "Kiwami Choan",
       "price": "¥12,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:00:59.318Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
-    },
-    {
-      "sku": "1111020c1",
-      "name": "Tenju",
-      "price": "¥20,100",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:01:01.917Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
     },
     {
       "sku": "1141020c1",
@@ -57,6 +37,20 @@
       "name": "Wako",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1111020c1",
+      "name": "Tenju",
+      "price": "¥20,100",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -659,17 +653,14 @@
       "name": "Wakatake",
       "price": "¥3,340",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11b1100c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:01:04.561Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
     },
     {
       "sku": "1262040c1",
@@ -699,7 +690,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:01:06.997Z",
+      "shipping_checked_at": "2026-12-17T00:01:02.265Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -716,7 +707,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:01:09.396Z",
+      "shipping_checked_at": "2026-12-17T00:01:05.246Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -733,7 +724,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:01:11.633Z",
+      "shipping_checked_at": "2026-12-17T00:01:08.396Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -750,7 +741,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:01:13.900Z",
+      "shipping_checked_at": "2026-12-17T00:01:10.973Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -767,7 +758,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-16T16:01:16.294Z",
+      "shipping_checked_at": "2026-12-17T00:01:13.709Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     }
   ]
