@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-17T13:01:53.131Z",
+  "last_checked": "2026-12-17T14:01:26.048Z",
   "total_products": 53,
-  "in_stock": 14,
-  "out_of_stock": 39,
+  "in_stock": 13,
+  "out_of_stock": 40,
   "products": [
     {
       "sku": "1141020c1",
@@ -17,7 +17,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:01.401Z",
+      "shipping_checked_at": "2026-12-17T14:01:00.128Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -33,7 +33,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:05.498Z",
+      "shipping_checked_at": "2026-12-17T14:01:02.521Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -49,7 +49,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:09.108Z",
+      "shipping_checked_at": "2026-12-17T14:01:04.707Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -65,7 +65,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:12.581Z",
+      "shipping_checked_at": "2026-12-17T14:01:06.704Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -81,7 +81,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:16.260Z",
+      "shipping_checked_at": "2026-12-17T14:01:08.740Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -561,22 +561,6 @@
       "shipping_check_reason": "not_checked_yet"
     },
     {
-      "sku": "1d48020c1",
-      "name": "Christmas Limited Edition Matcha Seiya no Shiro",
-      "price": "¥2,400",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:20.564Z",
-      "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
-    },
-    {
       "sku": "1155020c1",
       "name": "Matcha Obukucha",
       "price": "¥3,000",
@@ -589,7 +573,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:24.222Z",
+      "shipping_checked_at": "2026-12-17T14:01:10.724Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -605,8 +589,22 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:29.203Z",
+      "shipping_checked_at": "2026-12-17T14:01:12.706Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
+    },
+    {
+      "sku": "1d48020c1",
+      "name": "Christmas Limited Edition Matcha Seiya no Shiro",
+      "price": "¥2,400",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
     },
     {
       "sku": "1f94020c1",
@@ -677,7 +675,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:34.660Z",
+      "shipping_checked_at": "2026-12-17T14:01:14.697Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -707,7 +705,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:38.928Z",
+      "shipping_checked_at": "2026-12-17T14:01:16.696Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -723,7 +721,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:42.401Z",
+      "shipping_checked_at": "2026-12-17T14:01:18.694Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -739,7 +737,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:45.818Z",
+      "shipping_checked_at": "2026-12-17T14:01:20.734Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -755,7 +753,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:49.071Z",
+      "shipping_checked_at": "2026-12-17T14:01:22.696Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -771,7 +769,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-17T13:01:52.548Z",
+      "shipping_checked_at": "2026-12-17T14:01:24.697Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     }
   ]
