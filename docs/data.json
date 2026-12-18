@@ -1,26 +1,9 @@
 {
-  "last_checked": "2026-12-18T10:01:24.363Z",
+  "last_checked": "2026-12-18T11:01:15.046Z",
   "total_products": 53,
-  "in_stock": 9,
-  "out_of_stock": 44,
+  "in_stock": 8,
+  "out_of_stock": 45,
   "products": [
-    {
-      "sku": "1141020c1",
-      "name": "Unkaku",
-      "price": "¥3,700",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:00:59.029Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
-    },
     {
       "sku": "1111020c1",
       "name": "Tenju",
@@ -35,7 +18,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:01.967Z",
+      "shipping_checked_at": "2026-12-18T11:00:58.872Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -52,7 +35,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:04.635Z",
+      "shipping_checked_at": "2026-12-18T11:01:01.551Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -69,7 +52,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:07.439Z",
+      "shipping_checked_at": "2026-12-18T11:01:03.873Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -77,6 +60,20 @@
       "name": "Kiwami Choan",
       "price": "¥12,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1141020c1",
+      "name": "Unkaku",
+      "price": "¥3,700",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1141020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -702,7 +699,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:10.992Z",
+      "shipping_checked_at": "2026-12-18T11:01:06.086Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -719,7 +716,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:14.427Z",
+      "shipping_checked_at": "2026-12-18T11:01:08.045Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -736,7 +733,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:17.985Z",
+      "shipping_checked_at": "2026-12-18T11:01:10.039Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -753,7 +750,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:20.570Z",
+      "shipping_checked_at": "2026-12-18T11:01:12.064Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -770,7 +767,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T10:01:23.854Z",
+      "shipping_checked_at": "2026-12-18T11:01:14.053Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     }
   ]
