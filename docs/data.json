@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-18T11:01:15.046Z",
+  "last_checked": "2026-12-19T00:01:18.678Z",
   "total_products": 53,
-  "in_stock": 8,
-  "out_of_stock": 45,
+  "in_stock": 6,
+  "out_of_stock": 47,
   "products": [
     {
       "sku": "1111020c1",
@@ -18,41 +18,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:00:58.872Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
-    },
-    {
-      "sku": "1131020c1",
-      "name": "Eiju",
-      "price": "¥4,700",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:01:01.551Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
-    },
-    {
-      "sku": "11a1040c1",
-      "name": "Aoarashi",
-      "price": "¥2,120",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:01:03.873Z",
+      "shipping_checked_at": "2026-12-19T00:01:01.039Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -112,6 +78,20 @@
       "shipping_check_reason": "not_checked_yet"
     },
     {
+      "sku": "1131020c1",
+      "name": "Eiju",
+      "price": "¥4,700",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1131020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
       "sku": "1151020c1",
       "name": "Kinrin",
       "price": "¥3,000",
@@ -158,6 +138,20 @@
       "name": "Isuzu",
       "price": "¥2,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "11a1040c1",
+      "name": "Aoarashi",
+      "price": "¥2,120",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -699,7 +693,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:01:06.086Z",
+      "shipping_checked_at": "2026-12-19T00:01:04.807Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -716,7 +710,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:01:08.045Z",
+      "shipping_checked_at": "2026-12-19T00:01:08.431Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -733,7 +727,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:01:10.039Z",
+      "shipping_checked_at": "2026-12-19T00:01:12.317Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -750,7 +744,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:01:12.064Z",
+      "shipping_checked_at": "2026-12-19T00:01:15.077Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -767,7 +761,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-18T11:01:14.053Z",
+      "shipping_checked_at": "2026-12-19T00:01:18.219Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     }
   ]
