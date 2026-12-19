@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-19T01:01:09.572Z",
+  "last_checked": "2026-12-19T02:01:14.173Z",
   "total_products": 53,
   "in_stock": 6,
   "out_of_stock": 47,
@@ -18,7 +18,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-19T01:00:58.028Z",
+      "shipping_checked_at": "2026-12-19T02:00:59.545Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -693,7 +693,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-19T01:01:00.273Z",
+      "shipping_checked_at": "2026-12-19T02:01:02.707Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -710,7 +710,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-19T01:01:02.273Z",
+      "shipping_checked_at": "2026-12-19T02:01:05.324Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -727,7 +727,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-19T01:01:04.543Z",
+      "shipping_checked_at": "2026-12-19T02:01:08.187Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -744,7 +744,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-19T01:01:06.766Z",
+      "shipping_checked_at": "2026-12-19T02:01:10.651Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -761,7 +761,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-19T01:01:09.026Z",
+      "shipping_checked_at": "2026-12-19T02:01:13.133Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     }
   ]
