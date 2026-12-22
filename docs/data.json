@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-22T05:01:30.985Z",
+  "last_checked": "2026-12-22T06:01:33.970Z",
   "total_products": 52,
   "in_stock": 15,
   "out_of_stock": 37,
@@ -17,7 +17,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:01.215Z",
+      "shipping_checked_at": "2026-12-22T06:01:02.006Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -33,7 +33,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:03.740Z",
+      "shipping_checked_at": "2026-12-22T06:01:04.437Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -49,7 +49,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:06.050Z",
+      "shipping_checked_at": "2026-12-22T06:01:06.839Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -65,7 +65,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:08.146Z",
+      "shipping_checked_at": "2026-12-22T06:01:09.136Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -81,7 +81,23 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:10.391Z",
+      "shipping_checked_at": "2026-12-22T06:01:11.665Z",
+      "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
+    },
+    {
+      "sku": "1171020c1",
+      "name": "Yugen",
+      "price": "¥2,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
+      "stock_status": "in_stock",
+      "ship_to_taiwan": false,
+      "shipping_status": "checked",
+      "shipping_countries": [
+        "DE"
+      ],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": "2026-12-22T06:00:58.874Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -97,7 +113,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:12.425Z",
+      "shipping_checked_at": "2026-12-22T06:01:13.902Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -113,7 +129,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:14.414Z",
+      "shipping_checked_at": "2026-12-22T06:01:16.211Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -135,20 +151,6 @@
       "name": "Choan",
       "price": "¥7,150",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
-      "stock_status": "out_of_stock",
-      "ship_to_taiwan": null,
-      "shipping_status": "unknown",
-      "shipping_countries": [],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": null,
-      "shipping_check_reason": "not_checked_yet"
-    },
-    {
-      "sku": "1171020c1",
-      "name": "Yugen",
-      "price": "¥2,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -577,7 +579,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:00:58.790Z",
+      "shipping_checked_at": "2026-12-22T06:01:18.435Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -585,16 +587,14 @@
       "name": "Matcha Obukucha (GOLD)",
       "price": "¥4,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1145020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:16.804Z",
-      "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
     },
     {
       "sku": "1f94020c1",
@@ -665,7 +665,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:19.017Z",
+      "shipping_checked_at": "2026-12-22T06:01:20.826Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -695,7 +695,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:21.393Z",
+      "shipping_checked_at": "2026-12-22T06:01:23.392Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -711,7 +711,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:23.774Z",
+      "shipping_checked_at": "2026-12-22T06:01:25.903Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -727,7 +727,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:26.166Z",
+      "shipping_checked_at": "2026-12-22T06:01:28.270Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -743,7 +743,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:28.201Z",
+      "shipping_checked_at": "2026-12-22T06:01:30.591Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -759,7 +759,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-22T05:01:30.399Z",
+      "shipping_checked_at": "2026-12-22T06:01:33.446Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     }
   ]
