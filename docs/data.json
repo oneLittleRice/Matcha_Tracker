@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-23T05:01:39.008Z",
+  "last_checked": "2026-12-23T06:01:30.546Z",
   "total_products": 52,
-  "in_stock": 18,
-  "out_of_stock": 34,
+  "in_stock": 16,
+  "out_of_stock": 36,
   "products": [
     {
       "sku": "1141020c1",
@@ -17,23 +17,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:00:57.688Z",
-      "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
-    },
-    {
-      "sku": "1161020c1",
-      "name": "Wako",
-      "price": "¥2,400",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:00.120Z",
+      "shipping_checked_at": "2026-12-23T06:00:58.239Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -49,7 +33,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:02.420Z",
+      "shipping_checked_at": "2026-12-23T06:01:00.634Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -65,7 +49,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:04.848Z",
+      "shipping_checked_at": "2026-12-23T06:01:02.852Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -81,7 +65,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:07.149Z",
+      "shipping_checked_at": "2026-12-23T06:01:04.903Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -97,7 +81,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:09.748Z",
+      "shipping_checked_at": "2026-12-23T06:01:07.190Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -113,7 +97,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:12.029Z",
+      "shipping_checked_at": "2026-12-23T06:01:09.407Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -129,7 +113,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:14.293Z",
+      "shipping_checked_at": "2026-12-23T06:01:11.549Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -145,7 +129,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:16.678Z",
+      "shipping_checked_at": "2026-12-23T06:01:13.543Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -153,6 +137,20 @@
       "name": "Kiwami Choan",
       "price": "¥12,600",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1g36020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1161020c1",
+      "name": "Wako",
+      "price": "¥2,400",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -175,22 +173,6 @@
       "shipping_cost": null,
       "shipping_checked_at": null,
       "shipping_check_reason": "not_checked_yet"
-    },
-    {
-      "sku": "1182020c1",
-      "name": "Urasenke School Favored Matcha Seijo no Shiro",
-      "price": "¥2,400",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1182020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:19.126Z",
-      "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
       "sku": "1152020c1",
@@ -239,6 +221,20 @@
       "name": "Urasenke School Favored Matcha Shoka no Mukashi",
       "price": "¥4,200",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1172020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1182020c1",
+      "name": "Urasenke School Favored Matcha Seijo no Shiro",
+      "price": "¥2,400",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1182020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -583,7 +579,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:21.624Z",
+      "shipping_checked_at": "2026-12-23T06:01:15.541Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -599,7 +595,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:24.122Z",
+      "shipping_checked_at": "2026-12-23T06:01:17.539Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -671,7 +667,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:26.475Z",
+      "shipping_checked_at": "2026-12-23T06:01:19.539Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -701,7 +697,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:28.867Z",
+      "shipping_checked_at": "2026-12-23T06:01:21.889Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -717,7 +713,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:31.146Z",
+      "shipping_checked_at": "2026-12-23T06:01:23.901Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -733,7 +729,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:33.461Z",
+      "shipping_checked_at": "2026-12-23T06:01:25.901Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -749,7 +745,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:35.983Z",
+      "shipping_checked_at": "2026-12-23T06:01:27.902Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -765,7 +761,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-23T05:01:38.540Z",
+      "shipping_checked_at": "2026-12-23T06:01:30.029Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     }
   ]
