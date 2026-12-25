@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-25T14:01:28.864Z",
+  "last_checked": "2026-12-25T15:01:14.133Z",
   "total_products": 52,
-  "in_stock": 9,
-  "out_of_stock": 43,
+  "in_stock": 8,
+  "out_of_stock": 44,
   "products": [
     {
       "sku": "1111020c1",
@@ -18,24 +18,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:01.709Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
-    },
-    {
-      "sku": "1121020c1",
-      "name": "Choan",
-      "price": "¥7,150",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:05.662Z",
+      "shipping_checked_at": "2026-12-25T15:00:57.803Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -52,7 +35,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:08.858Z",
+      "shipping_checked_at": "2026-12-25T15:01:00.221Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -88,6 +71,20 @@
       "name": "Wako",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1121020c1",
+      "name": "Choan",
+      "price": "¥7,150",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1121020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -657,7 +654,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:12.275Z",
+      "shipping_checked_at": "2026-12-25T15:01:02.655Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -688,7 +685,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:15.471Z",
+      "shipping_checked_at": "2026-12-25T15:01:04.883Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -705,7 +702,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:18.704Z",
+      "shipping_checked_at": "2026-12-25T15:01:06.928Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -722,7 +719,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:22.234Z",
+      "shipping_checked_at": "2026-12-25T15:01:08.991Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -739,7 +736,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:25.249Z",
+      "shipping_checked_at": "2026-12-25T15:01:11.294Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -756,7 +753,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-25T14:01:28.320Z",
+      "shipping_checked_at": "2026-12-25T15:01:13.599Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     }
   ]
