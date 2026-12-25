@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-24T13:01:44.369Z",
+  "last_checked": "2026-12-25T00:01:25.906Z",
   "total_products": 52,
-  "in_stock": 14,
-  "out_of_stock": 38,
+  "in_stock": 13,
+  "out_of_stock": 39,
   "products": [
     {
       "sku": "1141020c1",
@@ -17,7 +17,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:00:59.777Z",
+      "shipping_checked_at": "2026-12-25T00:00:58.416Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -33,7 +33,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:03.161Z",
+      "shipping_checked_at": "2026-12-25T00:01:00.838Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -49,7 +49,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:06.282Z",
+      "shipping_checked_at": "2026-12-25T00:01:03.090Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -65,23 +65,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:09.327Z",
-      "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
-    },
-    {
-      "sku": "1151020c1",
-      "name": "Kinrin",
-      "price": "¥3,000",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": false,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:12.791Z",
+      "shipping_checked_at": "2026-12-25T00:01:05.415Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -97,7 +81,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:16.004Z",
+      "shipping_checked_at": "2026-12-25T00:01:07.711Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -119,6 +103,20 @@
       "name": "Wako",
       "price": "¥2,400",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "1151020c1",
+      "name": "Kinrin",
+      "price": "¥3,000",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1151020c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -575,7 +573,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:19.186Z",
+      "shipping_checked_at": "2026-12-25T00:01:09.832Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -591,7 +589,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:22.507Z",
+      "shipping_checked_at": "2026-12-25T00:01:12.138Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -663,7 +661,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:25.692Z",
+      "shipping_checked_at": "2026-12-25T00:01:14.393Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -693,7 +691,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:29.653Z",
+      "shipping_checked_at": "2026-12-25T00:01:16.801Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -709,7 +707,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:33.550Z",
+      "shipping_checked_at": "2026-12-25T00:01:19.145Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -725,7 +723,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:37.281Z",
+      "shipping_checked_at": "2026-12-25T00:01:21.395Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -741,7 +739,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:40.462Z",
+      "shipping_checked_at": "2026-12-25T00:01:23.407Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     },
     {
@@ -757,7 +755,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-24T13:01:43.883Z",
+      "shipping_checked_at": "2026-12-25T00:01:25.423Z",
       "shipping_check_reason": "country_options_read:sig=64-c4848dc8"
     }
   ]
