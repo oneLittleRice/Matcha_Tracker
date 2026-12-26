@@ -1,8 +1,8 @@
 {
-  "last_checked": "2026-12-26T11:01:28.219Z",
+  "last_checked": "2026-12-26T12:01:27.431Z",
   "total_products": 52,
-  "in_stock": 8,
-  "out_of_stock": 44,
+  "in_stock": 7,
+  "out_of_stock": 45,
   "products": [
     {
       "sku": "1111020c1",
@@ -18,7 +18,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:05.127Z",
+      "shipping_checked_at": "2026-12-26T12:01:04.016Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -35,24 +35,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:08.636Z",
-      "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
-    },
-    {
-      "sku": "11a1040c1",
-      "name": "Aoarashi",
-      "price": "¥2,120",
-      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-      "stock_status": "in_stock",
-      "ship_to_taiwan": true,
-      "shipping_status": "checked",
-      "shipping_countries": [
-        "TW",
-        "DE"
-      ],
-      "shipping_methods": [],
-      "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:11.662Z",
+      "shipping_checked_at": "2026-12-26T12:01:08.415Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -158,6 +141,20 @@
       "name": "Isuzu",
       "price": "¥2,520",
       "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
+      "stock_status": "out_of_stock",
+      "ship_to_taiwan": null,
+      "shipping_status": "unknown",
+      "shipping_countries": [],
+      "shipping_methods": [],
+      "shipping_cost": null,
+      "shipping_checked_at": null,
+      "shipping_check_reason": "not_checked_yet"
+    },
+    {
+      "sku": "11a1040c1",
+      "name": "Aoarashi",
+      "price": "¥2,120",
+      "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
       "stock_status": "out_of_stock",
       "ship_to_taiwan": null,
       "shipping_status": "unknown",
@@ -685,7 +682,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:15.108Z",
+      "shipping_checked_at": "2026-12-26T12:01:12.262Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -702,7 +699,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:18.324Z",
+      "shipping_checked_at": "2026-12-26T12:01:15.986Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -719,7 +716,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:21.577Z",
+      "shipping_checked_at": "2026-12-26T12:01:19.636Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -736,7 +733,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:24.669Z",
+      "shipping_checked_at": "2026-12-26T12:01:23.194Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     },
     {
@@ -753,7 +750,7 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-26T11:01:27.774Z",
+      "shipping_checked_at": "2026-12-26T12:01:26.803Z",
       "shipping_check_reason": "country_options_read:sig=65-f3b3f83f"
     }
   ]
