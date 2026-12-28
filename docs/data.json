@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-28T06:01:08.046Z",
+  "last_checked": "2026-12-28T07:01:16.568Z",
   "total_products": 52,
   "in_stock": 5,
   "out_of_stock": 47,
@@ -676,8 +676,8 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-28T06:00:58.077Z",
-      "shipping_check_reason": "country_options_read:sig=63-2bc66e4e"
+      "shipping_checked_at": "2026-12-28T07:01:03.361Z",
+      "shipping_check_reason": "country_options_read:sig=64-d368eb43"
     },
     {
       "sku": "1c55000cc",
@@ -693,8 +693,8 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-28T06:01:00.608Z",
-      "shipping_check_reason": "country_options_read:sig=63-2bc66e4e"
+      "shipping_checked_at": "2026-12-28T07:01:06.388Z",
+      "shipping_check_reason": "country_options_read:sig=64-d368eb43"
     },
     {
       "sku": "1g28200c6",
@@ -710,8 +710,8 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-28T06:01:02.996Z",
-      "shipping_check_reason": "country_options_read:sig=63-2bc66e4e"
+      "shipping_checked_at": "2026-12-28T07:01:09.372Z",
+      "shipping_check_reason": "country_options_read:sig=64-d368eb43"
     },
     {
       "sku": "1g9d000cc",
@@ -727,8 +727,8 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-28T06:01:05.313Z",
-      "shipping_check_reason": "country_options_read:sig=63-2bc66e4e"
+      "shipping_checked_at": "2026-12-28T07:01:12.543Z",
+      "shipping_check_reason": "country_options_read:sig=64-d368eb43"
     },
     {
       "sku": "1d9d000cc",
@@ -744,8 +744,8 @@
       ],
       "shipping_methods": [],
       "shipping_cost": null,
-      "shipping_checked_at": "2026-12-28T06:01:07.607Z",
-      "shipping_check_reason": "country_options_read:sig=63-2bc66e4e"
+      "shipping_checked_at": "2026-12-28T07:01:15.492Z",
+      "shipping_check_reason": "country_options_read:sig=64-d368eb43"
     }
   ]
 }
